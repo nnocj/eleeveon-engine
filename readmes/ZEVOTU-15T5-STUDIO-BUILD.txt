@@ -1,0 +1,4 @@
+15T.5 — Studio build and preview, automatic Raylib provisioning.
+Apply this cumulative drop-in over the original eleeveon-engine source. All 213 preceding paths retained.
+Raylib remains the production backend. Native research remains paused.
+See studio/README.md, 15T.5. Actual graphical Raylib compilation and platform acceptance pending; this archive contains source only.

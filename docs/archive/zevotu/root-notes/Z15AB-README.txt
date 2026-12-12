@@ -1,0 +1,3 @@
+Z15AB partial: shared procedural 3D spacecraft and launch complex.
+Apply after Z14JK. Three replacement/addition source files.
+Surface pad is drawn near the existing Space Centre at atlas 31000,16000; default capsule display. Aerospace view uses the same geometry, selected vehicle variants, pitch rotation, altitude-relative pad recession, atmospheric sky and existing exhaust/recovery effects. Geometry is procedural, not imported photorealistic models. Pad is visual only; no new collision or physical boarding. Separate aerospace view and schematic orbital background remain; continuous world transition is not implemented. No Windows build or visual runtime test performed. Existing controls and physics retained.

@@ -1,0 +1,1 @@
+I enters station after docking; WASD move, arrows turn, E at airlock returns. Procedural interior; no physical docking corridor or zero-g interior yet. Standalone movement test passed; Windows build unverified.

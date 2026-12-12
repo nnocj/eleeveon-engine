@@ -1,0 +1,1 @@
+Z19EF: 18 targeted tests registered in CMake and passed on Linux Debug. Earlier Z12F, Z13ABGH and Z14 initial packages are prerequisites. No raylib/Windows build or full legacy regression executed. Run ctest --test-dir build-zevotu -R "^(test_z|test_audio_stream_schedule|test_performance_window|test_road_block_index)" --output-on-failure after building.

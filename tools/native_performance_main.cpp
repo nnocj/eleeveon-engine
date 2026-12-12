@@ -1,0 +1,5 @@
+#include "eleeveon/worlds/NativeNavigation.hpp"
+#include <chrono>
+#include <iostream>
+using namespace eleeveon;using namespace eleeveon::worlds::native;
+int main(int argc,char**argv){Journey j;if(argc!=2||!j.start(argv[1]))return 1;graphics::DrawList l;MiniMapView mini;auto bench=[&](const char* name,auto draw){for(int i=0;i<3;i++){l.clear();draw();}auto start=std::chrono::steady_clock::now();size_t count=0;for(int i=0;i<30;i++){l.clear();draw();for(auto& b:l.batches())count+=b.vertices.size();}auto ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count()/30;std::cout<<name<<" ms="<<ms<<" vertices/frame="<<count/30<<std::endl;};bench("Labadi",[&]{drawAveron(j.local(),l,960,540,nullptr,false);drawJourneyMiniMap(j,mini,l,960,540);});if(!j.quickSchool())return 2;bench("School",[&]{drawAveron(j.local(),l,960,540,nullptr,false);drawJourneyMiniMap(j,mini,l,960,540);});if(!j.quickTour(0))return 3;bench("Rainforest",[&]{drawRegion(j.remote(),l,960,540,nullptr,false);drawJourneyMiniMap(j,mini,l,960,540);});bench("Map",[&]{drawNavigationMap(j,l,{12,48,936,434},960,540);});}

@@ -1,0 +1,74 @@
+Internal ctest changing into directory: /tmp/lab5-build
+Test project /tmp/lab5-build
+      Start  1: systems_tests
+ 1/34 Test  #1: systems_tests ....................   Passed    0.00 sec
+      Start  2: world_tests
+ 2/34 Test  #2: world_tests ......................   Passed    0.00 sec
+      Start  3: terrain_tests
+ 3/34 Test  #3: terrain_tests ....................   Passed    0.00 sec
+      Start  4: character_tests
+ 4/34 Test  #4: character_tests ..................   Passed    0.00 sec
+      Start  5: atmosphere_tests
+ 5/34 Test  #5: atmosphere_tests .................   Passed    0.00 sec
+      Start  6: road_geometry_tests
+ 6/34 Test  #6: road_geometry_tests ..............   Passed    0.00 sec
+      Start  7: road_surface_tests
+ 7/34 Test  #7: road_surface_tests ...............   Passed    0.00 sec
+      Start  8: road_engineering_tests
+ 8/34 Test  #8: road_engineering_tests ...........   Passed    0.00 sec
+      Start  9: road_clearance_tests
+ 9/34 Test  #9: road_clearance_tests .............   Passed    0.00 sec
+      Start 10: road_obstacle_tests
+10/34 Test #10: road_obstacle_tests ..............   Passed    0.00 sec
+      Start 11: network_profiles_tests
+11/34 Test #11: network_profiles_tests ...........   Passed    0.00 sec
+      Start 12: building_geometry_tests
+12/34 Test #12: building_geometry_tests ..........   Passed    0.00 sec
+      Start 13: interior_tests
+13/34 Test #13: interior_tests ...................   Passed    0.00 sec
+      Start 14: building_services_tests
+14/34 Test #14: building_services_tests ..........   Passed    0.00 sec
+      Start 15: vehicle_physics_tests
+15/34 Test #15: vehicle_physics_tests ............   Passed    0.00 sec
+      Start 16: vehicle_geometry_tests
+16/34 Test #16: vehicle_geometry_tests ...........   Passed    0.00 sec
+      Start 17: vehicle_controller_tests
+17/34 Test #17: vehicle_controller_tests .........   Passed    0.00 sec
+      Start 18: traffic_tests
+18/34 Test #18: traffic_tests ....................   Passed    0.00 sec
+      Start 19: human_geometry_tests
+19/34 Test #19: human_geometry_tests .............   Passed    0.00 sec
+      Start 20: pedestrian_tests
+20/34 Test #20: pedestrian_tests .................   Passed    0.00 sec
+      Start 21: npc_schedule_tests
+21/34 Test #21: npc_schedule_tests ...............   Passed    0.00 sec
+      Start 22: npc_dialogue_tests
+22/34 Test #22: npc_dialogue_tests ...............   Passed    0.00 sec
+      Start 23: population_tests
+23/34 Test #23: population_tests .................   Passed    0.00 sec
+      Start 24: vegetation_tests
+24/34 Test #24: vegetation_tests .................   Passed    0.01 sec
+      Start 25: natural_environment_tests
+25/34 Test #25: natural_environment_tests ........   Passed    0.00 sec
+      Start 26: environmental_objects_tests
+26/34 Test #26: environmental_objects_tests ......   Passed    0.00 sec
+      Start 27: weather_tests
+27/34 Test #27: weather_tests ....................   Passed    0.00 sec
+      Start 28: environmental_lod_tests
+28/34 Test #28: environmental_lod_tests ..........   Passed    0.00 sec
+      Start 29: graphics_quality_tests
+29/34 Test #29: graphics_quality_tests ...........   Passed    0.12 sec
+      Start 30: runtime_config_tests
+30/34 Test #30: runtime_config_tests .............   Passed    0.01 sec
+      Start 31: foundation_tests
+31/34 Test #31: foundation_tests .................   Passed    0.04 sec
+      Start 32: save_version_tests
+32/34 Test #32: save_version_tests ...............   Passed    0.01 sec
+      Start 33: resource_lifecycle_tests
+33/34 Test #33: resource_lifecycle_tests .........   Passed    0.00 sec
+      Start 34: scene_state_tests
+34/34 Test #34: scene_state_tests ................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 34
+
+Total Test time (real) =   0.29 sec

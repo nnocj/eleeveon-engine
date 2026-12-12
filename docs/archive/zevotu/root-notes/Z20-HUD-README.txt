@@ -1,0 +1,1 @@
+Partial aerospace HUD update, cumulative over Z20AB. F8 cycles compact/detailed/hidden; Ctrl+F8 toggles; Shift+F8 edit; drag with left mouse, wheel over panel resizes; Esc leaves edit. Applies to external flight, atlas launch view and cabin. Other interfaces, persistent layouts, windows and boarding remain pending. Windows build not verified.

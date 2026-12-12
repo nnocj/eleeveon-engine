@@ -1,0 +1,5 @@
+#include "eleeveon/graphics/Models.hpp"
+namespace eleeveon::graphics {
+bool ModelCache::draw(const std::string& id,math::Vec3 p,double h,double yaw,Color tint){if(!p.finite()||!std::isfinite(h)||h<=0||!std::isfinite(yaw))return false;residency_.touch(id);auto [it,fresh]=entries_.try_emplace(id);auto& e=it->second;if(fresh){if(auto path=assets_.resolve(id)){e.model=backend_.load(*path);if(e.model){auto b=e.model->bounds();e.height=b.max.y-b.min.y;e.base={(b.min.x+b.max.x)*.5,b.min.y,(b.min.z+b.max.z)*.5};if(!e.base.finite()||!std::isfinite(e.height)||e.height<=.001)e.model.reset();}}}if(!e.model)return false;double s=h/e.height,c=std::cos(yaw),v=std::sin(yaw);p=p-math::Vec3{e.base.x*c+e.base.z*v,e.base.y,-e.base.x*v+e.base.z*c}*s;backend_.draw(*e.model,p,yaw,s,tint);return true;}
+void ModelCache::endFrame(unsigned idle,std::size_t limit){residency_.advance();auto release=[&](const std::string& k){entries_.erase(k);residency_.erase(k);};if(++frame_%30==0&&idle)for(auto& k:residency_.expired(idle))release(k);if(limit)for(auto& k:residency_.excess(limit))release(k);}
+}

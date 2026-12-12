@@ -1,0 +1,1 @@
+H after captured transfer starts automatic local descent; H after touchdown enters survey with suitable suit. R resets. Approximate local descent from 1 km, not orbital descent; simplified fuel and flat visual ground. Standalone descent test passed; Windows build pending.

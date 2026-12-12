@@ -1,0 +1,2 @@
+# Procedural vehicle geometry
+Vehicle designs use metres and a local coordinate system: +Z forward, +Y up, +X right. Body boxes and cylindrical wheels are transformed into world space by translation and yaw. Six vehicle types share the same geometry interface and carry their own physics specifications. The demonstration fleet is stationary on the first atlas road. It has no collision or interaction yet. The simplified box models are placeholders for future curved meshes, wheel animation and suspension. Vehicle specifications are illustrative, not measured manufacturer data.

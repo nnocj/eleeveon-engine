@@ -1,0 +1,1 @@
+10S partial: automatically restore ground gameplay for safe local non-runway landings; runway exit remains manual pending taxi implementation. Unsafe/off-map recovery remains active. Persist selected vehicle index for recovered rendering and render powered vehicles as spacecraft. No recovery crew or targeting implemented. Windows build not tested.

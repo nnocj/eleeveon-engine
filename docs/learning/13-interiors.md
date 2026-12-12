@@ -1,0 +1,1 @@
+Stage 04B prototype: shared wall boxes drive rendering and swept collision. Public shops, markets and schools on nearly flat sites can have open ground-floor halls. Upper floors, stairs, furniture and access controls are not implemented. The 2D fallback retains solid footprints.

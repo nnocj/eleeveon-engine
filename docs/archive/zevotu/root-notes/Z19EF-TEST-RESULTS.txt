@@ -1,0 +1,42 @@
+Internal ctest changing into directory: /tmp/zreg/cmake
+Test project /tmp/zreg/cmake
+      Start 135: test_z14de_cache
+ 1/18 Test #135: test_z14de_cache .................   Passed    0.00 sec
+      Start 136: test_z14jk_tunnel_index
+ 2/18 Test #136: test_z14jk_tunnel_index ..........   Passed    0.11 sec
+      Start 137: test_z15gh_camera
+ 3/18 Test #137: test_z15gh_camera ................   Passed    0.00 sec
+      Start 138: test_z16ab_station
+ 4/18 Test #138: test_z16ab_station ...............   Passed    0.00 sec
+      Start 139: test_z16cd_recovery_visual
+ 5/18 Test #139: test_z16cd_recovery_visual .......   Passed    0.00 sec
+      Start 140: test_z16ef_visual_scale
+ 6/18 Test #140: test_z16ef_visual_scale ..........   Passed    0.00 sec
+      Start 141: test_z16gh_effect_policy
+ 7/18 Test #141: test_z16gh_effect_policy .........   Passed    0.00 sec
+      Start 142: test_z17ab_launch_frame
+ 8/18 Test #142: test_z17ab_launch_frame ..........   Passed    0.00 sec
+      Start 143: test_z17cd_descent
+ 9/18 Test #143: test_z17cd_descent ...............   Passed    0.00 sec
+      Start 144: test_z17ef_material
+10/18 Test #144: test_z17ef_material ..............   Passed    0.00 sec
+      Start 145: test_z18ab_surface_view
+11/18 Test #145: test_z18ab_surface_view ..........   Passed    0.00 sec
+      Start 146: test_z18cd_terrain
+12/18 Test #146: test_z18cd_terrain ...............   Passed    0.05 sec
+      Start 147: test_z18ef_cabin
+13/18 Test #147: test_z18ef_cabin .................   Passed    0.00 sec
+      Start 148: test_z18gh_recovery_exit
+14/18 Test #148: test_z18gh_recovery_exit .........   Passed    0.00 sec
+      Start 149: test_z19ab_cache
+15/18 Test #149: test_z19ab_cache .................   Passed    0.00 sec
+      Start 150: test_audio_stream_schedule
+16/18 Test #150: test_audio_stream_schedule .......   Passed    0.00 sec
+      Start 151: test_performance_window
+17/18 Test #151: test_performance_window ..........   Passed    0.00 sec
+      Start 152: test_road_block_index
+18/18 Test #152: test_road_block_index ............   Passed    0.20 sec
+
+100% tests passed, 0 tests failed out of 18
+
+Total Test time (real) =   0.39 sec

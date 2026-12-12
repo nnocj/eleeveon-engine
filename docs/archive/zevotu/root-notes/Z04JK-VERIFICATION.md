@@ -1,0 +1,1 @@
+Cumulative from Z04I. Debug headless CMake build and CTest: 116/116 passed. Raylib graphical build and drive-through not verified. Terrain cover preservation and recovery exclusion included. Exact mesh clipping and full network acceptance remain outstanding.

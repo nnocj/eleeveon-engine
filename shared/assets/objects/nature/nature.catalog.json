@@ -1,0 +1,525 @@
+{
+  "pack": "Labadi Nature Pack 004",
+  "version": "1.0",
+  "license": "Original procedural game artwork created for this package",
+  "assets": [
+    {
+      "id": "coconut_palm",
+      "name": "Coconut Palm",
+      "category": "trees",
+      "biome": "coast",
+      "file": "assets/objects/nature/trees/coconut_palm.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "oil_palm",
+      "name": "Oil Palm",
+      "category": "trees",
+      "biome": "forest",
+      "file": "assets/objects/nature/trees/oil_palm.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "royal_palm",
+      "name": "Royal Palm",
+      "category": "trees",
+      "biome": "urban",
+      "file": "assets/objects/nature/trees/royal_palm.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "mango_tree",
+      "name": "Mango Tree",
+      "category": "trees",
+      "biome": "urban_farm",
+      "file": "assets/objects/nature/trees/mango_tree.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "neem_tree",
+      "name": "Neem Tree",
+      "category": "trees",
+      "biome": "urban_savannah",
+      "file": "assets/objects/nature/trees/neem_tree.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "shea_tree",
+      "name": "Shea Tree",
+      "category": "trees",
+      "biome": "savannah",
+      "file": "assets/objects/nature/trees/shea_tree.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "baobab_tree",
+      "name": "Baobab",
+      "category": "trees",
+      "biome": "savannah",
+      "file": "assets/objects/nature/trees/baobab_tree.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "acacia_tree",
+      "name": "Acacia Tree",
+      "category": "trees",
+      "biome": "savannah",
+      "file": "assets/objects/nature/trees/acacia_tree.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "mahogany_tree",
+      "name": "Mahogany",
+      "category": "trees",
+      "biome": "forest",
+      "file": "assets/objects/nature/trees/mahogany_tree.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "rainforest_tree",
+      "name": "Rainforest Canopy",
+      "category": "trees",
+      "biome": "forest",
+      "file": "assets/objects/nature/trees/rainforest_tree.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "casuarina_tree",
+      "name": "Coastal Casuarina",
+      "category": "trees",
+      "biome": "coast",
+      "file": "assets/objects/nature/trees/casuarina_tree.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "mangrove_tree",
+      "name": "Mangrove",
+      "category": "trees",
+      "biome": "wetland",
+      "file": "assets/objects/nature/trees/mangrove_tree.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "banana_plant",
+      "name": "Banana Plant",
+      "category": "plants",
+      "biome": "farm",
+      "file": "assets/objects/nature/plants/banana_plant.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "plantain_plant",
+      "name": "Plantain Plant",
+      "category": "plants",
+      "biome": "farm",
+      "file": "assets/objects/nature/plants/plantain_plant.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "cassava_plant",
+      "name": "Cassava Plant",
+      "category": "plants",
+      "biome": "farm",
+      "file": "assets/objects/nature/plants/cassava_plant.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "maize_cluster",
+      "name": "Maize Cluster",
+      "category": "plants",
+      "biome": "farm",
+      "file": "assets/objects/nature/plants/maize_cluster.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "papaya_tree",
+      "name": "Papaya Tree",
+      "category": "plants",
+      "biome": "farm",
+      "file": "assets/objects/nature/plants/papaya_tree.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "ferns",
+      "name": "Fern Cluster",
+      "category": "plants",
+      "biome": "forest",
+      "file": "assets/objects/nature/plants/ferns.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "green_bush",
+      "name": "Green Bush",
+      "category": "bushes",
+      "biome": "general",
+      "file": "assets/objects/nature/bushes/green_bush.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "dense_shrub",
+      "name": "Dense Shrub",
+      "category": "bushes",
+      "biome": "forest",
+      "file": "assets/objects/nature/bushes/dense_shrub.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "flowering_pink",
+      "name": "Pink Flowering Bush",
+      "category": "bushes",
+      "biome": "urban",
+      "file": "assets/objects/nature/bushes/flowering_pink.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "flowering_red",
+      "name": "Red Flowering Bush",
+      "category": "bushes",
+      "biome": "urban",
+      "file": "assets/objects/nature/bushes/flowering_red.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "hedge",
+      "name": "Trimmed Hedge",
+      "category": "bushes",
+      "biome": "urban",
+      "file": "assets/objects/nature/bushes/hedge.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "hibiscus_red",
+      "name": "Red Hibiscus",
+      "category": "flowers",
+      "biome": "urban",
+      "file": "assets/objects/nature/flowers/hibiscus_red.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "hibiscus_yellow",
+      "name": "Yellow Hibiscus",
+      "category": "flowers",
+      "biome": "urban",
+      "file": "assets/objects/nature/flowers/hibiscus_yellow.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "bougainvillea",
+      "name": "Bougainvillea",
+      "category": "flowers",
+      "biome": "urban",
+      "file": "assets/objects/nature/flowers/bougainvillea.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "wildflowers",
+      "name": "Wildflowers",
+      "category": "flowers",
+      "biome": "grassland",
+      "file": "assets/objects/nature/flowers/wildflowers.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "savannah_grass",
+      "name": "Savannah Dry Grass",
+      "category": "groundcover",
+      "biome": "savannah",
+      "file": "assets/objects/nature/groundcover/savannah_grass.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "lush_grass",
+      "name": "Lush Grass",
+      "category": "groundcover",
+      "biome": "grassland",
+      "file": "assets/objects/nature/groundcover/lush_grass.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "reeds",
+      "name": "Tall Reeds",
+      "category": "groundcover",
+      "biome": "wetland",
+      "file": "assets/objects/nature/groundcover/reeds.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "water_lily",
+      "name": "Water Lily",
+      "category": "groundcover",
+      "biome": "wetland",
+      "file": "assets/objects/nature/groundcover/water_lily.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "large_boulder",
+      "name": "Large Boulder",
+      "category": "rocks",
+      "biome": "mountain",
+      "file": "assets/objects/nature/rocks/large_boulder.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "rock_cluster",
+      "name": "Rock Cluster",
+      "category": "rocks",
+      "biome": "mountain",
+      "file": "assets/objects/nature/rocks/rock_cluster.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "mossy_rocks",
+      "name": "Mossy Rocks",
+      "category": "rocks",
+      "biome": "forest",
+      "file": "assets/objects/nature/rocks/mossy_rocks.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "fallen_log",
+      "name": "Fallen Log",
+      "category": "logs",
+      "biome": "forest",
+      "file": "assets/objects/nature/logs/fallen_log.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "tree_stump",
+      "name": "Tree Stump",
+      "category": "logs",
+      "biome": "forest",
+      "file": "assets/objects/nature/logs/tree_stump.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    },
+    {
+      "id": "dead_tree",
+      "name": "Dead Tree",
+      "category": "logs",
+      "biome": "savannah",
+      "file": "assets/objects/nature/logs/dead_tree.png",
+      "format": "png",
+      "size": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "render_style": "stylized_2d_three_quarter"
+    }
+  ]
+}

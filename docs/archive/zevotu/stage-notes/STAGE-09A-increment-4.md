@@ -1,0 +1,3 @@
+# Increment 4
+Model cache residency is tracked per rendered frame. Unused models are unloaded after model_idle_frames (default 1800, zero disables eviction). Eviction runs after EndDrawing, before graphics context shutdown. A shutdown scene event is emitted. Existing cover and save files are unchanged by this increment.
+Verification: standalone residency test compiled and passed with GCC. Full graphical build and full regression suite not rerun for this increment. Physical world resizing, other resource types and full scene ownership remain outstanding. Frame-based eviction is not a byte-based GPU budget.

@@ -1,0 +1,8 @@
+#include "eleeveon/engine/ContinentalAirportServices.hpp"
+#include <cassert>
+#include <iostream>
+using namespace eleeveon::engine;
+using namespace eleeveon::engine::aviation;
+using namespace eleeveon::engine::planet::infrastructure;
+int main(){int checks=0;for(auto model:{Model::PrivateProp,Model::RegionalJet,Model::CargoJet}){auto d=design(model);auto ring=fuselage(d);assert(ring.front().z==-d.length/2&&ring.back().z==d.length/2);for(size_t i=1;i<ring.size();++i){assert(ring[i].z>ring[i-1].z);assert(ring[i].rx>0&&ring[i].rx<=d.radius);assert(ring[i].ry>0&&ring[i].ry<=d.radius);++checks;}assert(std::abs(wheelCentreY(d)-wheelRadius(d)+d.gearDepth)<1e-5);for(int row=0;row<d.rows;++row)for(int seat=0;seat<d.seatsAcross;++seat){assert(std::abs(seatX(d,seat))<d.radius);assert(std::abs(seatZ(d,row))<d.length*.35);++checks;}if(!d.prop&&!d.cargo){assert(seatX(d,1)<-.45&&seatX(d,2)>.45);assert(d.rows*d.seatsAcross==72);}}
+assert(shellTriangles(true)==224&&shellTriangles(false)==112);for(auto s:sites){for(auto st:stands){auto d=design(st.model);assert(aircraftBlocked(at(s,st.x,st.z)));assert(!aircraftBlocked(at(s,st.x,st.z+40)));checks+=2;for(double x:{st.x-d.span*.5,st.x+d.span*.5})for(double z:{st.z-d.length*.5,st.z+d.length*.5}){assert(onApron(s,{x,z},5));assert(!blocked(at(s,x,z)));++checks;}}assert(std::abs(stands[0].z-stands[1].z)>design(stands[0].model).length+design(stands[1].model).length);}for(int i=0;i<2;++i){assert(rampPhase(-i*80,i)==RampPhase::Inspection);assert(rampPhase(80-i*80,i)==RampPhase::Boarding);assert(rampPhase(200-i*80,i)==RampPhase::Ready);assert(rampPhase(240-i*80,i)==RampPhase::Inspection);checks+=4;}std::cout<<checks<<" aircraft layout/ramp checks passed\n";}

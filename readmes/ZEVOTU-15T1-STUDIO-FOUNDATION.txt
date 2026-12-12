@@ -1,0 +1,6 @@
+15T.1 — Eleeveon Studio application foundation
+Cumulative over 15S.2. Extract into the repository root, replacing matching files.
+Open: open-eleeveon-studio.cmd (Windows) or python3 -m studio (desktop).
+Studio creates independent SDK console applications using the existing generator, opens existing generated projects, displays metadata and browses text files read-only.
+To stage an installable Hub package: create out/catalog, then run python scripts/stage_studio.py out/catalog/eleeveon.studio. Add out/catalog in Hub and install Studio. Python 3 with Tkinter remains required. The package does not include compiled SDK binaries. See studio/README.md.
+Verification: 7 Studio core/packaging tests and 3 Tk GUI tests passed, plus 90 existing Python regression tests under Linux/Xvfb. The installed Studio was executed through the existing package manager in headless create/inspect modes. No C++ game source changed; no full C++ build, Windows GUI acceptance or Android APK/device acceptance performed. No scene editor or graphical SDK application template yet.

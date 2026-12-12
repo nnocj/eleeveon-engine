@@ -1,0 +1,8 @@
+# Z30C–D / Q–R increment 1
+Two-stage fuel telemetry, reserve-limited first-stage burn for tower-profile vehicles, independent detached-stage integration and experimental vertical braking. The existing active fuel field remains authoritative for compatibility with transfer code. Reserve is a provisional 12% for tower-profile vehicles, not a validated return budget. No target-site guidance, tower capture, extra side tanks, tracking cameras, audio events or vehicle lifecycle integration yet. Existing assisted capsule and refuelling paths remain unchanged. Native C++17 aerospace regression and independent fuel test passed; Windows and graphical build not tested.
+
+Increment 2: provisional rotating recovery site, lateral braking guidance, tower capture envelope and arm readiness state, recovery HUD. Site is a numerical launch-origin proxy, not mapped facility geometry. Full boostback, physical tower visuals, side boosters and camera tracking remain pending. Reserve assumptions 18% tower and 12% pad require mission tuning.
+
+Increment 3: independent boostback and entry braking burns, HUD phase labels, reserve floors and regression assertions. Guidance is approximate and not validated for complete return-to-site trajectories. Side boosters and tracking cameras remain pending.
+
+Increment 4: F9 toggles the detached first-stage tracking view during local flight. F7 retains existing camera modes. Rendering reads booster state without modifying simulation. Transfer/surface views retain priority. Active booster recovery prevents orbital time warp. Booster view is a simplified upright model; tower geometry, side boosters, and transfer-phase tracking remain outstanding. Windows graphics build not verified.

@@ -1,0 +1,4 @@
+Z14 initial performance/audio/surface centre drop-in, based on installed Z13GH plus naming fix.
+Extract at project root. Build with ZEVOTU_OPT=-O1 bash make-windows-release.sh.
+Space Centre: surface map 31000,16000 (atlas units); access from airport road at 32000,15000. Exit vehicle, walk to road end, E opens existing spacecraft selection with geographically anchored launch. This is not yet seamless 3D boarding/launch or return; existing aerospace view remains. English synthesized flight phase calls use Airport volume. Map skips background 3D rendering. Economy building detail threshold reduced to 35 m. Spatial queries and nearby light rejection reduce work; no full streaming or worker-thread architecture yet.
+Tests: standalone site land/coordinate check, airport audio, bilingual scheduler, mixer and aerospace tests passed on Linux. Full Windows build, road traversal, audio and frame timings unverified. Ctrl+F6 diagnostics; terminal PERF output every 5 seconds.

@@ -1,0 +1,4 @@
+15Q.3 cumulative drop-in; overlay original repository root. All 120 previous paths retained.
+New: hub/preferences.py, hub/shortcuts.py, scripts/install_hub.py, Install-EleeveonHub.cmd, Uninstall-EleeveonHub.cmd, tests/test_hub_management.py, this note.
+Updated: hub/core.py, hub/__main__.py, hub/gui.py, hub/README.md, README.md, docs/ROADMAP.md, scripts/check_platform.py, tests/test_hub_gui.py.
+Windows per-user script installer requires Python 3 with Tkinter; no bundled Python or MSI. Persistent catalogs and explicit Windows shortcuts; no network distribution. Keep source scripts for uninstall. Do not install/update while Hub/app is running. Linux tests: 9 management, 8 Hub, 11 package, 5 actual Tk, 2 platform runner passed. Windows shortcut calls simulated; Windows/game/Android acceptance pending. No full C++ rerun. Native research remains paused. Next 15R.

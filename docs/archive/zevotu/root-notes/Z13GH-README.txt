@@ -1,0 +1,1 @@
+Z13GH cumulative over Z13ABEF. F7 cycles seven cameras including front exterior. Surface map F2 opens orbital chart; orange marker distinguishes planned 200 km orbit from deployed station. Headlight surface decals are bounded approximations, not full dynamic lighting; active road vehicle and grounded aircraft only. Windows compilation and visual testing pending.

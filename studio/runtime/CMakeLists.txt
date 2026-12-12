@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(EleeveonStudioPreview LANGUAGES C CXX)
+include("${CMAKE_CURRENT_LIST_DIR}/../../cmake/DesktopRaylib.cmake")
+find_package(EleeveonEngine 0.1.0 EXACT CONFIG REQUIRED)
+add_executable(scene-preview main.cpp)
+target_compile_features(scene-preview PRIVATE cxx_std_17)
+target_link_libraries(scene-preview PRIVATE Eleeveon::Engine raylib)
+install(TARGETS scene-preview RUNTIME DESTINATION .)

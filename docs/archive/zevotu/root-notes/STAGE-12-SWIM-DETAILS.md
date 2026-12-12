@@ -1,0 +1,2 @@
+# Combined water detail increment
+Procedural third-person swim pose, movement-driven surface droplets, and bounded riverbed vegetation rendering. No new dependencies. Existing ferry and dock behavior is unchanged. Gangways, estuary connectivity, physical waterfall interaction and full graphical verification remain outstanding. Four standalone water tests passed; graphical integration not compiled.

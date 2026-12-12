@@ -1,0 +1,2 @@
+# Transfer camera controls
+During transfer: left/right or A/D rotate, up/down or W/S dolly, mouse wheel zoom, either mouse button drag rotates. F7 cycles existing modes; Shift+F7 reverses. Cabin uses the same approximate trajectory body positions as exterior. Camera inputs do not command propulsion. Existing non-transfer controls retained. No Windows build or graphical verification performed. Cabin orientation is not yet tied to vehicle attitude; star background remains screen-space.

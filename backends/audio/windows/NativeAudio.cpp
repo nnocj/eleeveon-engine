@@ -1,0 +1,17 @@
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+#include <mmsystem.h>
+#include "eleeveon/audio/Audio.hpp"
+#include <stdexcept>
+namespace eleeveon::audio {
+void playNative(const std::vector<std::int16_t>& data,unsigned rate,const std::string& device){if(data.empty()||data.size()%2||rate<8000||rate>192000||data.size()/2>30u*rate||device!="default")throw std::invalid_argument("invalid audio output");WAVEFORMATEX f{};f.wFormatTag=WAVE_FORMAT_PCM;f.nChannels=2;f.nSamplesPerSec=rate;f.wBitsPerSample=16;f.nBlockAlign=4;f.nAvgBytesPerSec=rate*4;HWAVEOUT out=nullptr;HANDLE event=CreateEventW(nullptr,FALSE,FALSE,nullptr);if(!event)throw std::runtime_error("audio event creation failed");if(waveOutOpen(&out,WAVE_MAPPER,&f,reinterpret_cast<DWORD_PTR>(event),0,CALLBACK_EVENT)!=MMSYSERR_NOERROR){CloseHandle(event);throw std::runtime_error("waveOut open failed");}WAVEHDR h{};h.lpData=reinterpret_cast<LPSTR>(const_cast<std::int16_t*>(data.data()));h.dwBufferLength=DWORD(data.size()*sizeof(std::int16_t));bool prepared=waveOutPrepareHeader(out,&h,sizeof(h))==MMSYSERR_NOERROR;bool ok=prepared&&waveOutWrite(out,&h,sizeof(h))==MMSYSERR_NOERROR;if(ok){auto deadline=GetTickCount64()+1000+1000*data.size()/2/rate;while(!(h.dwFlags&WHDR_DONE)){auto now=GetTickCount64();if(now>=deadline||WaitForSingleObject(event,DWORD(deadline-now))!=WAIT_OBJECT_0){ok=false;break;}}}if(!ok)waveOutReset(out);if(prepared)waveOutUnprepareHeader(out,&h,sizeof(h));waveOutClose(out);CloseHandle(event);if(!ok)throw std::runtime_error("waveOut playback failed");}
+void streamNative(const StreamSource& source,unsigned rate,const std::string& device){
+ if(!source||rate<8000||rate>192000||device!="default")throw std::invalid_argument("invalid stream output");
+ WAVEFORMATEX f{};f.wFormatTag=WAVE_FORMAT_PCM;f.nChannels=2;f.nSamplesPerSec=rate;f.wBitsPerSample=16;f.nBlockAlign=4;f.nAvgBytesPerSec=rate*4;
+ struct Output{HWAVEOUT out=nullptr;HANDLE event=nullptr;WAVEHDR h[2]{};bool prepared[2]{};std::vector<std::int16_t> data[2];~Output(){if(out){waveOutReset(out);for(int i=0;i<2;i++)if(prepared[i])waveOutUnprepareHeader(out,&h[i],sizeof(WAVEHDR));waveOutClose(out);}if(event)CloseHandle(event);}} o;
+ o.event=CreateEventW(nullptr,FALSE,FALSE,nullptr);if(!o.event||waveOutOpen(&o.out,WAVE_MAPPER,&f,reinterpret_cast<DWORD_PTR>(o.event),0,CALLBACK_EVENT)!=MMSYSERR_NOERROR)throw std::runtime_error("waveOut stream open failed");
+ bool ended=false;int pending=0;auto fill=[&](int i){if(ended)return;auto data=source();if(data.empty()){ended=true;return;}if(data.size()%2||data.size()/2>rate)throw std::invalid_argument("invalid stream block");o.data[i]=std::move(data);auto& h=o.h[i];h={};h.lpData=reinterpret_cast<LPSTR>(o.data[i].data());h.dwBufferLength=DWORD(o.data[i].size()*sizeof(std::int16_t));if(waveOutPrepareHeader(o.out,&h,sizeof(h))!=MMSYSERR_NOERROR)throw std::runtime_error("stream prepare failed");o.prepared[i]=true;if(waveOutWrite(o.out,&h,sizeof(h))!=MMSYSERR_NOERROR)throw std::runtime_error("stream write failed");++pending;};fill(0);fill(1);
+ while(pending){if(WaitForSingleObject(o.event,2000)!=WAIT_OBJECT_0)throw std::runtime_error("stream playback timeout");for(int i=0;i<2;i++)if(o.prepared[i]&&(o.h[i].dwFlags&WHDR_DONE)){if(waveOutUnprepareHeader(o.out,&o.h[i],sizeof(WAVEHDR))!=MMSYSERR_NOERROR)throw std::runtime_error("stream unprepare failed");o.prepared[i]=false;--pending;fill(i);}}
+}
+}

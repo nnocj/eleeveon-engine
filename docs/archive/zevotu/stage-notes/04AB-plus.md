@@ -1,0 +1,1 @@
+Cumulative 04AB plus climate foundation. Ctrl+G displays deterministic ice, land and ocean classification. Climate and solar geometry are standalone functions; not yet connected to surface terrain, weather or lighting. Existing 4 km square remains unchanged. 32 km expansion, settlement and road engineering remain pending. Native Windows graphical build not verified.

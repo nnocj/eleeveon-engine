@@ -1,0 +1,3 @@
+#include "eleeveon/engine/RuntimeConfig.hpp"
+#include <cassert>
+int main(){using namespace eleeveon::engine;std::vector<std::string> warnings;auto root=std::filesystem::temp_directory_path()/"labadi09a_config_test";std::filesystem::create_directories(root);auto path=root/"runtime.cfg";{std::ofstream f(path);f<<"width=1280\nheight=bad\ntarget_fps=30\nmusic_volume=nan\nprofiler=true\nplanned_width_km=8\nunknown=1\n";}auto c=RuntimeConfig::load(path.string(),warnings);assert(c.width==1280&&c.height==640&&c.targetFPS==30&&c.musicVolume==.3f&&c.profiler&&warnings.size()==3);assert(discoverAssets(root).size()==1);FrameProfiler p;for(int i=0;i<100;++i)p.sample(.01);assert(std::abs(p.fps-100)<.001);std::filesystem::remove_all(root);}

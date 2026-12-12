@@ -1,0 +1,1 @@
+Increment 9: thrust-derived smoothed visual tilt, nozzle-aligned expanding exhaust, local terrain datum correction and horizontal velocity/attitude telemetry. Attitude is visual only; terrain collision remains spherical. Windows rendering not tested.

@@ -1,0 +1,4 @@
+15S.2 — Earth universe catalog foundation
+Cumulative over 15S.1; extract over original project root. All previous drop-in entries retained.
+Added 25 environment nodes using the existing Eleeveon Engine catalog and a separate Earth content staging command. No Zevotu geography or gameplay changed, no native backend development resumed. Earth remains planned-not-playable, not a second game executable. See docs/universes/earth/OVERVIEW.md for sources, model limitations, CLI commands and separate content packaging instructions.
+Verification: Earth C++ catalog test compiled and passed with actual engine source; 90 discovered Python tests passed on Linux/Xvfb. Existing environment CLI returned Earth gravity 9.81668 m/s^2 and orbital period 31558948 s. No real Windows/Android compilation or full C++ regression rerun. Next 15T.1 Eleeveon Studio application foundation.

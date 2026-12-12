@@ -1,0 +1,2 @@
+# Natural environments
+Atlas coordinates are converted to metres by Terrain::scale. Coastal distance and local height differences classify sites. Farm plots store stable seeded identifiers, crop type and row coordinates independently of rendering. Infrastructure buffers exclude candidate sites. This is decorative agriculture: no crop growth, ownership, water simulation or rock collision yet. Wetland sites show reeds, not hydrologically simulated water. The thresholds are provisional and require visual tuning.

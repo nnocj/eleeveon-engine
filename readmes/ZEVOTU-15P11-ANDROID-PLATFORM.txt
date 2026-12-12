@@ -1,0 +1,7 @@
+15P.11 Android platform foundation (cumulative over Raylib production reset)
+Extract into the existing eleeveon-engine directory, replacing matching files.
+Windows: unchanged Raylib-only build-and-play.sh.
+Android: open packaging/android/README.md for SDK requirements, Gradle build and limitations.
+Android-only shader fallbacks are temporary; 15P.12 is the next phase.
+Tests: host asset staging, campus atlas, navigation map and map viewport passed.
+Android SDK/NDK and Gradle unavailable in the delivery environment; no APK is included.

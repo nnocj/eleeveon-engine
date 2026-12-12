@@ -1,0 +1,1 @@
+Adds terrain shoulder drop detection, height-aware edge crossing query and safer road recovery selection. Ground guardrail rendering and live collision integration are deferred pending junction-aware shared geometry. Tunnels and retaining walls remain pending. Standalone C++17 edge safety test passed. Windows build not verified.

@@ -1,0 +1,13 @@
+#include "eleeveon/ui/UI.hpp"
+#include "eleeveon/graphics/NativeGL.hpp"
+#include "eleeveon/audio/Audio.hpp"
+#include <iostream>
+#include <chrono>
+#include <thread>
+#include <algorithm>
+using namespace eleeveon;
+int main(int argc,char**argv){try{bool smoke=argc==2&&std::string(argv[1])=="--smoke";if(argc>1&&!smoke)throw std::invalid_argument("usage: eleeveon-native-ui [--smoke]");auto w=platform::openNativeWindow({800,480,"Eleeveon native UI"});auto renderer=graphics::makeOpenGLRenderer(*w);graphics::DrawList draw;ui::Context ctx;double gain=.5;bool sound=true;int count=0;auto frame=[&](const std::vector<platform::WindowEvent>& events){int width=w->width(),height=w->height();if(width<=0||height<=0)return;draw.clear();ctx.begin(draw,width,height,events);ui::Rect panel{12,12,double(std::max(0,std::min(width-24,420))),double(std::max(0,height-24))};ctx.panel(panel);ui::Column col(panel);ctx.label(col.next(30),"ELEEVEON NATIVE UI",3);ctx.label(col.next(24),"PORTABLE CONTROLS");if(ctx.button("play",col.next(36),"PLAY TEST TONE")){count++;
+#ifdef ELEEVEON_HAS_NATIVE_AUDIO
+ if(sound&&!smoke){try{audio::Mixer mixer;mixer.master(gain);mixer.play(std::make_shared<audio::Clip>(audio::tone(660,.12)));audio::playNative(audio::pcm16(mixer.render(5760)),48000);}catch(const std::exception&e){std::cerr<<"Audio: "<<e.what()<<'\n';}}
+#endif
+ }ctx.checkbox("sound",col.next(36),"ENABLE SOUND",sound);ctx.label(col.next(22),"VOLUME "+std::to_string(int(gain*100))+"%");ctx.slider("volume",col.next(24),gain,0,1,.05);ctx.label(col.next(24),"TEST COUNT: "+std::to_string(count));ctx.label(col.next(24),"TAB / ENTER / ARROWS");ctx.end();renderer->begin(width,height,{14,21,31,255});renderer->draw(draw);};if(smoke){frame({});auto bg=renderer->readPixel(13,13);if(bg.r!=32||bg.g!=44)throw std::runtime_error("UI panel framebuffer mismatch");using E=platform::WindowEvent;frame({{E::Kind::PointerButton,"primary",true,0,0,30,110},{E::Kind::PointerButton,"primary",false,0,0,30,110}});if(count!=1)throw std::runtime_error("UI button activation mismatch");auto button=renderer->readPixel(200,115);if(button.b<90)throw std::runtime_error("UI control framebuffer mismatch");w->present();std::cout<<"PASS: native UI framebuffer and button activation\n";return 0;}while(true){auto es=w->poll();bool quit=false;for(auto&e:es)if(e.kind==platform::WindowEvent::Kind::Close||(e.kind==platform::WindowEvent::Kind::Key&&e.key=="escape"&&e.down))quit=true;if(quit)break;frame(es);w->present();std::this_thread::sleep_for(std::chrono::milliseconds(16));}return 0;}catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

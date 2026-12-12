@@ -1,0 +1,13 @@
+Original upload retains these uncompiled snapshots:
+src/rendering/SceneSimulation.cpp.before-auto-flight
+src/rendering/SceneSimulation.cpp.pre-fix
+src/rendering/SceneSimulation.cpp.before-lift-correction
+src/rendering/SceneSimulation.cpp.before-takeoff-upgrade
+src/rendering/SceneSimulation.cpp.bak
+include/eleeveon/engine/AircraftPhysics.hpp.pre-fix
+include/eleeveon/engine/AircraftPhysics.hpp.before-lift-correction
+include/eleeveon/engine/AircraftPhysics.hpp.bak
+include/eleeveon/engine/AircraftPhysics.hpp.before-airborne-stability
+include/eleeveon/engine/FlightAssist.hpp.before-lift-correction
+include/eleeveon/engine/AerospaceView.hpp.bak
+include/eleeveon/engine/AircraftPhysics.hpp.before-takeoff-upgrade

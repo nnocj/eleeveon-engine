@@ -1,0 +1,4 @@
+#include "eleeveon/engine/VehicleGeometry.hpp"
+#include <iostream>
+using namespace eleeveon::engine;
+int main(){for(int i=0;i<6;++i){auto v=vehicleDesign(static_cast<VehicleKind>(i));size_t windows=0;for(auto b:v.boxes){auto m=mobileVehicleGlazing(b);if(b.part==VehiclePart::Glass||b.part==VehiclePart::DoorGlass){++windows;if(m.w<.05f||m.d<.05f||m.y!=b.y||m.h!=b.h)return 1;if(!mobileVehiclePartVisible(b.part,i==5,0))return 2;}else if(m.x!=b.x||m.y!=b.y||m.z!=b.z||m.w!=b.w||m.h!=b.h||m.d!=b.d)return 3;if(b.part==VehiclePart::Seat&&!mobileVehiclePartVisible(b.part,i==5,1))return 4;if(b.part==VehiclePart::Body&&!mobileVehiclePartVisible(b.part,i==5,0))return 5;}if(i!=5&&windows==0)return 6;}if(mobileVehiclePartVisible(VehiclePart::Seat,false,0)||!mobileVehiclePartVisible(VehiclePart::Seat,true,0))return 7;std::cout<<"Mobile glazing and exterior visibility passed for all six vehicle types\n";}

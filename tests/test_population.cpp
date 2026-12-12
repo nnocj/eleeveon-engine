@@ -1,0 +1,3 @@
+#include "eleeveon/engine/PopulationSimulation.hpp"
+#include <cassert>
+int main(){using namespace eleeveon::engine;assert(populationAdvance(0,1,2)==1);assert(populationAdvance(3,0,1)<3);PopulationRecords a{{100,{12.5f,{45,3}}}},b;assert(writePopulation("population-test.save",a));assert(readPopulation("population-test.save",b));assert(b.at(100).distance==12.5f&&b.at(100).relationship.trust==45);std::ofstream("population-test.save")<<"LABADI_POPULATION_1 1\n100 2 101 0\n";assert(!readPopulation("population-test.save",b));assert(b.at(100).relationship.encounters==3);std::filesystem::remove("population-test.save");}

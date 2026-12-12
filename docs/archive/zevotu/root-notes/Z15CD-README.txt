@@ -1,0 +1,1 @@
+Z15CD partial: camera-relative procedural ground/cloud proxy and animated multi-nozzle exhaust. Apply after Z15AB. Actual atlas continuity and physical boarding are not implemented. Windows compilation and visual testing pending.

@@ -1,0 +1,569 @@
+{
+  "pack": "Labadi Animals and Wildlife",
+  "version": "1.0",
+  "asset_count": 28,
+  "format": "RGBA PNG",
+  "orientation": "right, illustrative top-down/three-quarter",
+  "animals": [
+    {
+      "id": "goat",
+      "name": "Goat",
+      "category": "domestic",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/domestic/goat/goat_00.png",
+        "assets/objects/animals/domestic/goat/goat_01.png",
+        "assets/objects/animals/domestic/goat/goat_02.png",
+        "assets/objects/animals/domestic/goat/goat_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/domestic/goat/goat_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "sheep",
+      "name": "Sheep",
+      "category": "domestic",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/domestic/sheep/sheep_00.png",
+        "assets/objects/animals/domestic/sheep/sheep_01.png",
+        "assets/objects/animals/domestic/sheep/sheep_02.png",
+        "assets/objects/animals/domestic/sheep/sheep_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/domestic/sheep/sheep_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "cow",
+      "name": "Cow",
+      "category": "domestic",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/domestic/cow/cow_00.png",
+        "assets/objects/animals/domestic/cow/cow_01.png",
+        "assets/objects/animals/domestic/cow/cow_02.png",
+        "assets/objects/animals/domestic/cow/cow_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/domestic/cow/cow_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "donkey",
+      "name": "Donkey",
+      "category": "domestic",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/domestic/donkey/donkey_00.png",
+        "assets/objects/animals/domestic/donkey/donkey_01.png",
+        "assets/objects/animals/domestic/donkey/donkey_02.png",
+        "assets/objects/animals/domestic/donkey/donkey_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/domestic/donkey/donkey_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "pig",
+      "name": "Pig",
+      "category": "domestic",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/domestic/pig/pig_00.png",
+        "assets/objects/animals/domestic/pig/pig_01.png",
+        "assets/objects/animals/domestic/pig/pig_02.png",
+        "assets/objects/animals/domestic/pig/pig_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/domestic/pig/pig_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "category": "domestic",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/domestic/dog/dog_00.png",
+        "assets/objects/animals/domestic/dog/dog_01.png",
+        "assets/objects/animals/domestic/dog/dog_02.png",
+        "assets/objects/animals/domestic/dog/dog_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/domestic/dog/dog_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "cat",
+      "name": "Cat",
+      "category": "domestic",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/domestic/cat/cat_00.png",
+        "assets/objects/animals/domestic/cat/cat_01.png",
+        "assets/objects/animals/domestic/cat/cat_02.png",
+        "assets/objects/animals/domestic/cat/cat_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/domestic/cat/cat_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "category": "domestic",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/domestic/chicken/chicken_00.png",
+        "assets/objects/animals/domestic/chicken/chicken_01.png",
+        "assets/objects/animals/domestic/chicken/chicken_02.png",
+        "assets/objects/animals/domestic/chicken/chicken_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/domestic/chicken/chicken_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "elephant",
+      "name": "African Elephant",
+      "category": "savannah",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/savannah/elephant/elephant_00.png",
+        "assets/objects/animals/savannah/elephant/elephant_01.png",
+        "assets/objects/animals/savannah/elephant/elephant_02.png",
+        "assets/objects/animals/savannah/elephant/elephant_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/savannah/elephant/elephant_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "giraffe",
+      "name": "Giraffe",
+      "category": "savannah",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/savannah/giraffe/giraffe_00.png",
+        "assets/objects/animals/savannah/giraffe/giraffe_01.png",
+        "assets/objects/animals/savannah/giraffe/giraffe_02.png",
+        "assets/objects/animals/savannah/giraffe/giraffe_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/savannah/giraffe/giraffe_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "zebra",
+      "name": "Zebra",
+      "category": "savannah",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/savannah/zebra/zebra_00.png",
+        "assets/objects/animals/savannah/zebra/zebra_01.png",
+        "assets/objects/animals/savannah/zebra/zebra_02.png",
+        "assets/objects/animals/savannah/zebra/zebra_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/savannah/zebra/zebra_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "lion",
+      "name": "Lion",
+      "category": "savannah",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/savannah/lion/lion_00.png",
+        "assets/objects/animals/savannah/lion/lion_01.png",
+        "assets/objects/animals/savannah/lion/lion_02.png",
+        "assets/objects/animals/savannah/lion/lion_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/savannah/lion/lion_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "antelope",
+      "name": "Antelope",
+      "category": "savannah",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/savannah/antelope/antelope_00.png",
+        "assets/objects/animals/savannah/antelope/antelope_01.png",
+        "assets/objects/animals/savannah/antelope/antelope_02.png",
+        "assets/objects/animals/savannah/antelope/antelope_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/savannah/antelope/antelope_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "buffalo",
+      "name": "African Buffalo",
+      "category": "savannah",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/savannah/buffalo/buffalo_00.png",
+        "assets/objects/animals/savannah/buffalo/buffalo_01.png",
+        "assets/objects/animals/savannah/buffalo/buffalo_02.png",
+        "assets/objects/animals/savannah/buffalo/buffalo_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/savannah/buffalo/buffalo_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "warthog",
+      "name": "Warthog",
+      "category": "savannah",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/savannah/warthog/warthog_00.png",
+        "assets/objects/animals/savannah/warthog/warthog_01.png",
+        "assets/objects/animals/savannah/warthog/warthog_02.png",
+        "assets/objects/animals/savannah/warthog/warthog_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/savannah/warthog/warthog_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "ostrich",
+      "name": "Ostrich",
+      "category": "savannah",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/savannah/ostrich/ostrich_00.png",
+        "assets/objects/animals/savannah/ostrich/ostrich_01.png",
+        "assets/objects/animals/savannah/ostrich/ostrich_02.png",
+        "assets/objects/animals/savannah/ostrich/ostrich_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/savannah/ostrich/ostrich_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "monkey",
+      "name": "Monkey",
+      "category": "forest",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/forest/monkey/monkey_00.png",
+        "assets/objects/animals/forest/monkey/monkey_01.png",
+        "assets/objects/animals/forest/monkey/monkey_02.png",
+        "assets/objects/animals/forest/monkey/monkey_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/forest/monkey/monkey_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "leopard",
+      "name": "Leopard",
+      "category": "forest",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/forest/leopard/leopard_00.png",
+        "assets/objects/animals/forest/leopard/leopard_01.png",
+        "assets/objects/animals/forest/leopard/leopard_02.png",
+        "assets/objects/animals/forest/leopard/leopard_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/forest/leopard/leopard_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "pangolin",
+      "name": "Pangolin",
+      "category": "forest",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/forest/pangolin/pangolin_00.png",
+        "assets/objects/animals/forest/pangolin/pangolin_01.png",
+        "assets/objects/animals/forest/pangolin/pangolin_02.png",
+        "assets/objects/animals/forest/pangolin/pangolin_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/forest/pangolin/pangolin_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "chimpanzee",
+      "name": "Chimpanzee",
+      "category": "forest",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/forest/chimpanzee/chimpanzee_00.png",
+        "assets/objects/animals/forest/chimpanzee/chimpanzee_01.png",
+        "assets/objects/animals/forest/chimpanzee/chimpanzee_02.png",
+        "assets/objects/animals/forest/chimpanzee/chimpanzee_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/forest/chimpanzee/chimpanzee_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "hippopotamus",
+      "name": "Hippopotamus",
+      "category": "wetlands",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/wetlands/hippopotamus/hippopotamus_00.png",
+        "assets/objects/animals/wetlands/hippopotamus/hippopotamus_01.png",
+        "assets/objects/animals/wetlands/hippopotamus/hippopotamus_02.png",
+        "assets/objects/animals/wetlands/hippopotamus/hippopotamus_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/wetlands/hippopotamus/hippopotamus_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "crocodile",
+      "name": "Crocodile",
+      "category": "wetlands",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/wetlands/crocodile/crocodile_00.png",
+        "assets/objects/animals/wetlands/crocodile/crocodile_01.png",
+        "assets/objects/animals/wetlands/crocodile/crocodile_02.png",
+        "assets/objects/animals/wetlands/crocodile/crocodile_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/wetlands/crocodile/crocodile_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "heron",
+      "name": "Heron",
+      "category": "wetlands",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/wetlands/heron/heron_00.png",
+        "assets/objects/animals/wetlands/heron/heron_01.png",
+        "assets/objects/animals/wetlands/heron/heron_02.png",
+        "assets/objects/animals/wetlands/heron/heron_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/wetlands/heron/heron_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "duck",
+      "name": "Duck",
+      "category": "wetlands",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/wetlands/duck/duck_00.png",
+        "assets/objects/animals/wetlands/duck/duck_01.png",
+        "assets/objects/animals/wetlands/duck/duck_02.png",
+        "assets/objects/animals/wetlands/duck/duck_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/wetlands/duck/duck_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "sea_turtle",
+      "name": "Sea Turtle",
+      "category": "coast",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/coast/sea_turtle/sea_turtle_00.png",
+        "assets/objects/animals/coast/sea_turtle/sea_turtle_01.png",
+        "assets/objects/animals/coast/sea_turtle/sea_turtle_02.png",
+        "assets/objects/animals/coast/sea_turtle/sea_turtle_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/coast/sea_turtle/sea_turtle_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "crab",
+      "name": "Crab",
+      "category": "coast",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/coast/crab/crab_00.png",
+        "assets/objects/animals/coast/crab/crab_01.png",
+        "assets/objects/animals/coast/crab/crab_02.png",
+        "assets/objects/animals/coast/crab/crab_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/coast/crab/crab_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "reef_fish",
+      "name": "Reef Fish",
+      "category": "coast",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/coast/reef_fish/reef_fish_00.png",
+        "assets/objects/animals/coast/reef_fish/reef_fish_01.png",
+        "assets/objects/animals/coast/reef_fish/reef_fish_02.png",
+        "assets/objects/animals/coast/reef_fish/reef_fish_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/coast/reef_fish/reef_fish_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    },
+    {
+      "id": "dolphin",
+      "name": "Dolphin",
+      "category": "coast",
+      "source": "procedural original prototype art",
+      "facing": "right",
+      "frame_size": [
+        256,
+        256
+      ],
+      "animation_fps": 5,
+      "frames": [
+        "assets/objects/animals/coast/dolphin/dolphin_00.png",
+        "assets/objects/animals/coast/dolphin/dolphin_01.png",
+        "assets/objects/animals/coast/dolphin/dolphin_02.png",
+        "assets/objects/animals/coast/dolphin/dolphin_03.png"
+      ],
+      "sprite_sheet": "assets/objects/animals/coast/dolphin/dolphin_walk.png",
+      "notes": "Illustrative placeholder; collision and behaviours require engine integration"
+    }
+  ]
+}

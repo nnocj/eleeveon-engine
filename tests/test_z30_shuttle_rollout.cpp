@@ -1,0 +1,4 @@
+#include "eleeveon/engine/Aerospace.hpp"
+#include <cassert>
+using namespace eleeveon::engine;using namespace eleeveon::engine::space;
+int main(){Flight f;f.selectVehicle(1);f.launched=true;f.returning=true;f.shuttleRollout=true;f.p=position(f.planet,atlasToGeo(f.planet,aerospaceRunwayX,aerospaceTouchdownZ,aerospaceRunwayElevation));auto basis=frame(f.planet,geographic(f.planet,f.p));f.v=rotatingAirVelocity(f.planet,f.p)+basis.south*70;assert(f.recoveryClockRate()==1);for(int i=0;i<1500&&f.shuttleRollout&&!f.failed;++i)f.step(.02);assert(!f.failed&&!f.shuttleRollout&&f.shuttleTaxi);assert(f.rolloutDistance>650&&f.rolloutDistance<750);assert(f.airSpeed()<.2);for(int i=0;i<30000&&!f.landed&&!f.failed;++i){f.step(.02);auto q=surfaceFlightPosition(f.planet,f.p,f.time);assert(aerospacePavement(float(q.x),float(q.z)));}assert(f.landed&&!f.failed&&f.airSpeed()<.2);}

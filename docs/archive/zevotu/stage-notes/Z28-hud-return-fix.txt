@@ -1,0 +1,1 @@
+Apply after Z28-fuel-assist. Assisted mode enables the existing generic recovery model for all eight carriers; this is not a separate modeled capsule or realistic vehicle certification. HUD reset on mission open and HUD button restore. Numerical tests cover lunar ascent and home capture, not touchdown or Windows UI.

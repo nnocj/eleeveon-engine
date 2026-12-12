@@ -1,0 +1,5 @@
+# Native regional migration verification
+
+Linux C++17 build with native OpenGL and native audio enabled; Mesa OpenGL 3.3 forced under Xvfb. 23/23 CTest entries passed. `native_regional_tests` starts all five remote airports, checks walk/drive displacement, braking, parking/reboarding, draw list creation, simultaneous abstract touch actions, independent contact release, focus loss and keyboard mapping. `native_regional_framebuffer` opens an actual GL context, samples pixels and runs the shared road vehicle controller. `ldd eleeveon-worlds-native` lists X11/system/C++ libraries and no Raylib. Linux audio verification still uses the ALSA null sink from 15P.7.
+
+Windows graphical compilation, physical GPU performance, Android build and real-device touch/audio tests are not verified. Existing full Worlds rendering is unchanged and still needs Raylib; the native target is a separate regional gameplay preview. No claim of full-world migration, validated mobile support or desktop performance parity.

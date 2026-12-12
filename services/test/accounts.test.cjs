@@ -1,0 +1,14 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const a=require('../lib/accounts.cjs');
+const env={ENABLE_ACCOUNTS:'true',OIDC_ISSUER:'https://accounts.example/realms/eleeveon',OIDC_RESOURCE_CLIENT_ID:'eleeveon-services',OIDC_RESOURCE_CLIENT_SECRET:'a-unique-test-secret'};
+const cfg=a.configuration(env);
+const valid={active:true,iss:cfg.issuer,typ:'Bearer',aud:['eleeveon-services'],azp:'eleeveon-hub-desktop',client_id:'eleeveon-hub-desktop',exp:2000,sub:'id-one'};
+test('disabled by default; enabled needs HTTPS and server-only credential',()=>{assert.equal(a.configuration({}),null);for(const e of [{OIDC_ISSUER:'http://x'},{OIDC_ISSUER:'https://user@x'},{OIDC_ISSUER:'https://x?secret=foo'},{OIDC_RESOURCE_CLIENT_SECRET:''},{OIDC_RESOURCE_CLIENT_ID:'bad'}])assert.throws(()=>a.configuration({...env,...e}));});
+test('strict bearer parsing',()=>{assert.equal(a.bearer('Bearer a.b.c'),'a.b.c');for(const t of [undefined,'Basic xx','Bearer x y','Bearer a\n','Bearer '+ 'x'.repeat(16400)])assert.throws(()=>a.bearer(t),a.InvalidToken);});
+test('account identity never based on email',()=>{assert.deepEqual(a.identity({...valid,email:'someone@example.org'},cfg,1000),{issuer:cfg.issuer,subject:'id-one'});});
+for(const [name,change] of Object.entries({inactive:{active:false},wrongIssuer:{iss:'https://evil.example'},idToken:{typ:'ID'},wrongAudience:{aud:['other']},wrongClient:{azp:'other',client_id:'other'},clientConflict:{client_id:'eleeveon-hub-android'},expired:{exp:1000},notYetValid:{nbf:1001},missingExpiry:{exp:undefined},missingSubject:{sub:''},badSubject:{sub:'a\u0000b'}}))test('reject '+name,()=>assert.throws(()=>a.identity({...valid,...change},cfg,1000),a.InvalidToken));
+test('android client is accepted',()=>assert.equal(a.identity({...valid,azp:'eleeveon-hub-android',client_id:'eleeveon-hub-android'},cfg,1000).subject,'id-one'));
+test('introspection POST with fixed HTTPS destination and no redirects',async()=>{let hit=0;const result=await a.authenticate('Bearer opaque-token',cfg,async(url,o)=>{hit++;assert.equal(url,cfg.endpoint);assert.equal(o.redirect,'error');assert.equal(o.method,'POST');assert.equal(o.body.get('token'),'opaque-token');assert.ok(o.headers.Authorization.startsWith('Basic '));return new Response(JSON.stringify({...valid,exp:Math.floor(Date.now()/1000)+60}));});assert.equal(hit,1);assert.equal(result.subject,'id-one');});
+test('provider failure or oversized response fails closed',async()=>{for(const f of [async()=>{throw Error('network');},async()=>new Response('bad',{status:503}),async()=>new Response('a'.repeat(70000))])await assert.rejects(()=>a.authenticate('Bearer x',cfg,f),a.ProviderUnavailable);});
+test('provider inactive token fails closed',async()=>{await assert.rejects(()=>a.authenticate('Bearer x',cfg,async()=>new Response('{"active":false}')),a.InvalidToken);});

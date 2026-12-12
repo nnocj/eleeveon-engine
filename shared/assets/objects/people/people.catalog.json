@@ -1,0 +1,528 @@
+{
+  "schemaVersion": 1,
+  "pack": "Labadi Asset Pack 006 - People",
+  "spriteStyle": "stylized 2D 3/4 top-down vector",
+  "orientation": "top-down gameplay sprites",
+  "sheetCellSize": [
+    256,
+    256
+  ],
+  "sheetLayout": {
+    "columns": "frames 0-3",
+    "rows": "down, left, right, up"
+  },
+  "characters": [
+    {
+      "id": "resident_01",
+      "label": "Resident - teal shirt",
+      "category": "residents",
+      "sheet": "residents/resident_01/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "civilian"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "resident_02",
+      "label": "Resident - coral top",
+      "category": "residents",
+      "sheet": "residents/resident_02/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "civilian"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "resident_03",
+      "label": "Resident - yellow tee",
+      "category": "residents",
+      "sheet": "residents/resident_03/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "civilian"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "resident_04",
+      "label": "Resident - blue jacket",
+      "category": "residents",
+      "sheet": "residents/resident_04/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "civilian"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "resident_05",
+      "label": "Resident - cream dress",
+      "category": "residents",
+      "sheet": "residents/resident_05/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "civilian"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "resident_06",
+      "label": "Resident - purple shirt",
+      "category": "residents",
+      "sheet": "residents/resident_06/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "civilian"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "resident_07",
+      "label": "Resident - green top",
+      "category": "residents",
+      "sheet": "residents/resident_07/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "civilian"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "resident_08",
+      "label": "Resident - striped polo",
+      "category": "residents",
+      "sheet": "residents/resident_08/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "civilian"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "market_vendor_01",
+      "label": "Market vendor - apron",
+      "category": "workers",
+      "sheet": "workers/market_vendor_01/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "worker"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "market_vendor_02",
+      "label": "Shopkeeper - checked",
+      "category": "workers",
+      "sheet": "workers/market_vendor_02/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "worker"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "teacher_01",
+      "label": "Teacher - smart casual",
+      "category": "workers",
+      "sheet": "workers/teacher_01/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "worker"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "office_worker_01",
+      "label": "Office worker - formal",
+      "category": "workers",
+      "sheet": "workers/office_worker_01/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "worker"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "construction_01",
+      "label": "Construction worker",
+      "category": "workers",
+      "sheet": "workers/construction_01/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "worker"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "police_01",
+      "label": "Officer - navy uniform",
+      "category": "workers",
+      "sheet": "workers/police_01/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "worker"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "fisher_01",
+      "label": "Fisher - coastal outfit",
+      "category": "workers",
+      "sheet": "workers/fisher_01/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "worker"
+      ],
+      "facingDefault": "down"
+    },
+    {
+      "id": "visitor_01",
+      "label": "Visitor - travel outfit",
+      "category": "visitors",
+      "sheet": "visitors/visitor_01/spritesheet.png",
+      "frameSize": [
+        256,
+        256
+      ],
+      "sheetGrid": [
+        4,
+        4
+      ],
+      "directions": {
+        "down": 0,
+        "left": 1,
+        "right": 2,
+        "up": 3
+      },
+      "framesPerDirection": 4,
+      "frameRate": 7,
+      "anchor": [
+        128,
+        208
+      ],
+      "collisionRadius": 17,
+      "worldScale": 0.45,
+      "roles": [
+        "visitor"
+      ],
+      "facingDefault": "down"
+    }
+  ]
+}

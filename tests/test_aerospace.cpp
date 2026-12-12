@@ -1,0 +1,9 @@
+#include "eleeveon/engine/Aerospace.hpp"
+#include <cassert>
+int main(){using namespace eleeveon::engine::space;Flight f;f.reset();f.step(.02);assert(f.altitude()==2);f.launched=true;for(int i=0;i<500;++i)f.step(.02);assert(f.altitude()>100);assert(f.fuel<stages[0].propellant);assert(!f.failed);f.throttle=0;double fuel=f.fuel;f.step(.02);assert(f.fuel==fuel);assert(!f.separate());f.fuel=0;assert(f.separate());assert(f.stage==1&&f.fuel==stages[1].propellant);assert(!f.separate());f.reset();assert(!f.launched&&f.fuel==stages[0].propellant);;f.reset();f.launched=f.automatic=true;for(int i=0;i<100000&&!f.failed&&!f.orbit;++i)f.step(.02);assert(f.orbit&&!f.failed);assert(std::abs(f.speed()-circularSpeed(f.planet,f.altitude()))<25.);assert(f.safeWarp(20)==20);assert(f.periapsis()>180000);assert(f.apoapsis()<240000);assert(f.fuel>0);double period=2*pi*std::sqrt(std::pow(f.planet.radius+(f.apoapsis()+f.periapsis())/2,3)/f.planet.mu());for(int i=0;i<int(period/.02);++i)f.step(.02);assert(!f.failed&&f.altitude()>150000);assert(f.deploy());assert(!f.deploy());assert(f.createStation());assert(f.startRendezvous());for(int i=0;i<100000&&!f.docked&&!f.failed;++i)f.step(.02);assert(f.docked&&!f.failed);assert(f.range()<.01);assert(f.undock());assert(!f.docked);assert(f.startReturn());assert(f.safeWarp(20)==1);// Match the bounded recovery planner horizon: the selected deorbit window can
+// occur after the old 4000-second total test budget. Require real touchdown.
+assert(f.deorbit.valid);double recoveryStart=f.time, fuelBeforeRecovery=f.fuel;
+for(int i=0;i<1800000&&f.returning&&!f.failed&&!f.landed;++i)f.step(.02);
+assert(f.landed&&!f.failed);assert(f.chute&&f.peakHeat>0);assert(f.touchdownSpeed<8);
+assert(f.time-recoveryStart>=f.deorbit.wait);assert(f.fuel>=0&&f.fuel<fuelBeforeRecovery);
+assert(recoverySiteContact(f.planet,f.p,f.time,f.activeRecoveryMode()));}

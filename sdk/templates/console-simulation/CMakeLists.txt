@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(IndependentSimulation LANGUAGES CXX)
+find_package(EleeveonEngine 0.1.0 EXACT CONFIG REQUIRED)
+add_executable(independent-simulation main.cpp)
+target_link_libraries(independent-simulation PRIVATE Eleeveon::Engine)
+enable_testing()
+add_test(NAME independent_simulation COMMAND independent-simulation "${CMAKE_CURRENT_BINARY_DIR}/test-user-data")
+set_tests_properties(independent_simulation PROPERTIES PASS_REGULAR_EXPRESSION "position_m=10 velocity_mps=10 ticks=120")

@@ -1,0 +1,2 @@
+# Asset integration
+Separate world identity and geometry. A cached GLB can replace nearby procedural vegetation; far vegetation keeps simplified primitives. The cache owns GPU resources and is cleared before CloseWindow. Missing files are cached as misses until restart. Bounding-box height provides uniform scaling; the base is aligned to terrain. Squared distance avoids square roots for LOD classification. Imported meshes currently use tint only, not wind deformation or physical collision. GPU instancing and spatial indexing remain future work.

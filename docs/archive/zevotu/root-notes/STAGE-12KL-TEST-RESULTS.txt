@@ -1,0 +1,158 @@
+Internal ctest changing into directory: /tmp/labkl-build
+Test project /tmp/labkl-build
+      Start  1: systems_tests
+ 1/76 Test  #1: systems_tests ....................   Passed    0.00 sec
+      Start  2: world_tests
+ 2/76 Test  #2: world_tests ......................   Passed    0.00 sec
+      Start  3: terrain_tests
+ 3/76 Test  #3: terrain_tests ....................   Passed    0.00 sec
+      Start  4: character_tests
+ 4/76 Test  #4: character_tests ..................   Passed    0.00 sec
+      Start  5: atmosphere_tests
+ 5/76 Test  #5: atmosphere_tests .................   Passed    0.00 sec
+      Start  6: road_geometry_tests
+ 6/76 Test  #6: road_geometry_tests ..............   Passed    0.00 sec
+      Start  7: road_surface_tests
+ 7/76 Test  #7: road_surface_tests ...............   Passed    0.00 sec
+      Start  8: road_engineering_tests
+ 8/76 Test  #8: road_engineering_tests ...........   Passed    0.00 sec
+      Start  9: road_clearance_tests
+ 9/76 Test  #9: road_clearance_tests .............   Passed    0.00 sec
+      Start 10: road_obstacle_tests
+10/76 Test #10: road_obstacle_tests ..............   Passed    0.00 sec
+      Start 11: network_profiles_tests
+11/76 Test #11: network_profiles_tests ...........   Passed    0.00 sec
+      Start 12: building_geometry_tests
+12/76 Test #12: building_geometry_tests ..........   Passed    0.00 sec
+      Start 13: interior_tests
+13/76 Test #13: interior_tests ...................   Passed    0.00 sec
+      Start 14: building_services_tests
+14/76 Test #14: building_services_tests ..........   Passed    0.00 sec
+      Start 15: vehicle_physics_tests
+15/76 Test #15: vehicle_physics_tests ............   Passed    0.00 sec
+      Start 16: vehicle_geometry_tests
+16/76 Test #16: vehicle_geometry_tests ...........   Passed    0.00 sec
+      Start 17: vehicle_controller_tests
+17/76 Test #17: vehicle_controller_tests .........   Passed    0.00 sec
+      Start 18: traffic_tests
+18/76 Test #18: traffic_tests ....................   Passed    0.00 sec
+      Start 19: human_geometry_tests
+19/76 Test #19: human_geometry_tests .............   Passed    0.00 sec
+      Start 20: pedestrian_tests
+20/76 Test #20: pedestrian_tests .................   Passed    0.00 sec
+      Start 21: npc_schedule_tests
+21/76 Test #21: npc_schedule_tests ...............   Passed    0.00 sec
+      Start 22: npc_dialogue_tests
+22/76 Test #22: npc_dialogue_tests ...............   Passed    0.00 sec
+      Start 23: population_tests
+23/76 Test #23: population_tests .................   Passed    0.00 sec
+      Start 24: vegetation_tests
+24/76 Test #24: vegetation_tests .................   Passed    0.02 sec
+      Start 25: natural_environment_tests
+25/76 Test #25: natural_environment_tests ........   Passed    0.00 sec
+      Start 26: environmental_objects_tests
+26/76 Test #26: environmental_objects_tests ......   Passed    0.00 sec
+      Start 27: weather_tests
+27/76 Test #27: weather_tests ....................   Passed    0.00 sec
+      Start 28: environmental_lod_tests
+28/76 Test #28: environmental_lod_tests ..........   Passed    0.00 sec
+      Start 29: graphics_quality_tests
+29/76 Test #29: graphics_quality_tests ...........   Passed    0.12 sec
+      Start 30: runtime_config_tests
+30/76 Test #30: runtime_config_tests .............   Passed    0.00 sec
+      Start 31: foundation_tests
+31/76 Test #31: foundation_tests .................   Passed    0.00 sec
+      Start 32: save_version_tests
+32/76 Test #32: save_version_tests ...............   Passed    0.00 sec
+      Start 33: resource_lifecycle_tests
+33/76 Test #33: resource_lifecycle_tests .........   Passed    0.00 sec
+      Start 34: scene_state_tests
+34/76 Test #34: scene_state_tests ................   Passed    0.00 sec
+      Start 35: follow_camera_tests
+35/76 Test #35: follow_camera_tests ..............   Passed    0.00 sec
+      Start 36: human_pose_extended_tests
+36/76 Test #36: human_pose_extended_tests ........   Passed    0.00 sec
+      Start 37: camera_clearance_tests
+37/76 Test #37: camera_clearance_tests ...........   Passed    0.00 sec
+      Start 38: character_clearance_tests
+38/76 Test #38: character_clearance_tests ........   Passed    0.00 sec
+      Start 39: riding_pose_tests
+39/76 Test #39: riding_pose_tests ................   Passed    0.00 sec
+      Start 40: posture_headroom_tests
+40/76 Test #40: posture_headroom_tests ...........   Passed    0.00 sec
+      Start 41: boarding_tests
+41/76 Test #41: boarding_tests ...................   Passed    0.00 sec
+      Start 42: road_support_tests
+42/76 Test #42: road_support_tests ...............   Passed    0.00 sec
+      Start 43: road_barrier_tests
+43/76 Test #43: road_barrier_tests ...............   Passed    0.00 sec
+      Start 44: road_junction_solver_tests
+44/76 Test #44: road_junction_solver_tests .......   Passed    0.00 sec
+      Start 45: road_earthwork_tests
+45/76 Test #45: road_earthwork_tests .............   Passed    0.00 sec
+      Start 46: road_diagnostics_tests
+46/76 Test #46: road_diagnostics_tests ...........   Passed    0.00 sec
+      Start 47: navigation_map_tests
+47/76 Test #47: navigation_map_tests .............   Passed    0.00 sec
+      Start 48: vehicle_animation_tests
+48/76 Test #48: vehicle_animation_tests ..........   Passed    0.00 sec
+      Start 49: vehicle_lights_tests
+49/76 Test #49: vehicle_lights_tests .............   Passed    0.00 sec
+      Start 50: vehicle_interior_tests
+50/76 Test #50: vehicle_interior_tests ...........   Passed    0.00 sec
+      Start 51: map_viewport_tests
+51/76 Test #51: map_viewport_tests ...............   Passed    0.00 sec
+      Start 52: road_routing_tests
+52/76 Test #52: road_routing_tests ...............   Passed    0.00 sec
+      Start 53: vehicle_suspension_tests
+53/76 Test #53: vehicle_suspension_tests .........   Passed    0.00 sec
+      Start 54: presentation_tests
+54/76 Test #54: presentation_tests ...............   Passed    0.00 sec
+      Start 55: cinematic_tests
+55/76 Test #55: cinematic_tests ..................   Passed    0.00 sec
+      Start 56: presentation_audio_tests
+56/76 Test #56: presentation_audio_tests .........   Passed    0.00 sec
+      Start 57: audio_mixer_tests
+57/76 Test #57: audio_mixer_tests ................   Passed    0.00 sec
+      Start 58: radio_tests
+58/76 Test #58: radio_tests ......................   Passed    0.00 sec
+      Start 59: controls_tests
+59/76 Test #59: controls_tests ...................   Passed    0.00 sec
+      Start 60: audio_preferences_tests
+60/76 Test #60: audio_preferences_tests ..........   Passed    0.00 sec
+      Start 61: audio_persistence_tests
+61/76 Test #61: audio_persistence_tests ..........   Passed    0.00 sec
+      Start 62: utility_geometry_tests
+62/76 Test #62: utility_geometry_tests ...........   Passed    0.00 sec
+      Start 63: maritime_transit_tests
+63/76 Test #63: maritime_transit_tests ...........   Passed    0.00 sec
+      Start 64: landmark_sites_tests
+64/76 Test #64: landmark_sites_tests .............   Passed    0.00 sec
+      Start 65: hydro_power_tests
+65/76 Test #65: hydro_power_tests ................   Passed    0.00 sec
+      Start 66: airport_flight_tests
+66/76 Test #66: airport_flight_tests .............   Passed    0.00 sec
+      Start 67: terrain_batch_tests
+67/76 Test #67: terrain_batch_tests ..............   Passed    0.00 sec
+      Start 68: terrain_cache_tests
+68/76 Test #68: terrain_cache_tests ..............   Passed    0.00 sec
+      Start 69: adaptive_quality_tests
+69/76 Test #69: adaptive_quality_tests ...........   Passed    0.00 sec
+      Start 70: disk_terrain_cache_tests
+70/76 Test #70: disk_terrain_cache_tests .........   Passed    0.00 sec
+      Start 71: performance_window_tests
+71/76 Test #71: performance_window_tests .........   Passed    0.00 sec
+      Start 72: underground_walk_tests
+72/76 Test #72: underground_walk_tests ...........   Passed    0.00 sec
+      Start 73: player_preferences_tests
+73/76 Test #73: player_preferences_tests .........   Passed    0.00 sec
+      Start 74: coast_triangulation_tests
+74/76 Test #74: coast_triangulation_tests ........   Passed    0.00 sec
+      Start 75: world_coasts_tests
+75/76 Test #75: world_coasts_tests ...............   Passed    0.00 sec
+      Start 76: map_cartography_tests
+76/76 Test #76: map_cartography_tests ............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 76
+
+Total Test time (real) =   0.29 sec

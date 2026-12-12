@@ -1,0 +1,11 @@
+# Stage 13N–O.2: Aircraft fidelity and ramp-service preview
+
+Apply cumulatively over the 12G.4–12G.7 baseline. No flight physics or airport runway dimensions changed. The player-controlled existing light aircraft retains its original physics, span, length and 1.2 m ground clearance. F7 now includes a cockpit (first person) and rear cabin preview. The cockpit shows simplified instruments; the existing live HUD remains the authoritative telemetry. Aircraft exterior geometry uses tapered ring sections, swept/tapered wings, flap motion from the current physical flap position, tail, propeller, fixed wheels, windows and existing light policy. NPC local aircraft share the light-aircraft design, with lower detail at a distance. No external asset dependency.
+
+Velora Haven and Sorevia Vale survey previews have two designated apron stands with visual regional passenger and cargo aircraft, ramp markings, stairs and service carts. Stand cycles are timed preview states only, not flight scheduling or actual passenger simulation. Walk within 65 m of the passenger stand and press C to inspect a simplified 72-seat cabin; C or Escape closes it. F7 cabin view in the existing player plane is not a walkable cabin. Parked aircraft have conservative survey obstacle bounds; equipment collision is pending. No fictional long-haul physics added to the existing light aircraft. Passenger and cargo jets are visual models, not yet flyable. Full roof/wall enclosure, interactive instruments and asset polish remain future work.
+
+## Release identity
+Eleeveon Worlds: Zevotu is a permanent game identity with numbered software versions. Development stages are internal milestones, not separately titled games. Keep existing project version 0.6 until a release decision is made. Version upgrades should preserve compatible saves and migrate incompatible schema changes; this document does not implement save migration. Torman and Bruku remain in-world stories.
+
+## Outstanding
+13N–O regional handoff, operational airports, terminals, ports and traffic; 13P–Q actual bidirectional schedules, passenger boarding/disembarkation, private aircraft selection, continuous travel and manual/automatic/hybrid control. Windows rendering, cabin appearance and performance require on-device verification.

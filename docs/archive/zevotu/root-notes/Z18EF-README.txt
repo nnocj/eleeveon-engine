@@ -1,0 +1,1 @@
+C toggles a procedural cockpit view after vehicle selection; A/D looks around. Existing flight controls remain active. This is a visual cockpit, not physical boarding or a walkable cabin. Windows/raylib compilation and visual verification pending. Standalone cabin state test passed.

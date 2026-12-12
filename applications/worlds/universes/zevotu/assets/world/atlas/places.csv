@@ -1,0 +1,65 @@
+name,kind,x,y
+Labadi Beach,city,11940,14320
+Torman Heritage,town,14090,14220
+Old Site CBD,city,12950,13100
+Port City,port,14800,15330
+Old Site Airport,airport,11580,12430
+Old Site Station,station,15310,14980
+Old Site Bridge,station,15400,13530
+Interchange West,station,13150,13510
+New Site City,city,23610,13520
+Bruku Mountain,mountain,13500,35000
+New Site Mines,industrial,23180,15180
+New Site Market,town,24920,14470
+New Site Station,station,21440,15020
+New Site Bridge,station,21038.27,13510
+Interchange East,station,23000,13520
+Fishing Island,town,16909.091,32200
+Resort Island,town,18300,23200
+Nature Reserve,mountain,19636.364,31200
+Heritage Island,town,17818.182,37200
+Eastern Islet,town,20090.909,37200
+Densora Estate,district,12020,14250
+Densora Hospital,landmark,12100,14450
+Densora Coastal Resort,landmark,12100,15100
+Old Harbour,district,11500,15100
+Torman Industrial City,district,15200,15300
+Nouvelle Legon,district,24000,14800
+Marché de Medina,district,25500,14450
+Quartier Central,district,24400,12200
+Torman Community 1,district,12900,11650
+Torman Community 2,district,14200,11900
+Torman Community 3,district,15000,12600
+Torman Community 4,district,13400,12350
+Torman Community 5,district,12900,14700
+Torman Community 6,district,13900,15750
+Torman Community 7,district,14700,15850
+Torman Community 8,district,12600,15550
+Old Harbour Lighthouse,landmark,11120,15300
+Old Harbour Fort,landmark,11250,15500
+Fishing Harbour,landmark,10960,15500
+Evergreen Canopy Park,landmark,11900,11400
+Bruku Falls,landmark,14700,34300
+Lac des Crocodiles,landmark,25300,11700
+Golden Shea Farm,landmark,26000,33300
+Golden Plains,landmark,30500,34500
+Forest Village,landmark,10500,33500
+Hydroelectric Dam,landmark,14300,15900
+Volivo Bridge,landmark,18409.091,13500
+Adomi Arch Bridge Exhibit,landmark,15000,15430
+Labadi National University,campus,8000,14500
+International Airport Reserve,airport,33636.364,26000
+Torman Logistics Reserve,district,9600,23000
+Labadi Teaching Hospital,campus,7200,15500
+Western Forest Reserve,mountain,4000,10000
+Eastern Agricultural Reserve,district,33636.364,9000
+National Sports Complex Reserve,district,29393.939,16000
+
+West Subsea Road Approach,tunnel,15000,13490
+East Subsea Road Approach,tunnel,21850,13470
+East Metropolitan Development,development,48400,13200
+North Secondary Development,development,17400,47500
+East Coastal Development,development,47000,35000
+North West Residential Development,development,9500,47500
+
+Zevotu Space Centre,spaceport,31000,16000

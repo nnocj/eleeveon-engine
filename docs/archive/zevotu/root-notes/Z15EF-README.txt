@@ -1,0 +1,1 @@
+Cumulative Z14BC through Z15EF. Later replacements win. Z15EF adds a shaded spherical orbital disc with procedural continents, clouds and atmospheric limb; not actual atlas mapping or seamless 3D planetary terrain. Windows runtime unverified.

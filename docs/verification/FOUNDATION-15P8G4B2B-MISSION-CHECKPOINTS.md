@@ -1,0 +1,15 @@
+# 15P.8G.4B.2B — Native aerospace mission checkpoints
+
+The unified native journey pause menu now uses `SAVE CHECKPOINT (S)` and `LOAD CHECKPOINT (L)` for ground and aerospace. From aerospace, press Escape first. `--load` continues to load the newest timestamped checkpoint. `--save-dir PATH --slot ID --load` selects a specific checkpoint. Timestamped slot names retain the historical `ground-` prefix for discovery compatibility. Writes use the existing non-overwriting platform storage.
+
+`ELEEVEON_JOURNEY_SPACE 1` stores the existing ground checkpoint (including parked aircraft and GPS destination), the ground environment epoch, and a versioned `ELEEVEON_SPACE 1` snapshot. The numeric fields use classic-locale decimal round-trip precision. The inner payload includes an FNV-1a checksum for accidental corruption detection (not authentication). No pointer addresses, platform padding or raw struct memory are serialized. Body and vehicle indices refer to the current stable catalogue. The native spacecraft uses canonical Zevotu planet constants; presentation status strings are reconstructed. Fuel stores, industrial inventory and partial day, orbital objects, rocket/staging and recovery state, transfer trajectory and parking orbit, powered descent/ascent, astronaut resources and surface coordinates, map state, warp, simulation clock and integration remainder are preserved. Validation precedes replacement of the active state. The original Raylib application is not changed.
+
+## Verification
+
+Linux native OpenGL 3.3 Mesa/Xvfb build with existing native audio test configuration: 38/38 registered CTest tests passed. The existing native space test now restores exact snapshots at the pad, active launch and home orbit for nine spacecraft, as well as capsule docking, recovery, outbound and homeward transfer, active fuel service, powered descent, surface EVA and powered ascent. The mission continues after each restore, including return to Zevotu orbit. Planetary tests also round-trip surface, EVA and post-ascent state on all six previously supported solid planets. Integrated navigation/persistence tests verify on-disk launch checkpoint restoration, parked aircraft, no overwrite, deterministic continuation, corrupted snapshot rejection without replacing active state, and loading older ground formats through the unified loader.
+
+Command: `MESA_GL_VERSION_OVERRIDE=3.3 xvfb-run -a ctest --test-dir /tmp/p8cbuild --output-on-failure -j 2`.
+
+## Boundaries
+
+Explicit checkpoint only; no automatic saves on shutdown, active civil-aircraft or interior save migration, legacy save conversion or standalone aerospace executable save UI. An active aerospace mission cannot silently be replaced with a ground checkpoint. The checkpoint is for the current body/vehicle catalogue and format version; future versions must explicitly migrate incompatible fields. No new planetary landing vehicles or specialized giant-atmosphere physics in this slice. Windows and Android builds/device tests remain pending. Full original gameplay and visuals remain in migration.

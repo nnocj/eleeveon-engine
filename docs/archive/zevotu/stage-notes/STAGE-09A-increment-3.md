@@ -1,0 +1,3 @@
+# Increment 3: versioned world saves
+World saves now write version 2, with the same payload as version 1. Both versions are accepted; unknown versions are rejected without changing the current world. Existing primary files are copied to .bak before publishing a completed temporary file. The replacement uses C++17 filesystem rename; Windows behavior must be tested locally. Backup recovery is manual. This is a single-writer mechanism, not a crash-durable transaction across the world, cruise and population files. Older executables cannot read version 2. Keep a copy of existing saves before upgrading.
+32 CTest targets passed on Linux without raylib. Resource lifecycle and configurable physical terrain remain outstanding.

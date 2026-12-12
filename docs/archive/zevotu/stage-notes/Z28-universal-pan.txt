@@ -1,0 +1,1 @@
+Arrows translate the camera in screen-aligned directions. Middle mouse drag pans; right mouse drag rotates. Selection no longer recenters. Home resets view. Pan resets when changing map scale. Apply after HUD return fix. Windows build not tested.

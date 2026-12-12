@@ -1,0 +1,4 @@
+#include "eleeveon/audio/Audio.hpp"
+#include <iostream>
+using namespace eleeveon::audio;
+int main(int argc,char**argv){try{if(argc>2)throw std::invalid_argument("usage: eleeveon-native-audio [device]");Mixer m;m.master(.35);auto c=std::make_shared<Clip>(tone(440,.25));m.play(c,{1,false,true,{-1,0,0},1});auto a=m.render(12000);m.play(c,{1,false,true,{1,0,0},1});auto b=m.render(12000);a.insert(a.end(),b.begin(),b.end());auto samples=pcm16(a);std::size_t offset=0;unsigned blocks=0;streamNative([&]{if(offset==samples.size())return std::vector<std::int16_t>{};auto end=std::min(samples.size(),offset+4800);std::vector<std::int16_t> next(samples.begin()+offset,samples.begin()+end);offset=end;++blocks;return next;},48000,argc==2?argv[1]:"default");if(blocks!=10)throw std::runtime_error("stream block count mismatch");std::cout<<"PASS: native audio output accepted 10 blocks / 24000 stereo frames\n";return 0;}catch(const std::exception&e){std::cerr<<e.what()<<'\n';return 1;}}

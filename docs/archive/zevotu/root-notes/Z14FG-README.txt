@@ -1,0 +1,3 @@
+Z14FG partial rendering optimization; apply after Z14DE.
+Architecture triangles submitted in bounded rlgl batches, with per-building material lighting reuse. Economy mode uses lower tessellation for character spheres and limbs and vehicle wheels, omitting decorative wheel spokes. Other quality modes retain existing actor geometry. No collision, geography or flight changes.
+Validation: existing standalone architecture cache test passed. Windows compilation and visual/FPS testing not performed. This is not persistent GPU mesh instancing or full world batching. Rebuild and compare performance logs.

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "earth",
+  "name": "Earth",
+  "systemName": "Solar System",
+  "planetCount": 8,
+  "entryPlanet": "earth",
+  "status": "planned-not-playable",
+  "configurationMode": "environment-catalog-preview",
+  "environmentCatalog": "configuration/catalog.cfg"
+}

@@ -1,0 +1,542 @@
+{
+  "pack": "Labadi Terrain & Environment 003",
+  "version": 1,
+  "tileSize": 256,
+  "pixelScale": "game-configured",
+  "license": "original generated artwork for Labadi project",
+  "assets": [
+    {
+      "id": "terrain.lush_grass",
+      "category": "ground",
+      "name": "Lush Grass",
+      "path": "assets/objects/terrain/ground/lush_grass.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "dense green grass"
+    },
+    {
+      "id": "terrain.short_grass",
+      "category": "ground",
+      "name": "Short Grass",
+      "path": "assets/objects/terrain/ground/short_grass.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "mowed lawn"
+    },
+    {
+      "id": "terrain.dry_grass",
+      "category": "ground",
+      "name": "Dry Grass",
+      "path": "assets/objects/terrain/ground/dry_grass.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "sun-bleached grass"
+    },
+    {
+      "id": "terrain.savannah",
+      "category": "ground",
+      "name": "Savannah",
+      "path": "assets/objects/terrain/ground/savannah.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "dry savannah grasses"
+    },
+    {
+      "id": "terrain.forest_floor",
+      "category": "ground",
+      "name": "Forest Floor",
+      "path": "assets/objects/terrain/ground/forest_floor.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "dark woodland floor"
+    },
+    {
+      "id": "terrain.leaf_litter",
+      "category": "ground",
+      "name": "Leaf Litter",
+      "path": "assets/objects/terrain/ground/leaf_litter.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "dry forest leaf litter"
+    },
+    {
+      "id": "terrain.sandy_soil",
+      "category": "ground",
+      "name": "Sandy Soil",
+      "path": "assets/objects/terrain/ground/sandy_soil.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "well drained pale soil"
+    },
+    {
+      "id": "terrain.red_earth",
+      "category": "ground",
+      "name": "Red Earth",
+      "path": "assets/objects/terrain/ground/red_earth.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "red laterite earth"
+    },
+    {
+      "id": "terrain.rich_soil",
+      "category": "ground",
+      "name": "Rich Soil",
+      "path": "assets/objects/terrain/ground/rich_soil.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "rich moist dark soil"
+    },
+    {
+      "id": "terrain.gravel",
+      "category": "ground",
+      "name": "Gravel",
+      "path": "assets/objects/terrain/ground/gravel.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "mixed graded gravel"
+    },
+    {
+      "id": "terrain.rocky_ground",
+      "category": "ground",
+      "name": "Rocky Ground",
+      "path": "assets/objects/terrain/ground/rocky_ground.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "scattered mountain stones"
+    },
+    {
+      "id": "terrain.concrete",
+      "category": "ground",
+      "name": "Concrete",
+      "path": "assets/objects/terrain/ground/concrete.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "paved grey concrete"
+    },
+    {
+      "id": "terrain.wetland_mud",
+      "category": "ground",
+      "name": "Wetland Mud",
+      "path": "assets/objects/terrain/ground/wetland_mud.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "soft mud with green vegetation"
+    },
+    {
+      "id": "terrain.beach_sand",
+      "category": "coast",
+      "name": "Beach Sand",
+      "path": "assets/objects/terrain/coast/beach_sand.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "pale dry beach sand"
+    },
+    {
+      "id": "terrain.wet_sand",
+      "category": "coast",
+      "name": "Wet Sand",
+      "path": "assets/objects/terrain/coast/wet_sand.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "wet compact beach sand"
+    },
+    {
+      "id": "terrain.dune_grass",
+      "category": "coast",
+      "name": "Dune Grass",
+      "path": "assets/objects/terrain/coast/dune_grass.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "sandy dunes with grass"
+    },
+    {
+      "id": "terrain.rocky_shore",
+      "category": "coast",
+      "name": "Rocky Shore",
+      "path": "assets/objects/terrain/coast/rocky_shore.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "rocky coastline"
+    },
+    {
+      "id": "terrain.deep_ocean",
+      "category": "water",
+      "name": "Deep Ocean",
+      "path": "assets/objects/terrain/water/deep_ocean.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "dark ocean water"
+    },
+    {
+      "id": "terrain.shallow_sea",
+      "category": "water",
+      "name": "Shallow Sea",
+      "path": "assets/objects/terrain/water/shallow_sea.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "clear tropical shallow water"
+    },
+    {
+      "id": "terrain.estuary",
+      "category": "water",
+      "name": "Estuary",
+      "path": "assets/objects/terrain/water/estuary.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "estuary water"
+    },
+    {
+      "id": "terrain.river",
+      "category": "water",
+      "name": "River",
+      "path": "assets/objects/terrain/water/river.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "flowing fresh water"
+    },
+    {
+      "id": "terrain.lake",
+      "category": "water",
+      "name": "Lake",
+      "path": "assets/objects/terrain/water/lake.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "calm freshwater lake"
+    },
+    {
+      "id": "terrain.marsh_water",
+      "category": "water",
+      "name": "Marsh Water",
+      "path": "assets/objects/terrain/water/marsh_water.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "shallow marsh water"
+    },
+    {
+      "id": "terrain.ploughed_field",
+      "category": "agriculture",
+      "name": "Ploughed Field",
+      "path": "assets/objects/terrain/agriculture/ploughed_field.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "parallel plough lines"
+    },
+    {
+      "id": "terrain.maize_field",
+      "category": "agriculture",
+      "name": "Maize Field",
+      "path": "assets/objects/terrain/agriculture/maize_field.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "vegetated crop rows"
+    },
+    {
+      "id": "terrain.cassava_field",
+      "category": "agriculture",
+      "name": "Cassava Field",
+      "path": "assets/objects/terrain/agriculture/cassava_field.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "cassava farm rows"
+    },
+    {
+      "id": "terrain.plantation",
+      "category": "agriculture",
+      "name": "Plantation",
+      "path": "assets/objects/terrain/agriculture/plantation.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "plantation vegetation"
+    },
+    {
+      "id": "terrain.stone_face",
+      "category": "mountain",
+      "name": "Stone Face",
+      "path": "assets/objects/terrain/mountain/stone_face.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "bare exposed rock"
+    },
+    {
+      "id": "terrain.mountain_grass",
+      "category": "mountain",
+      "name": "Mountain Grass",
+      "path": "assets/objects/terrain/mountain/mountain_grass.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "alpine hill grasses"
+    },
+    {
+      "id": "terrain.cliff_rock",
+      "category": "mountain",
+      "name": "Cliff Rock",
+      "path": "assets/objects/terrain/mountain/cliff_rock.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "cliff stone and cracks"
+    },
+    {
+      "id": "terrain.dirt_track",
+      "category": "paths",
+      "name": "Dirt Track",
+      "path": "assets/objects/terrain/paths/dirt_track.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "compact dirt trail"
+    },
+    {
+      "id": "terrain.stone_path",
+      "category": "paths",
+      "name": "Stone Path",
+      "path": "assets/objects/terrain/paths/stone_path.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "stone paved trail"
+    },
+    {
+      "id": "terrain.pavement",
+      "category": "paths",
+      "name": "Pavement",
+      "path": "assets/objects/terrain/paths/pavement.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "seamless",
+      "draw_order": 0,
+      "description": "pedestrian paving"
+    },
+    {
+      "id": "overlay.grass_tuft",
+      "category": "overlays",
+      "name": "Grass Tuft",
+      "path": "assets/objects/terrain/overlays/grass_tuft.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "no",
+      "draw_order": 3,
+      "description": "transparent terrain decoration"
+    },
+    {
+      "id": "overlay.dry_tuft",
+      "category": "overlays",
+      "name": "Dry Tuft",
+      "path": "assets/objects/terrain/overlays/dry_tuft.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "no",
+      "draw_order": 3,
+      "description": "transparent terrain decoration"
+    },
+    {
+      "id": "overlay.small_stones",
+      "category": "overlays",
+      "name": "Small Stones",
+      "path": "assets/objects/terrain/overlays/small_stones.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "no",
+      "draw_order": 3,
+      "description": "transparent terrain decoration"
+    },
+    {
+      "id": "overlay.fallen_leaves",
+      "category": "overlays",
+      "name": "Fallen Leaves",
+      "path": "assets/objects/terrain/overlays/fallen_leaves.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "no",
+      "draw_order": 3,
+      "description": "transparent terrain decoration"
+    },
+    {
+      "id": "overlay.water_lilies",
+      "category": "overlays",
+      "name": "Water Lilies",
+      "path": "assets/objects/terrain/overlays/water_lilies.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "no",
+      "draw_order": 3,
+      "description": "transparent terrain decoration"
+    },
+    {
+      "id": "overlay.reed_cluster",
+      "category": "overlays",
+      "name": "Reed Cluster",
+      "path": "assets/objects/terrain/overlays/reed_cluster.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "no",
+      "draw_order": 3,
+      "description": "transparent terrain decoration"
+    },
+    {
+      "id": "overlay.shore_foam",
+      "category": "overlays",
+      "name": "Shore Foam",
+      "path": "assets/objects/terrain/overlays/shore_foam.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "no",
+      "draw_order": 3,
+      "description": "transparent terrain decoration"
+    },
+    {
+      "id": "overlay.wildflowers",
+      "category": "overlays",
+      "name": "Wildflowers",
+      "path": "assets/objects/terrain/overlays/wildflowers.png",
+      "size": [
+        256,
+        256
+      ],
+      "repeat": "no",
+      "draw_order": 3,
+      "description": "transparent terrain decoration"
+    }
+  ]
+}

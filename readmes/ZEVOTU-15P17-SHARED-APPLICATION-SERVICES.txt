@@ -1,0 +1,3 @@
+15P.17 — Shared application services foundation, cumulative on 15P.16.
+New C++17 services for app-isolated settings, reusable storage, bounded local logs and lifecycle using the existing platform classes. Worlds launcher adds best-effort local startup/shutdown/exception logging. Legacy save paths and gameplay settings remain untouched. Windows release staging retains user-data; generic installer excludes it from payload and preserves it on update/uninstall. Developer CLI and regression tests included. See docs/architecture/APPLICATION-SERVICES.md.
+Raylib production retained; native research paused. No graphical build, APK, physical phone test, Hub or Studio binary. Next 15P.18 Engine SDK organization.

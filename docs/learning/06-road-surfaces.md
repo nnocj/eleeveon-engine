@@ -1,0 +1,2 @@
+# Shared road surfaces
+Rendering and physics now sample the same longitudinal profile. Support selection uses the character foot height to avoid snapping to overhead decks. Elevated profiles are prototypes; junction engineering, terrain cuts, underside collision, traffic signals and real lighting remain outstanding. Streetlights use a daylight/weather threshold and a painted illumination patch, not GPU light sources.

@@ -1,0 +1,1 @@
+10M: first-stage tracking camera renders a local tower and articulated capture arms driven by actual closure state. Captured site clock advances with the booster. Visual geometry is schematic; Windows rendering and complete return trajectory not tested.

@@ -1,0 +1,4 @@
+15Q.2 cumulative drop-in; overlay original repository root. Includes all 116 paths from 15Q.1.
+New: hub/gui.py, tests/test_hub_gui.py, open-eleeveon-hub.cmd, this note.
+Updated: hub/__main__.py, hub/README.md, README.md, docs/ROADMAP.md, scripts/check_platform.py.
+Run py -3 -m hub on Windows, or double-click open-eleeveon-hub.cmd. Python with Tkinter required. Real local package operations reuse the existing manager. No installer or online catalog yet. GUI tests under Linux Xvfb: 5/5, Hub CLI 8/8, package manager 11/11, platform runner 2/2. Full Windows gameplay and Android acceptance remain outstanding. Native backend remains paused.

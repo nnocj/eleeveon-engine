@@ -1,0 +1,2 @@
+# Urban environment
+Street objects are assemblies of local-space boxes. A road tangent (dx,dz) yields a perpendicular (-dz,dx)/length. Offset along this perpendicular places objects outside the carriageway. The renderer translates and rotates each assembly to the site. Placement is deterministic, rejects nearby roads, buildings and coastlines, and uses distance culling. The initial objects are visual only: drainage is a surface representation, poles have no cables, and shelters are not connected to transit. Collision and service simulation are future work.

@@ -1,0 +1,8 @@
+15P.12 — Mobile graphics and OpenGL ES compatibility increment
+Extract at the Eleeveon Engine project root, replacing matching files. This cumulative archive retains 15P.11 and earlier drop-ins. Raylib remains the sole production backend; native research is paused.
+
+Android retains ES2 (GLSL ES 100); desktop uses GLSL 330. Shared shader source covers four programs: water, surface lighting, depth writer and shadow receiver. Mobile has two closest local lights instead of eight, 512/1024 shadow textures instead of 1024/2048, four instead of nine shadow taps, no derivative normal mapping or extension-dependent tree instancing. Shader and framebuffer failures fall back. Android starts Medium with adaptive quality; Windows starts Economy as before. Advanced material and shadow paths require High/Ultra (mobile controls to follow). Existing geometry, terrain, campus and map assets retained.
+
+Verified: seven source pairs exported; four linked in OpenGL ES 2.0 Mesa 25.0.7 and four linked in desktop OpenGL 4.5 core using GLSL 330. Five selected headless CTest tests passed (shader source, Android asset stage, campus atlas, navigation map, map viewport). No full graphical Raylib build, Android NDK compilation, framebuffer readback, real phone FPS, lifecycle, asset geometry or Windows gameplay verified. No APK included. See packaging/android/README.md for repeatable tests.
+
+Next: 15P.13 touch controls and responsive UI.

@@ -1,0 +1,5 @@
+# Economy, ownership and learning
+
+**Economy:** player begins with limited money, can work in small shifts, pay cross-area fare and inspect a vehicle they cannot afford. Cars and property must be purchased, rented, borrowed or legitimately acquired; theft doesn't confer legal title. Full employment, business supply chains, interest, transport, recurring expenses, needs and law system are future work. Avoid turning ordinary life into repetitive chores.
+
+**Learning:** focus is independent from Torman/Bruku/Outlaw/Cruise path. Prototype supports math interaction at market, computing safety/data example near mines, and basic French phrases at New Site transport terminal; these are tiny prototypes rather than curriculum. Future: school grade selection, NaCCA alignment where appropriate, natural experiential learning, accessible free-play. Content profile is only an illustrative preference: enforce actual age/rating restrictions for real distribution, especially if mature Outlaw content is added.

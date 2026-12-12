@@ -1,0 +1,25 @@
+{
+  "pack": "Labadi Sky and Climate 008",
+  "version": "1.0",
+  "time_panorama_files": [
+    "panoramas/dawn.png",
+    "panoramas/sunrise.png",
+    "panoramas/morning.png",
+    "panoramas/noon.png",
+    "panoramas/afternoon.png",
+    "panoramas/evening.png",
+    "panoramas/sunset.png",
+    "panoramas/night.png",
+    "panoramas/overcast.png",
+    "panoramas/rainy.png",
+    "panoramas/harmattan.png"
+  ],
+  "overlay_files": [
+    "overlays/white_cloud.png",
+    "overlays/storm_cloud.png",
+    "overlays/haze.png"
+  ],
+  "year_days": 120,
+  "biome_season_model": "fictional tropical wet/dry cycle with regional climate differences",
+  "note": "Panoramas are references for future horizon/cutscene renderers. Current top-down game uses SkyCycle weather/light, not panorama imagery."
+}

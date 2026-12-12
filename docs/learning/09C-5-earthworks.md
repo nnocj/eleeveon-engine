@@ -1,0 +1,2 @@
+# Terrain-aware earthworks
+Ground-level road terrain adjustment now uses a bounded smoothstep transition, with a nominal 2:1 fill and 1:1 cut run. Runs are clamped to 2–12 metres; these are game approximations, not civil engineering design. Bridge pillars gain visual base and cap detailing within the existing collision footprint. No new road routes or retaining walls are introduced. Terrain mesh sampling may still cause visual discontinuities. Windows graphics build and visual checks remain required.

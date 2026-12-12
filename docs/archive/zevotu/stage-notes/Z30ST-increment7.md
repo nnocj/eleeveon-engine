@@ -1,0 +1,1 @@
+F3 toggles local spacecraft tracking; O shows sampled analytical transfer arc (blue elapsed, green future). System overview remains compressed. Recovery clock up to 1.35x in high coast and 1.25x under parachute above 1 km; critical entry and touchdown remain 1x. Fixed physics step unchanged. Windows rendering not tested.

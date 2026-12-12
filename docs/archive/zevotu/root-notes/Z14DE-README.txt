@@ -1,0 +1,2 @@
+Z14DE partial drop-in, requires Z14BC. Copy matching files over project.
+Indexes sign positions once, queries nearby light cells, reduces terrain cache entry limits on economy preset. Existing terrain asynchronous streaming remains in place. No new full chunk streamer or byte-budget allocator. Three standalone tests passed; Windows/raylib compilation and FPS not verified. Scene3D includes prior this->ground fix.

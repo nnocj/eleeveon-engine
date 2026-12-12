@@ -1,0 +1,462 @@
+{
+  "pack": "Labadi Buildings v1",
+  "schemaVersion": 1,
+  "sprites": [
+    {
+      "id": "compound_house",
+      "name": "Compound house",
+      "category": "residential",
+      "sprite": "assets/objects/buildings/residential/compound_house.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "bungalow",
+      "name": "Detached bungalow",
+      "category": "residential",
+      "sprite": "assets/objects/buildings/residential/bungalow.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "duplex",
+      "name": "Semi-detached duplex",
+      "category": "residential",
+      "sprite": "assets/objects/buildings/residential/duplex.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "two_storey_house",
+      "name": "Two-storey home",
+      "category": "residential",
+      "sprite": "assets/objects/buildings/residential/two_storey_house.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "apartment_block",
+      "name": "Apartment block",
+      "category": "residential",
+      "sprite": "assets/objects/buildings/residential/apartment_block.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "high_end_villa",
+      "name": "Courtyard villa",
+      "category": "residential",
+      "sprite": "assets/objects/buildings/residential/high_end_villa.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "corner_shop",
+      "name": "Corner provision shop",
+      "category": "commercial",
+      "sprite": "assets/objects/buildings/commercial/corner_shop.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "row_shops",
+      "name": "Row of storefronts",
+      "category": "commercial",
+      "sprite": "assets/objects/buildings/commercial/row_shops.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "open_market",
+      "name": "Open market stalls",
+      "category": "commercial",
+      "sprite": "assets/objects/buildings/commercial/open_market.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "supermarket",
+      "name": "Supermarket",
+      "category": "commercial",
+      "sprite": "assets/objects/buildings/commercial/supermarket.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "office_tower",
+      "name": "Office tower",
+      "category": "commercial",
+      "sprite": "assets/objects/buildings/commercial/office_tower.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "basic_school",
+      "name": "Basic school",
+      "category": "education",
+      "sprite": "assets/objects/buildings/education/basic_school.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "senior_high_school",
+      "name": "Senior high school",
+      "category": "education",
+      "sprite": "assets/objects/buildings/education/senior_high_school.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "clinic",
+      "name": "Community clinic",
+      "category": "health",
+      "sprite": "assets/objects/buildings/health/clinic.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "district_hospital",
+      "name": "District hospital",
+      "category": "health",
+      "sprite": "assets/objects/buildings/health/district_hospital.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "town_hall",
+      "name": "Town hall",
+      "category": "civic",
+      "sprite": "assets/objects/buildings/civic/town_hall.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "police_station",
+      "name": "Police station",
+      "category": "civic",
+      "sprite": "assets/objects/buildings/civic/police_station.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "warehouse",
+      "name": "Warehouse",
+      "category": "industrial",
+      "sprite": "assets/objects/buildings/industrial/warehouse.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        42,
+        32
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "factory",
+      "name": "Small factory",
+      "category": "industrial",
+      "sprite": "assets/objects/buildings/industrial/factory.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        42,
+        32
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "bus_terminal",
+      "name": "Bus terminal",
+      "category": "transport",
+      "sprite": "assets/objects/buildings/transport/bus_terminal.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "train_station",
+      "name": "Rail station",
+      "category": "transport",
+      "sprite": "assets/objects/buildings/transport/train_station.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "beach_resort",
+      "name": "Beach resort",
+      "category": "special",
+      "sprite": "assets/objects/buildings/special/beach_resort.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "village_house",
+      "name": "Village earthen house",
+      "category": "rural",
+      "sprite": "assets/objects/buildings/rural/village_house.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    },
+    {
+      "id": "farm_shed",
+      "name": "Farm storage shed",
+      "category": "rural",
+      "sprite": "assets/objects/buildings/rural/farm_shed.png",
+      "resolution": [
+        256,
+        256
+      ],
+      "origin": "bottom_center",
+      "footprint_hint_units": [
+        24,
+        20
+      ],
+      "style": "2D top-down-oblique prototype",
+      "interior_available": false,
+      "collision_profile": "rectangle",
+      "notes": "Art asset only; not yet wired into current v0.5 renderer"
+    }
+  ]
+}

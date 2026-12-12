@@ -1,0 +1,2 @@
+# Population simulation
+NPC identity is derived from stable road indices and slots. F5 saves route distances and relationship records to a versioned sidecar; F9 restores them. Far pedestrians advance toward schedule targets once per second, with simplified endpoint safety checks. Near pedestrians retain detailed movement checks. This is simulation level of detail, not a full city-wide navigation system. The sidecar is not transactionally coupled to the world save. Road reordering can change identity assignments. No offline elapsed-time simulation is provided.

@@ -1,0 +1,738 @@
+add_executable(zevotu_terrain_tests tests/test_terrain.cpp)
+
+add_test(NAME terrain_tests COMMAND zevotu_terrain_tests)
+add_executable(zevotu_character_tests tests/test_character_physics.cpp)
+
+add_test(NAME character_tests COMMAND zevotu_character_tests)
+add_executable(zevotu_atmosphere_tests tests/test_atmosphere.cpp)
+
+add_test(NAME atmosphere_tests COMMAND zevotu_atmosphere_tests)
+add_executable(zevotu_road_geometry_tests tests/test_road_geometry.cpp)
+
+add_test(NAME road_geometry_tests COMMAND zevotu_road_geometry_tests)
+add_executable(zevotu_road_surface_tests tests/test_road_surface.cpp)
+
+add_test(NAME road_surface_tests COMMAND zevotu_road_surface_tests)
+add_executable(zevotu_road_engineering_tests tests/test_road_engineering.cpp)
+
+add_test(NAME road_engineering_tests COMMAND zevotu_road_engineering_tests)
+add_executable(zevotu_road_clearance_tests tests/test_road_clearance.cpp)
+
+add_test(NAME road_clearance_tests COMMAND zevotu_road_clearance_tests)
+add_executable(zevotu_road_obstacle_tests tests/test_road_obstacles.cpp)
+
+add_test(NAME road_obstacle_tests COMMAND zevotu_road_obstacle_tests)
+add_executable(zevotu_network_profiles_tests tests/test_network_profiles.cpp)
+
+add_test(NAME network_profiles_tests COMMAND zevotu_network_profiles_tests)
+add_executable(zevotu_building_tests tests/test_building_geometry.cpp)
+
+add_test(NAME building_geometry_tests COMMAND zevotu_building_tests)
+add_executable(zevotu_interior_tests tests/test_interior.cpp)
+
+add_test(NAME interior_tests COMMAND zevotu_interior_tests)
+add_executable(zevotu_building_services_tests tests/test_building_services.cpp)
+
+add_test(NAME building_services_tests COMMAND zevotu_building_services_tests)
+add_executable(zevotu_vehicle_tests tests/test_vehicle_physics.cpp)
+
+add_test(NAME vehicle_physics_tests COMMAND zevotu_vehicle_tests)
+add_executable(zevotu_vehicle_geometry_tests tests/test_vehicle_geometry.cpp)
+
+add_test(NAME vehicle_geometry_tests COMMAND zevotu_vehicle_geometry_tests)
+add_executable(zevotu_vehicle_controller_tests tests/test_vehicle_controller.cpp)
+
+add_test(NAME vehicle_controller_tests COMMAND zevotu_vehicle_controller_tests)
+add_executable(zevotu_traffic_tests tests/test_traffic.cpp)
+
+add_test(NAME traffic_tests COMMAND zevotu_traffic_tests)
+add_executable(zevotu_human_tests tests/test_human_geometry.cpp)
+
+add_test(NAME human_geometry_tests COMMAND zevotu_human_tests)
+add_executable(zevotu_pedestrian_tests tests/test_pedestrian.cpp)
+
+add_test(NAME pedestrian_tests COMMAND zevotu_pedestrian_tests)
+add_executable(zevotu_npc_schedule_tests tests/test_npc_schedule.cpp)
+
+add_test(NAME npc_schedule_tests COMMAND zevotu_npc_schedule_tests)
+add_executable(zevotu_npc_dialogue_tests tests/test_npc_dialogue.cpp)
+
+add_test(NAME npc_dialogue_tests COMMAND zevotu_npc_dialogue_tests)
+add_executable(zevotu_population_tests tests/test_population.cpp)
+
+add_test(NAME population_tests COMMAND zevotu_population_tests)
+add_executable(zevotu_vegetation_tests tests/test_vegetation.cpp)
+
+add_test(NAME vegetation_tests COMMAND zevotu_vegetation_tests)
+add_executable(zevotu_natural_tests tests/test_natural_environment.cpp)
+
+add_test(NAME natural_environment_tests COMMAND zevotu_natural_tests)
+add_executable(zevotu_street_tests tests/test_environmental_objects.cpp)
+
+add_test(NAME environmental_objects_tests COMMAND zevotu_street_tests)
+add_executable(zevotu_weather_tests tests/test_weather.cpp)
+
+add_test(NAME weather_tests COMMAND zevotu_weather_tests)
+add_executable(zevotu_environmental_lod_tests tests/test_environmental_lod.cpp)
+
+add_test(NAME environmental_lod_tests COMMAND zevotu_environmental_lod_tests)
+
+add_executable(zevotu_graphics_tests tests/test_graphics_quality.cpp)
+
+add_test(NAME graphics_quality_tests COMMAND zevotu_graphics_tests)
+
+add_executable(zevotu_runtime_config_tests tests/test_runtime_config.cpp)
+
+add_test(NAME runtime_config_tests COMMAND zevotu_runtime_config_tests)
+
+add_executable(zevotu_foundation_tests tests/test_foundation.cpp)
+
+add_test(NAME foundation_tests COMMAND zevotu_foundation_tests)
+add_executable(zevotu_save_version_tests tests/test_save_version.cpp)
+target_link_libraries(zevotu_save_version_tests PRIVATE zevotu_core)
+add_test(NAME save_version_tests COMMAND zevotu_save_version_tests)
+add_executable(zevotu_resource_lifecycle_tests tests/test_resource_lifecycle.cpp)
+
+add_test(NAME resource_lifecycle_tests COMMAND zevotu_resource_lifecycle_tests)
+add_executable(zevotu_scene_state_tests tests/test_scene_state.cpp)
+
+add_test(NAME scene_state_tests COMMAND zevotu_scene_state_tests)
+add_executable(zevotu_follow_camera_tests tests/test_follow_camera.cpp)
+
+add_test(NAME follow_camera_tests COMMAND zevotu_follow_camera_tests)
+add_executable(zevotu_human_pose_extended_tests tests/test_human_pose_extended.cpp)
+
+add_test(NAME human_pose_extended_tests COMMAND zevotu_human_pose_extended_tests)
+add_executable(zevotu_camera_clearance_tests tests/test_camera_clearance.cpp)
+
+add_test(NAME camera_clearance_tests COMMAND zevotu_camera_clearance_tests)
+
+add_executable(zevotu_character_clearance_tests tests/test_character_clearance.cpp)
+
+add_test(NAME character_clearance_tests COMMAND zevotu_character_clearance_tests)
+
+add_executable(zevotu_riding_pose_tests tests/test_riding_pose.cpp)
+
+add_test(NAME riding_pose_tests COMMAND zevotu_riding_pose_tests)
+
+add_executable(zevotu_posture_headroom_tests tests/test_posture_headroom.cpp)
+
+add_test(NAME posture_headroom_tests COMMAND zevotu_posture_headroom_tests)
+
+add_executable(zevotu_boarding_tests tests/test_boarding.cpp)
+
+add_test(NAME boarding_tests COMMAND zevotu_boarding_tests)
+
+add_executable(zevotu_road_support_tests tests/test_road_support.cpp)
+
+add_test(NAME road_support_tests COMMAND zevotu_road_support_tests)
+
+add_executable(zevotu_road_barrier_tests tests/test_road_barriers.cpp)
+
+add_test(NAME road_barrier_tests COMMAND zevotu_road_barrier_tests)
+
+add_executable(zevotu_road_junction_solver_tests tests/test_road_junction_solver.cpp)
+
+add_test(NAME road_junction_solver_tests COMMAND zevotu_road_junction_solver_tests)
+add_executable(zevotu_road_earthwork_tests tests/test_road_earthwork.cpp)
+
+add_test(NAME road_earthwork_tests COMMAND zevotu_road_earthwork_tests)
+add_executable(zevotu_road_diagnostics_tests tests/test_road_diagnostics.cpp)
+
+add_test(NAME road_diagnostics_tests COMMAND zevotu_road_diagnostics_tests)
+add_executable(zevotu_navigation_map_tests tests/test_navigation_map.cpp)
+
+add_test(NAME navigation_map_tests COMMAND zevotu_navigation_map_tests)
+
+add_executable(zevotu_vehicle_animation_tests tests/test_vehicle_animation.cpp)
+
+add_test(NAME vehicle_animation_tests COMMAND zevotu_vehicle_animation_tests)
+
+add_executable(zevotu_vehicle_lights_tests tests/test_vehicle_lights.cpp)
+
+add_test(NAME vehicle_lights_tests COMMAND zevotu_vehicle_lights_tests)
+
+add_executable(zevotu_vehicle_interior_tests tests/test_vehicle_interior.cpp)
+
+add_test(NAME vehicle_interior_tests COMMAND zevotu_vehicle_interior_tests)
+add_executable(zevotu_map_viewport_tests tests/test_map_viewport.cpp)
+
+add_test(NAME map_viewport_tests COMMAND zevotu_map_viewport_tests)
+
+add_executable(zevotu_road_routing_tests tests/test_road_routing.cpp)
+
+add_test(NAME road_routing_tests COMMAND zevotu_road_routing_tests)
+
+add_executable(zevotu_vehicle_suspension_tests tests/test_vehicle_suspension.cpp)
+
+add_test(NAME vehicle_suspension_tests COMMAND zevotu_vehicle_suspension_tests)
+
+add_executable(zevotu_presentation_tests tests/test_presentation.cpp)
+
+add_test(NAME presentation_tests COMMAND zevotu_presentation_tests)
+
+add_executable(zevotu_cinematic_tests tests/test_cinematic.cpp)
+
+add_test(NAME cinematic_tests COMMAND zevotu_cinematic_tests)
+
+add_executable(zevotu_presentation_audio_tests tests/test_presentation_audio.cpp)
+
+add_test(NAME presentation_audio_tests COMMAND zevotu_presentation_audio_tests)
+
+add_executable(zevotu_audio_mixer_tests tests/test_audio_mixer.cpp)
+
+add_test(NAME audio_mixer_tests COMMAND zevotu_audio_mixer_tests)
+add_executable(zevotu_radio_tests tests/test_radio.cpp)
+
+add_test(NAME radio_tests COMMAND zevotu_radio_tests)
+add_executable(zevotu_controls_tests tests/test_controls.cpp)
+
+add_test(NAME controls_tests COMMAND zevotu_controls_tests)
+add_executable(zevotu_audio_preferences_tests tests/test_audio_preferences.cpp)
+
+add_test(NAME audio_preferences_tests COMMAND zevotu_audio_preferences_tests)
+add_executable(zevotu_audio_persistence_tests tests/test_audio_persistence.cpp)
+
+add_test(NAME audio_persistence_tests COMMAND zevotu_audio_persistence_tests)
+
+add_executable(zevotu_utility_geometry_tests tests/test_utility_geometry.cpp)
+
+add_test(NAME utility_geometry_tests COMMAND zevotu_utility_geometry_tests)
+
+foreach(stage_test maritime_transit landmark_sites hydro_power)
+ add_executable(zevotu_${stage_test}_tests tests/test_${stage_test}.cpp)
+
+ add_test(NAME ${stage_test}_tests COMMAND zevotu_${stage_test}_tests)
+endforeach()
+add_executable(zevotu_airport_flight_tests tests/test_airport_flight.cpp)
+
+add_test(NAME airport_flight_tests COMMAND zevotu_airport_flight_tests)
+add_executable(zevotu_terrain_batch_tests tests/test_terrain_batch.cpp)
+
+add_test(NAME terrain_batch_tests COMMAND zevotu_terrain_batch_tests)
+add_executable(zevotu_terrain_cache_tests tests/test_terrain_cache.cpp)
+
+add_test(NAME terrain_cache_tests COMMAND zevotu_terrain_cache_tests)
+
+add_executable(zevotu_adaptive_quality_tests tests/test_adaptive_quality.cpp)
+
+add_test(NAME adaptive_quality_tests COMMAND zevotu_adaptive_quality_tests)
+add_executable(zevotu_disk_terrain_cache_tests tests/test_disk_terrain_cache.cpp)
+
+add_test(NAME disk_terrain_cache_tests COMMAND zevotu_disk_terrain_cache_tests)
+
+add_executable(zevotu_performance_window_tests tests/test_performance_window.cpp)
+
+add_test(NAME performance_window_tests COMMAND zevotu_performance_window_tests)
+
+add_executable(zevotu_underground_walk_tests tests/test_underground_walk.cpp)
+
+add_test(NAME underground_walk_tests COMMAND zevotu_underground_walk_tests)
+
+add_executable(zevotu_player_preferences_tests tests/test_player_preferences.cpp)
+
+add_test(NAME player_preferences_tests COMMAND zevotu_player_preferences_tests)
+add_executable(zevotu_coast_tests tests/test_coast_triangulation.cpp)
+
+add_test(NAME coast_triangulation_tests COMMAND zevotu_coast_tests)
+
+add_executable(zevotu_world_coasts_tests tests/test_world_coasts.cpp)
+
+add_test(NAME world_coasts_tests COMMAND zevotu_world_coasts_tests)
+add_executable(zevotu_map_cartography_tests tests/test_map_cartography.cpp)
+
+add_test(NAME map_cartography_tests COMMAND zevotu_map_cartography_tests)
+add_executable(zevotu_surface_safety_tests tests/test_surface_safety.cpp)
+
+add_test(NAME surface_safety_tests COMMAND zevotu_surface_safety_tests)
+add_executable(zevotu_natural_regions_tests tests/test_natural_regions.cpp)
+
+add_test(NAME natural_regions_tests COMMAND zevotu_natural_regions_tests)
+add_executable(zevotu_water_physics_tests tests/test_water_physics.cpp)
+
+add_test(NAME water_physics_tests COMMAND zevotu_water_physics_tests)
+
+add_executable(zevotu_watercraft_physics_tests tests/test_watercraft_physics.cpp)
+
+add_test(NAME watercraft_physics_tests COMMAND zevotu_watercraft_physics_tests)
+
+add_executable(zevotu_inland_water_tests tests/test_inland_water.cpp)
+
+add_test(NAME inland_water_tests COMMAND zevotu_inland_water_tests)
+add_executable(zevotu_riverbed_tests tests/test_riverbed.cpp)
+
+add_test(NAME riverbed_tests COMMAND zevotu_riverbed_tests)
+
+add_executable(zevotu_water_effects_tests tests/test_water_effects.cpp)
+
+add_test(NAME water_effects_tests COMMAND zevotu_water_effects_tests)
+
+add_executable(zevotu_aircraft_physics_tests tests/test_aircraft_physics.cpp)
+
+add_test(NAME aircraft_physics_tests COMMAND zevotu_aircraft_physics_tests)
+
+add_executable(zevotu_airport_operations_tests tests/test_airport_operations.cpp)
+
+add_test(NAME airport_operations_tests COMMAND zevotu_airport_operations_tests)
+
+add_executable(zevotu_airport_passengers_tests tests/test_airport_passengers.cpp)
+
+add_test(NAME airport_passengers_tests COMMAND zevotu_airport_passengers_tests)
+add_executable(zevotu_aviation_lighting_tests tests/test_aviation_lighting.cpp)
+
+add_test(NAME aviation_lighting_tests COMMAND zevotu_aviation_lighting_tests)
+
+add_executable(zevotu_flight_presentation_tests tests/test_flight_presentation.cpp)
+
+add_test(NAME flight_presentation_tests COMMAND zevotu_flight_presentation_tests)
+add_executable(zevotu_airport_audio_tests tests/test_airport_audio.cpp)
+
+add_test(NAME airport_audio_tests COMMAND zevotu_airport_audio_tests)
+
+add_executable(zevotu_airport_bilingual_tests tests/test_airport_bilingual.cpp)
+
+add_test(NAME airport_bilingual_tests COMMAND zevotu_airport_bilingual_tests)
+add_executable(zevotu_flight_assist_tests tests/test_flight_assist.cpp)
+
+add_test(NAME flight_assist_tests COMMAND zevotu_flight_assist_tests)
+
+add_executable(zevotu_planetary_frame_tests tests/test_planetary_frame.cpp)
+
+add_test(NAME planetary_frame_tests COMMAND zevotu_planetary_frame_tests)
+
+add_executable(zevotu_planetary_globe_tests tests/test_planetary_globe.cpp)
+
+add_test(NAME planetary_globe_tests COMMAND zevotu_planetary_globe_tests)
+
+add_executable(zevotu_planetary_horizon_tests tests/test_planetary_horizon.cpp)
+
+add_test(NAME planetary_horizon_tests COMMAND zevotu_planetary_horizon_tests)
+
+add_executable(zevotu_planetary_view_tests tests/test_planetary_view.cpp)
+
+add_test(NAME planetary_view_tests COMMAND zevotu_planetary_view_tests)
+
+add_executable(zevotu_assisted_takeoff_tests tests/test_assisted_takeoff.cpp)
+
+add_test(NAME assisted_takeoff_tests COMMAND zevotu_assisted_takeoff_tests)
+
+add_executable(zevotu_aerospace_tests tests/test_aerospace.cpp)
+
+add_test(NAME aerospace_tests COMMAND zevotu_aerospace_tests)
+
+add_executable(zevotu_space_navigation_tests tests/test_space_navigation.cpp)
+
+add_test(NAME space_navigation_tests COMMAND zevotu_space_navigation_tests)
+
+add_executable(zevotu_celestial_population_tests tests/test_celestial_population.cpp)
+
+add_test(NAME celestial_population_tests COMMAND zevotu_celestial_population_tests)
+
+add_executable(zevotu_celestial_scale_tests tests/test_celestial_scale.cpp)
+
+add_test(NAME celestial_scale_tests COMMAND zevotu_celestial_scale_tests)
+
+add_executable(zevotu_planetary_climate_tests tests/test_planetary_climate.cpp)
+
+add_test(NAME planetary_climate_tests COMMAND zevotu_planetary_climate_tests)
+
+add_executable(zevotu_modular_assets_tests tests/test_modular_assets.cpp)
+
+add_test(NAME modular_assets_tests COMMAND zevotu_modular_assets_tests)
+
+add_executable(zevotu_architecture_catalog_tests tests/test_architecture_catalog.cpp)
+
+add_test(NAME architecture_catalog_tests COMMAND zevotu_architecture_catalog_tests)
+
+add_executable(zevotu_architecture_detail_tests tests/test_architecture_detail.cpp)
+
+add_test(NAME architecture_detail_tests COMMAND zevotu_architecture_detail_tests)
+
+add_executable(zevotu_architecture_cache_tests tests/test_architecture_cache.cpp)
+
+add_test(NAME architecture_cache_tests COMMAND zevotu_architecture_cache_tests)
+
+add_executable(zevotu_architecture_collision_tests tests/test_architecture_collision.cpp)
+
+add_test(NAME architecture_collision_tests COMMAND zevotu_architecture_collision_tests)
+
+add_executable(zevotu_regional_plan_tests tests/test_regional_plan.cpp)
+
+add_test(NAME regional_plan_tests COMMAND zevotu_regional_plan_tests)
+
+add_executable(zevotu_development_sites_tests tests/test_development_sites.cpp)
+
+add_test(NAME development_sites_tests COMMAND zevotu_development_sites_tests)
+
+add_executable(zevotu_regional_streets_tests tests/test_regional_streets.cpp)
+
+add_test(NAME regional_streets_tests COMMAND zevotu_regional_streets_tests)
+
+add_executable(zevotu_regional_connections_tests tests/test_regional_connections.cpp)
+
+add_test(NAME regional_connections_tests COMMAND zevotu_regional_connections_tests)
+set_tests_properties(regional_connections_tests PROPERTIES WORKING_DIRECTORY "${ELEEVEON_RUNTIME_DIR}")
+add_dependencies(zevotu_regional_connections_tests stage_universe_assets)
+
+add_executable(zevotu_road_edge_safety_tests tests/test_road_edge_safety.cpp)
+
+add_test(NAME road_edge_safety_tests COMMAND zevotu_road_edge_safety_tests)
+
+add_executable(zevotu_road_retaining_tests tests/test_road_retaining.cpp)
+
+add_test(NAME road_retaining_tests COMMAND zevotu_road_retaining_tests)
+add_executable(zevotu_retaining_collision_tests tests/test_retaining_collision.cpp)
+
+add_test(NAME retaining_collision_tests COMMAND zevotu_retaining_collision_tests)
+
+add_executable(zevotu_highway_alignment_tests tests/test_highway_alignment.cpp)
+
+add_test(NAME highway_alignment_tests COMMAND zevotu_highway_alignment_tests)
+add_executable(zevotu_road_tunnel_tests tests/test_road_tunnel.cpp)
+
+add_test(NAME road_tunnel_tests COMMAND zevotu_road_tunnel_tests)
+
+add_executable(zevotu_subsea_road_tests tests/test_subsea_road.cpp)
+
+add_test(NAME subsea_road_tests COMMAND zevotu_subsea_road_tests)
+add_executable(zevotu_landscape_assets_tests tests/test_landscape_assets.cpp)
+
+add_test(NAME landscape_assets_tests COMMAND zevotu_landscape_assets_tests)
+
+add_executable(zevotu_street_asset_quality_tests tests/test_street_asset_quality.cpp)
+
+add_test(NAME street_asset_quality_tests COMMAND zevotu_street_asset_quality_tests)
+
+add_executable(zevotu_urban_district_tests tests/test_urban_districts.cpp)
+
+add_test(NAME urban_district_tests COMMAND zevotu_urban_district_tests)
+
+add_executable(zevotu_regional_settlement_tests tests/test_regional_settlements.cpp)
+
+add_test(NAME regional_settlement_tests COMMAND zevotu_regional_settlement_tests)
+
+add_executable(zevotu_building_chunks_tests tests/test_building_chunks.cpp)
+
+add_test(NAME building_chunks_tests COMMAND zevotu_building_chunks_tests)
+
+add_executable(zevotu_simulation_budget_tests tests/test_simulation_budget.cpp)
+
+add_test(NAME simulation_budget_tests COMMAND zevotu_simulation_budget_tests)
+
+add_executable(zevotu_auto_return_safety_tests tests/test_auto_return_safety.cpp)
+
+add_test(NAME auto_return_safety_tests COMMAND zevotu_auto_return_safety_tests)
+
+add_executable(zevotu_launch_effects_tests tests/test_launch_effects.cpp)
+
+add_test(NAME launch_effects_tests COMMAND zevotu_launch_effects_tests)
+add_executable(zevotu_recovery_physics_tests tests/test_recovery_physics.cpp)
+
+add_test(NAME recovery_physics_tests COMMAND zevotu_recovery_physics_tests)
+
+add_executable(zevotu_space_vehicle_tests tests/test_space_vehicles.cpp)
+
+add_test(NAME space_vehicle_tests COMMAND zevotu_space_vehicle_tests)
+
+add_executable(zevotu_transfer_planning_tests tests/test_transfer_planning.cpp)
+
+add_test(NAME transfer_planning_tests COMMAND zevotu_transfer_planning_tests)
+
+add_executable(zevotu_transfer_execution_tests tests/test_transfer_execution.cpp)
+
+add_test(NAME transfer_execution_tests COMMAND zevotu_transfer_execution_tests)
+
+add_executable(zevotu_astronaut_tests tests/test_astronaut.cpp)
+
+add_test(NAME astronaut_tests COMMAND zevotu_astronaut_tests)
+
+add_executable(zevotu_mission_audio_tests tests/test_mission_audio.cpp)
+
+add_test(NAME mission_audio_tests COMMAND zevotu_mission_audio_tests)
+
+add_executable(zevotu_transfer_chart_tests tests/test_transfer_chart.cpp)
+
+add_test(NAME transfer_chart_tests COMMAND zevotu_transfer_chart_tests)
+
+add_executable(zevotu_surface_survey_tests tests/test_surface_survey.cpp)
+
+add_test(NAME surface_survey_tests COMMAND zevotu_surface_survey_tests)
+
+add_executable(zevotu_surface_exploration_tests tests/test_surface_exploration.cpp)
+
+add_test(NAME surface_exploration_tests COMMAND zevotu_surface_exploration_tests)
+
+add_executable(zevotu_stellar_background_tests tests/test_stellar_background.cpp)
+
+add_test(NAME stellar_background_tests COMMAND zevotu_stellar_background_tests)
+
+# Z19EF: cumulative regression suite
+foreach(regression IN ITEMS
+ test_z14de_cache
+ test_z14jk_tunnel_index
+ test_z15gh_camera
+ test_z16ab_station
+ test_z16cd_recovery_visual
+ test_z16ef_visual_scale
+ test_z16gh_effect_policy
+ test_z17ab_launch_frame
+ test_z17cd_descent
+ test_z17ef_material
+ test_z18ab_surface_view
+ test_z18cd_terrain
+ test_z18ef_cabin
+ test_z18gh_recovery_exit
+ test_z19ab_cache
+ test_audio_stream_schedule
+ test_performance_window
+ test_road_block_index
+)
+ add_executable(zevotu_${regression} tests/${regression}.cpp)
+
+ add_test(NAME ${regression} COMMAND zevotu_${regression})
+endforeach()
+
+add_executable(zevotu_z27_terrain_visibility_tests tests/test_z27_terrain_visibility.cpp)
+
+add_test(NAME z27_terrain_visibility_tests COMMAND zevotu_z27_terrain_visibility_tests)
+
+add_executable(zevotu_z27_render_bounds_tests tests/test_z27_render_bounds.cpp)
+
+add_test(NAME z27_render_bounds_tests COMMAND zevotu_z27_render_bounds_tests)
+
+add_executable(zevotu_z27fix_launch_tests tests/test_z27fix_launch.cpp)
+
+add_test(NAME z27fix_launch_tests COMMAND zevotu_z27fix_launch_tests)
+
+add_executable(zevotu_z30_stage_recovery_tests tests/test_z30_stage_recovery.cpp)
+
+add_test(NAME zevotu_z30_stage_recovery COMMAND zevotu_z30_stage_recovery_tests)
+
+# Z11 continuous recovery: end-to-end physical simulation, not just isolated landing checks.
+foreach(regression IN ITEMS test_z11_recovery_surface test_z11_full_recovery test_z11_all_boosters test_z11_world_appearance)
+ add_executable(zevotu_${regression} tests/${regression}.cpp)
+
+ add_test(NAME ${regression} COMMAND zevotu_${regression})
+endforeach()
+# Legacy runway fixtures now refer to the actual aerospace runway (not the civilian runway or chart origin).
+foreach(regression IN ITEMS test_z30_shuttle_approach test_z30_shuttle_rollout test_z30_shuttle_lift test_z30_recovery_terrain test_z30_recovery_identity test_z30_recovery_profiles test_z28_recovery)
+ add_executable(zevotu_${regression} tests/${regression}.cpp)
+
+ add_test(NAME ${regression} COMMAND zevotu_${regression})
+endforeach()
+
+add_executable(zevotu_z12_recovery_interaction tests/test_z12_recovery_interaction.cpp)
+
+add_test(NAME z12_recovery_interaction COMMAND zevotu_z12_recovery_interaction)
+
+add_executable(zevotu_z12_terminal_service tests/test_z12_terminal_service.cpp)
+
+add_test(NAME z12_terminal_service COMMAND zevotu_z12_terminal_service)
+
+add_executable(zevotu_z12_terminal_tow tests/test_z12_terminal_tow.cpp)
+
+add_test(NAME z12_terminal_tow COMMAND zevotu_z12_terminal_tow)
+
+add_executable(zevotu_z12_inland_transport tests/test_z12_inland_transport.cpp)
+
+add_test(NAME z12_inland_transport COMMAND zevotu_z12_inland_transport)
+
+add_executable(zevotu_z29_transfer_pacing tests/test_z29_transfer_pacing.cpp)
+
+add_test(NAME z29_transfer_pacing COMMAND zevotu_z29_transfer_pacing)
+
+add_executable(zevotu_z12_speedometer_tests tests/test_z12_speedometer.cpp)
+
+add_test(NAME z12_speedometer COMMAND zevotu_z12_speedometer_tests)
+
+# Stage 12G.1 combined: runway launch and powered lunar recovery.
+foreach(regression IN ITEMS test_z12_runway_launch test_z12_lunar_landing)
+ add_executable(zevotu_${regression} tests/${regression}.cpp)
+
+ add_test(NAME ${regression} COMMAND zevotu_${regression})
+endforeach()
+
+# Stage 12G.2: crew recovery destinations and full powered/parachute returns.
+add_executable(zevotu_z12_assigned_recovery tests/test_z12_assigned_recovery.cpp)
+
+add_test(NAME z12_assigned_recovery COMMAND zevotu_z12_assigned_recovery)
+add_executable(zevotu_z12_marine_recovery tests/test_z12_marine_recovery.cpp)
+
+add_test(NAME z12_marine_recovery COMMAND zevotu_z12_marine_recovery)
+
+add_executable(zevotu_z12_orbital_fuel tests/test_z12_orbital_fuel.cpp)
+
+add_test(NAME z12_orbital_fuel COMMAND zevotu_z12_orbital_fuel)
+
+# Stage 12G.6: independent crew and booster tower capture.
+add_executable(zevotu_z12_starship_capture tests/test_z12_starship_capture.cpp)
+
+add_test(NAME z12_starship_capture COMMAND zevotu_z12_starship_capture)
+
+add_executable(zevotu_z13_global_foundation tests/test_z13_global_foundation.cpp)
+
+add_test(NAME z13_global_foundation COMMAND zevotu_z13_global_foundation)
+
+add_executable(zevotu_z13_booster_world tests/test_z13_booster_world.cpp)
+
+add_test(NAME z13_booster_world COMMAND zevotu_z13_booster_world)
+
+add_executable(zevotu_z13_tower_access tests/test_z13_tower_access.cpp)
+
+add_test(NAME z13_tower_access COMMAND zevotu_z13_tower_access)
+
+add_executable(zevotu_z13_navigation_satellites tests/test_z13_navigation_satellites.cpp)
+
+add_test(NAME z13_navigation_satellites COMMAND zevotu_z13_navigation_satellites)
+add_executable(zevotu_z13_land_services tests/test_z13_land_services.cpp)
+
+add_test(NAME z13_land_services COMMAND zevotu_z13_land_services)
+
+add_executable(zevotu_z13_global_geography tests/test_z13_global_geography.cpp)
+
+add_test(NAME z13_global_geography COMMAND zevotu_z13_global_geography)
+
+add_executable(zevotu_z13_terrain_stream tests/test_z13_terrain_stream.cpp)
+
+add_test(NAME z13_terrain_stream COMMAND zevotu_z13_terrain_stream)
+add_executable(zevotu_z13_terrain_lod tests/test_z13_terrain_lod.cpp)
+
+add_test(NAME z13_terrain_lod COMMAND zevotu_z13_terrain_lod)
+add_executable(zevotu_z13_global_chart tests/test_z13_global_chart.cpp)
+
+add_test(NAME z13_global_chart COMMAND zevotu_z13_global_chart)
+
+add_executable(zevotu_z13_global_navigation tests/test_z13_global_navigation.cpp)
+
+add_test(NAME z13_global_navigation COMMAND zevotu_z13_global_navigation)
+
+add_executable(zevotu_z13_continental_infrastructure tests/test_z13_continental_infrastructure.cpp)
+
+add_test(NAME z13_continental_infrastructure COMMAND zevotu_z13_continental_infrastructure)
+
+add_executable(zevotu_z13_aircraft_fidelity tests/test_z13_aircraft_fidelity.cpp)
+
+add_test(NAME z13_aircraft_fidelity COMMAND zevotu_z13_aircraft_fidelity)
+
+add_executable(zevotu_z13_intercontinental tests/test_z13_intercontinental.cpp)
+
+add_test(NAME z13_intercontinental COMMAND zevotu_z13_intercontinental)
+
+add_executable(zevotu_z13_arrival_preview tests/test_z13_arrival_preview.cpp)
+
+add_test(NAME z13_arrival_preview COMMAND zevotu_z13_arrival_preview)
+
+add_executable(zevotu_z13_departure_preview tests/test_z13_departure_preview.cpp)
+
+add_test(NAME z13_departure_preview COMMAND zevotu_z13_departure_preview)
+add_executable(zevotu_z13_flight_presentation tests/test_z13_flight_presentation.cpp)
+
+add_test(NAME z13_flight_presentation COMMAND zevotu_z13_flight_presentation)
+
+add_executable(zevotu_z13_cruise_aerodynamics tests/test_z13_cruise_aerodynamics.cpp)
+
+add_test(NAME z13_cruise_aerodynamics COMMAND zevotu_z13_cruise_aerodynamics)
+
+add_executable(zevotu_z13_runway_aerodynamics tests/test_z13_runway_aerodynamics.cpp)
+
+add_test(NAME z13_runway_aerodynamics COMMAND zevotu_z13_runway_aerodynamics)
+
+add_executable(zevotu_z13_emergency_flight tests/test_z13_emergency_flight.cpp)
+
+add_test(NAME z13_emergency_flight COMMAND zevotu_z13_emergency_flight)
+
+add_executable(zevotu_z13_flight_safety tests/test_z13_flight_safety.cpp)
+
+add_test(NAME z13_flight_safety COMMAND zevotu_z13_flight_safety)
+add_executable(zevotu_z13_connected_airports tests/test_z13_connected_airports.cpp)
+
+add_test(NAME z13_connected_airports COMMAND zevotu_z13_connected_airports)
+add_executable(zevotu_z13_ramp_services tests/test_z13_ramp_services.cpp)
+
+add_test(NAME z13_ramp_services COMMAND zevotu_z13_ramp_services)
+
+add_executable(zevotu_z13_airline_operations tests/test_z13_airline_operations.cpp)
+
+add_test(NAME z13_airline_operations COMMAND zevotu_z13_airline_operations)
+
+add_executable(zevotu_z13_concurrent_airlines tests/test_z13_concurrent_airlines.cpp)
+
+add_test(NAME z13_concurrent_airlines COMMAND zevotu_z13_concurrent_airlines)
+
+add_executable(zevotu_z13_marine_environment tests/test_z13_marine_environment.cpp)
+
+add_test(NAME z13_marine_environment COMMAND zevotu_z13_marine_environment)
+add_executable(zevotu_z13_airport_expansion tests/test_z13_airport_expansion.cpp)
+
+add_test(NAME z13_airport_expansion COMMAND zevotu_z13_airport_expansion)
+
+add_executable(zevotu_z13_marine_dynamics tests/test_z13_marine_dynamics.cpp)
+
+add_test(NAME z13_marine_dynamics COMMAND zevotu_z13_marine_dynamics)
+
+add_executable(zevotu_z13_deep_freshwater tests/test_z13_deep_freshwater.cpp)
+
+add_test(NAME z13_deep_freshwater COMMAND zevotu_z13_deep_freshwater)
+
+add_executable(zevotu_z13_marine_sites tests/test_z13_marine_sites.cpp)
+
+add_test(NAME z13_marine_sites COMMAND zevotu_z13_marine_sites)
+
+add_executable(zevotu_z13_maritime_operations tests/test_z13_maritime_operations.cpp)
+
+add_test(NAME z13_maritime_operations COMMAND zevotu_z13_maritime_operations)
+
+add_executable(zevotu_z13_regional_weather tests/test_z13_regional_weather.cpp)
+
+add_test(NAME z13_regional_weather COMMAND zevotu_z13_regional_weather)
+
+add_executable(zevotu_z13_weather_physics tests/test_z13_weather_physics.cpp)
+
+add_test(NAME z13_weather_physics COMMAND zevotu_z13_weather_physics)
+
+add_executable(zevotu_z13_weather_hazards tests/test_z13_weather_hazards.cpp)
+
+add_test(NAME z13_weather_hazards COMMAND zevotu_z13_weather_hazards)
+
+add_executable(zevotu_z13_celestial_sky tests/test_z13_celestial_sky.cpp)
+
+add_test(NAME z13_celestial_sky COMMAND zevotu_z13_celestial_sky)
+
+add_executable(zevotu_z13_volcanic_geology tests/test_z13_volcanic_geology.cpp)
+
+add_test(NAME z13_volcanic_geology COMMAND zevotu_z13_volcanic_geology)
+
+add_executable(zevotu_z13_natural_landscapes tests/test_z13_natural_landscapes.cpp)
+
+add_test(NAME z13_natural_landscapes COMMAND zevotu_z13_natural_landscapes)
+
+add_executable(zevotu_z13_terrestrial_ecology tests/test_z13_terrestrial_ecology.cpp)
+
+add_test(NAME z13_terrestrial_ecology COMMAND zevotu_z13_terrestrial_ecology)
+
+add_executable(zevotu_z13_booster_service tests/test_z13_booster_service.cpp)
+
+add_test(NAME z13_booster_service COMMAND zevotu_z13_booster_service)
+add_executable(zevotu_z13_upper_handling tests/test_z13_upper_handling.cpp)
+
+add_test(NAME z13_upper_handling COMMAND zevotu_z13_upper_handling)
+
+add_executable(zevotu_z13_stack_assembly tests/test_z13_stack_assembly.cpp)
+
+add_test(NAME z13_stack_assembly COMMAND zevotu_z13_stack_assembly)
+
+add_executable(zevotu_z13_relaunch tests/test_z13_relaunch.cpp)
+
+add_test(NAME z13_relaunch COMMAND zevotu_z13_relaunch)
+
+add_executable(zevotu_z13_robot_fuel_industry tests/test_z13_robot_fuel_industry.cpp)
+
+add_test(NAME z13_robot_fuel_industry COMMAND zevotu_z13_robot_fuel_industry)
+
+add_executable(zevotu_z13_passenger_departures tests/test_z13_passenger_departures.cpp)
+
+add_test(NAME z13_passenger_departures COMMAND zevotu_z13_passenger_departures)
+
+add_executable(zevotu_z13_civil_flight_world tests/test_z13_civil_flight_world.cpp)
+
+add_test(NAME z13_civil_flight_world COMMAND zevotu_z13_civil_flight_world)

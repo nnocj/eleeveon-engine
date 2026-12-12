@@ -1,0 +1,4 @@
+#include "eleeveon/engine/RoadTunnel.hpp"
+#include <cassert>
+using namespace eleeveon::engine;
+int main(){Terrain t({Coast{{0,0},{1000,0},{1000,1000},{0,1000}}}); RoadSurface r; r.width=60; r.sections=roadSections({{100,100},{500,100}}); for(auto s:r.sections)r.heights.push_back(t.naturalHeight(s.center)-100);assert(coveredRoadSection(r,t,1));auto a=r.sections[0].center,b=r.sections[1].center;Point2 p{(a.x+b.x)/2,(a.z+b.z)/2};float y=(r.heights[0]+r.heights[1])/2;assert(tunnelWallCrossing(r,t,p,{p.x,p.z+80},y,2));assert(!tunnelWallCrossing(r,t,p,{p.x,p.z+80},y+10,2));assert(std::abs(tunnelCeiling(r,t,p,y)-(y+5.5f))<.01f);assert(!std::isfinite(tunnelCeiling(r,t,p,y+6)));assert(!std::isfinite(tunnelCeiling(r,t,{p.x,p.z+100},y)));assert(tunnelPortal(r,t,1,false));assert(tunnelPortal(r,t,r.sections.size()-1,true));for(auto& h:r.heights)h+=200;assert(!coveredRoadSection(r,t,1));}

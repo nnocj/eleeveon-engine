@@ -1,0 +1,4 @@
+15Q.1 cumulative drop-in; overlay the original repository root. Includes all 110 paths from 15P.19.
+New: hub package (core, CLI, README), tests/test_hub.py, this note.
+Updated: README.md, docs/ROADMAP.md, scripts/check_platform.py.
+Verified Linux: 8 Hub tests, 11 package manager tests, 2 platform runner tests. No GUI, installer, actual Windows game build or Android APK included. Raylib production unchanged.

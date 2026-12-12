@@ -1,0 +1,11 @@
+15R.3 — managed Worlds desktop selector
+
+Cumulative over 15R.2. Extract over the original project root. Do not remove source or saved data.
+
+The Windows and Linux release scripts stage the existing Raylib game with the selector and metadata-only universe catalog. The generic package manager recognizes an optional explicit Python runtime entrypoint. Existing packages without runtime continue to launch as before. The Windows Hub shortcut helper supports Python GUI entrypoints. Install/update Hub before using the new release package.
+
+On Windows (MSYS2 UCRT64), build the release with:
+  ELEEVEON_OPT=-O1 ELEEVEON_JOBS=1 bash scripts/make-windows-release.sh
+Then from PowerShell at the repository root, install/update Hub with Install-EleeveonHub.cmd or open the source Hub with py -3 -m hub. Add the release/EleeveonWorlds directory as a local catalog. Install / replace and Launch Eleeveon Worlds. Select Zevotu and Play universe. Earth remains planned. Python 3/Tkinter required. Legacy direct game launch remains available; its separate save directory is not migrated.
+
+Tests under Linux: 8 management, 7 selector GUI, 7 selector core, 11 package, 8 Hub, 9 Hub management, 7 applications, 2 platform checks, 5 Hub GUI (64 total). GUI tests run with Xvfb. Fixture executable tested, actual graphical game and Windows release not compiled or executed. Windows shortcuts simulated. Shell syntax checked. No Android APK produced. C++ unchanged and full C++ suite not rerun. Separate universe payload management, Android selector, actual device testing and signed distribution remain outstanding.

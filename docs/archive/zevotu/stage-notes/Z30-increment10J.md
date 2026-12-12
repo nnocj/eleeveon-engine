@@ -1,0 +1,1 @@
+10J partial: runway vehicle recovery selection, pressure-limited lift perpendicular to airflow, controlled sink demand, no capsule parachutes. Runway targeting, flare, rollout and terminal arrival remain unimplemented. Unsafe surface contact is still failure. Native C++ unit test passed; Windows build not tested.

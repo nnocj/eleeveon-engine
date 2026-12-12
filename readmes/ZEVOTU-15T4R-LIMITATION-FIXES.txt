@@ -1,0 +1,11 @@
+15T.4R — Studio compatibility and regression repair
+- Retains all 15T.4 cumulative files and Raylib production policy.
+- Static glTF/GLB geometry and UV import into the content-addressed model library; optional .blend conversion with local Blender.
+- Real PNG/JPEG decode and bounded image cache; depth-tested shaded CPU preview with texture sampling and roughness/metallic response.
+- Windows shared setup adds pinned Pillow wheel verification and automatic installation when needed; no existing user Python installation modified.
+- Corrected stale atlas count AND map extent checks using RegionalPlan. No atlas content changed.
+- Python regression: 132 tests passed under Linux/Xvfb (including actual GUI; Blender conversion fixture only).
+- C++ regression: 249/249 passed in a single CTest run after CMake reconfiguration and incremental compilation (95.24 s, headless Linux).
+- Desktop Raylib configure attempted: blocked by absent Linux Raylib development package. Android check attempted: SDK missing. Windows installer and real phone acceptance not available here.
+- No APK, Windows binaries, fully featured PBR runtime, real Blender execution, or graphical game acceptance are claimed.
+- See studio/README.md, 15T.4R section for scope and use.

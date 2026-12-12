@@ -1,0 +1,2 @@
+# Traffic AI
+Agents follow distance along a road profile, offset to opposite sides for opposing directions. The target speed is limited by stopping distance, using v = sqrt(2 a d). Signals share the existing phase clock. This prototype uses individual road segments, not a connected routing graph. Agents retire at endpoints; no respawn, turning, overtaking, pedestrian avoidance or full intersection reservation is implemented. Signal approach classification is approximate.

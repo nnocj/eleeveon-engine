@@ -1,0 +1,4 @@
+15P.19 cumulative drop-in; overlay the repository root. Includes all previous 15P.18 files.
+New: scripts/check_platform.py, tests/test_platform_check.py, docs/verification/PLATFORM-ACCEPTANCE.md.
+Updated: CI, README, roadmap and outdated global chart test assertion (25 m minimum retained).
+No actual APK or Windows executable included. No native backend migration.

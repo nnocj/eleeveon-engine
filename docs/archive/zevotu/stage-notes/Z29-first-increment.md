@@ -1,0 +1,2 @@
+# Z29 first increment
+Restores camera buttons and camera cycling during destination ascent/descent, adds camera label to flight action overlay, uses existing orbital camera offsets for local ascent/descent, renders selected vehicle during descent. Existing seven modes retained; cabin mode during local ascent/descent is not a true interior yet. No changes to orbital ephemeris, time acceleration, voice, runway or recovery physics. Windows build and gameplay not verified.

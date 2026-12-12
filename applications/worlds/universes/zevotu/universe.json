@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "zevotu",
+  "name": "Zevotu",
+  "systemName": "Hunu",
+  "planetCount": 15,
+  "entryPlanet": "zevotu",
+  "status": "legacy-playable",
+  "assetRoot": "assets",
+  "runtimeConfiguration": "assets/config/runtime.cfg",
+  "configurationMode": "compiled-legacy"
+}

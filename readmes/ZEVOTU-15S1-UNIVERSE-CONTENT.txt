@@ -1,0 +1,9 @@
+15S.1 — independent local universe content packages
+
+Cumulative over 15R.3. Extract over original project root. No need to apply intermediate ZIPs.
+
+Optional split desktop release: after building the normal sealed release, run from PowerShell:
+  py -3 scripts/split_worlds_package.py release/EleeveonWorlds release/WorldsSplit
+The original release is not changed. Install Eleeveon Worlds from the split catalog with the updated Hub, then select Zevotu and Install / update content, choosing the ZevotuContent directory. Remove content retains saves. The same executable is used; data is isolated in user-data/universe-content/<id>. No save migration from legacy layout. Runtime versions must match. Earth remains not playable. The current split still packages the shared assets needed by Zevotu with its data, not a deduplicated multi-universe asset store. Catalog manifests are shipped in the shell. No native backend or Android changes. No online distribution or signed content.
+
+Verification (Linux): 10 new content tests, 8 selector GUI tests, 11 package tests, 8 Hub tests, 9 Hub management tests, 7 applications tests, 2 platform automation tests, 7 selector core tests, 8 Worlds management tests, 5 Hub GUI tests = 75 selected tests passed. Staged actual Zevotu asset tree (766 content files) with fixture executable and performed split/install/verify/fixture launch/remove. Actual Raylib gameplay in split directory and Windows compilation remain unverified. Full C++ suite not rerun. GUI tests used Xvfb. Use one instance at a time; no cross-process locking. Android APK and physical phone testing remain outstanding.

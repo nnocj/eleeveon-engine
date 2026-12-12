@@ -1,0 +1,12 @@
+# Stage 13Q.2d — diversion, missed approach and emergency contact
+
+Cumulative over 13A–13Q.2c. These changes apply to the independent intercontinental flight preview, not the main-world aircraft controller.
+
+- V: select the nearest screened airport during airborne flight. Powered diversion checks nominal fuel plus reserve, runway length and sampled terrain clearance. Engine-off diversion screens against 65% of the ideal glide range and a sampled descent corridor. This is guidance only, not a guaranteed engine-out landing path. The destination changes without resetting position, fuel or velocity.
+- B: request go-around during an airborne arrival. Reject below 300 m terrain clearance, below clean stall margin, or insufficient fuel for 180 seconds of nominal cruise. Returns to continuous force-based cruise with a climb target, then allows another approach using Enter. One automatic attempt after a rejected reposition/final approach, if eligible. No automatic retry after rollout rejection.
+- Engine-off movement continues to actual surface contact, including inland water and the authored aerospace pavement. Interpolates the last integration interval to contact; records contact speed and sink. Unverified contact is NOT a successful landing. Contact assessment accepts only verified runway pavement, limited sink/bank/heading/speed and sufficient stopping pavement. Accepted emergency rollout uses aerodynamic braking without fuel or engine thrust and ends in a recovery-required state, not normal taxi or passenger clearance.
+- Existing normal arrival and departure profiles remain unchanged in intent.
+
+Verification: eight targeted CTest executables passed, including the twelve existing apron-to-apron journeys; four powered diversion checks, four go-around climbs, four actual forced surface contacts; four emergency rollout checks from seeded contact states; one complete missed approach followed by a second successful approach and parking. Unsafe altitude, range, sink, heading and stopping pavement cases rejected. 199 tests registered. No old tests disabled or relaxed.
+
+Limitations: no full automatic engine-out flare or validated forced landing on undeveloped land/water, no rescue or damage model, no crosswinds, no fully manual runway phase, no ordinary main-world travel integration. Terrain clearance is sampled, not obstacle-certified. Emergency stopping uses provisional dry-pavement coefficients. Linux headless tests only; raylib unavailable, Windows graphical build and full suite unverified.

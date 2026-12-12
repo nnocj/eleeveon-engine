@@ -1,0 +1,2 @@
+Cumulative increment 7A: high-altitude recovery coast pacing.
+Recovery clock reaches 3x at 160 km and above, tapers to 2.5x at 120 km, 2x at 100 km and 1x at 90 km. Existing fixed 0.02-second integration is unchanged. Active throttle, orbital deorbit, failure, touchdown, significant heating or shield depletion inhibit coast acceleration. Existing parachute pacing retained. Linux C++17 pacing regression passed; Windows gameplay and elapsed recovery time not measured.

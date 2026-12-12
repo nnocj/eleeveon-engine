@@ -1,0 +1,1 @@
+F7 cycles external cameras; right mouse drag orbits camera. Stars shift with spacecraft longitude and camera yaw. Active station and satellite have local 3D proxies within 2500 m; distance compressed beyond 100 m. Standalone coordinate test passed; Windows graphics build unverified. Not a seamless surface transition or full celestial renderer.

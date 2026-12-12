@@ -1,0 +1,23 @@
+Eleeveon Engine / Worlds: Zevotu — 15P.9B GPU submission and rendering efficiency
+Cumulative drop-in: includes all 20 files from Zevotu-Campus-Map-Fix-drop-in.zip unchanged.
+Extract into D:\eleeveon-engine (the directory containing CMakeLists.txt), replacing matching files.
+
+Native desktop renderer:
+- Adjacent batches packed into vertex streams up to 8 MiB; large individual batches upload directly. Original order, draw counts, state, depth and textures preserved. No geometry or resolution cuts.
+- LRU immutable-image texture cache: 32 MiB RGBA payload, up to 64 entries; oversized images are transient. GPU driver allocation overhead and transient resources are not included in this cap. Image objects are retained while cached.
+- RenderStats records draw calls, uploads, bytes, cache hits/evictions and cached payload. Counters reset at begin(); stats persist across draw() calls until next begin().
+- Native surface framebuffer smoke now verifies alternating red/green textures, offsets, warm-cache hits and entry/byte eviction.
+Legacy Raylib game:
+- Cache material shader uniform locations once; upload shared lighting/camera uniforms when scene light state changes, not for every cube. Skip fragment BRDF for lights outside the radius or cone, where their contribution is zero.
+- Original visual-quality settings retained. No changes to terrain, assets, physics or gameplay beyond the included previous campus/map update.
+
+Verification in this environment: compiled native OpenGL demo and surface test in Release on Linux; both passed under Xvfb / Mesa 25.0.7 OpenGL 4.5. Three ordered texture draws used one vertex upload rather than three; warm frame had zero texture uploads. Cache entry and byte limits passed. This is a software-rendered framebuffer test, not a physical GPU speed benchmark. Legacy Raylib full game was not compiled here (Raylib development dependency absent); Windows, actual FPS, thermal performance, and complete native visual parity unverified. More advanced GPU instancing, persistent static meshes and mobile tuning remain future work.
+
+MSYS2 UCRT64:
+cd /d/eleeveon-engine
+ELEEVEON_OPT=-O1 ELEEVEON_JOBS=1 bash build-and-play.sh
+
+Native verification (Linux/Windows with appropriate dependencies):
+cmake -S . -B build-native -G Ninja -DELEEVEON_BUILD_WORLDS=OFF -DELEEVEON_BUILD_NATIVE_GRAPHICS=ON -DELEEVEON_TEST_NATIVE_GRAPHICS=ON
+cmake --build build-native --parallel 1 --target eleeveon-native-demo eleeveon-native-surface
+ctest --test-dir build-native -R 'native_(graphics|surface)_framebuffer' --output-on-failure

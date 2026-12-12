@@ -1,0 +1,1 @@
+Adds reusable seated/riding pose and visible player on controlled motorcycle in external cameras. Uses a vehicle-scale rider to fit existing vehicle geometry. Entry/exit transitions, car interior occupants and stand-up obstruction checks remain pending. Targeted riding pose test only; graphical integration unverified.

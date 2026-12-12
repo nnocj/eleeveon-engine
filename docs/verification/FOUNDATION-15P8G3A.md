@@ -1,0 +1,14 @@
+# 15P.8G.3A — Native Averon infrastructure and visual detail
+
+## Delivered
+- Load the authored `subsea_road` from the existing Averon atlas. Reuse `subseaProfile` for graded portals, a -13 m bore and the existing terrain elevations. Select the floor using previous elevation, rather than snapping occupied vehicles or walkers to the surface above. Preserve the terrain cover above deep sections.
+- Render the road, side walls, covered sections and regularly spaced ceiling lights with native OpenGL geometry. Check elevated-road and tunnel lateral barrier crossings in walking and vehicle movement. Use a finer local terrain grid while near the bore.
+- Preserve each authored building's `visual` and floor count and reuse the original architecture mesh cache for nearby supported designs. Fall back to modular exterior geometry for other styles. Limit detailed buildings to 12 within 95 m and use simple volumes farther away (up to 240 m).
+- Generate deterministic procedural vegetation from original plant definitions and 180-atlas-unit samples; cache a moving sector window. Keep plant centers off airport pavement, out of water, and clear of roads and buildings. Draw bounded foliage detail within 125 m. Add subtle elevation-related terrain colour variation. These are visual procedural substitutes for the legacy GLB vegetation; plant collision is not implemented.
+- Retain existing native journey controls, GPS and HUD; no legacy gameplay files modified in this stage.
+
+## Verification
+Built the native graphics/audio configuration on Linux with CMake/Ninja. Ran all 33 registered CTest tests with `MESA_GL_VERSION_OVERRIDE=3.3 xvfb-run -a ctest --test-dir /tmp/e15p-core --output-on-failure`: **33/33 passed** (13.88 s). The Averon regression walked and drove the entire authored underwater road in both directions via the normal movement controller, reached -13 m and exited at approximately +3.08 m. Tested deterministic vegetation and road/airport clearance. The Averon framebuffer smoke test restored a checkpoint inside the bore and checked rendered pixels. This is a framebuffer presence check, not a pixel-perfect comparison with the legacy game. Other existing native flight, aerospace, navigation, environment and audio tests passed.
+
+## Outstanding
+Full original visual parity, building interiors, traffic/NPCs, railway tunnel, advanced retaining walls, complete regional vegetation and detailed infrastructure, terrain textures/streaming and GLB import are not delivered. Tunnel cameras, visual portal transitions, real GPU performance and Windows/Android compilation require device testing. The native tunnel uses an approximation of the original excavation/rendering geometry. The existing Raylib application remains available. This is the first part of 15P.8G.3; continue with remaining ground gameplay before 15P.8G.4.

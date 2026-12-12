@@ -1,0 +1,2 @@
+# Increment 5
+Reusable scene-state resolution for title, gameplay, overlays and map; integrated with scene events and existing world tick gating. All eight combinations of flags tested. Existing artwork unchanged. This is not a full scene renderer or physical world resizing implementation. Windows graphical build still requires verification (raylib unavailable in Linux build). Apply cumulative ZIP over original Stage 09 source.

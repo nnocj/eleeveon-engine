@@ -1,0 +1,1 @@
+Partial integration: mission audio gain varies with altitude; inactive audio avoids repeated stop calls. Standalone policy assertions passed. Windows build and runtime unverified. No seamless surface integration or new physics in this package.

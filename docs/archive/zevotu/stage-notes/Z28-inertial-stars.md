@@ -1,0 +1,1 @@
+Adds deterministic spherical star directions projected through the active transfer camera, including cabin views. Removes the old screen-space star layer during transfer (except Universal View). No new dependencies. This is a rendering-only subset; no change to burn physics. Windows compilation and visual verification remain outstanding.

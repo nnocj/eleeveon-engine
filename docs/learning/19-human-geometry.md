@@ -1,0 +1,2 @@
+# Procedural humans
+A deterministic seed chooses proportions and palette indices. Joint positions are computed from segment lengths and sine/cosine angles. Opposite limbs swing in opposite directions. This is a primitive articulated model, not a skinned mesh or inverse-kinematics solver. The renderer preserves the legacy avatar height for camera compatibility. Walking animation currently follows input, not measured velocity; NPCs remain stationary until navigation is implemented.

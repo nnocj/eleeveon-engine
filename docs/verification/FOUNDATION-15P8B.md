@@ -1,0 +1,5 @@
+# 15P.8B verification
+
+Linux C++17 native build: 25/25 CTest entries passed under Xvfb with Mesa OpenGL 3.3 forced (`MESA_GL_VERSION_OVERRIDE=3.3 xvfb-run -a ctest --test-dir /tmp/e15p-core --output-on-failure`). Native Averon test reads the actual atlas (74 surface roads, 145 accepted buildings, 62 places), tests Labadi spawn proximity, ocean support rejection, walk and drive displacement, brake, park and reboard, draw-list creation and spawn lookup for Old Site CBD, International Airport Reserve and Torman Heritage. The framebuffer test reads actual pixels and verifies vehicle motion. Existing remote-airport and earlier core/backend tests also passed. `ldd` showed no Raylib dependency in the native preview. Linux audio test still uses ALSA null output.
+
+The Windows graphical build, actual GPU performance, Android and full legacy world regression suite were not rerun here. The full legacy game is unchanged in this stage. Native preview is not full world parity: terrain is approximate, no full junction/road collision parity, tunnels, interior or NPC gameplay, flight, aerospace, persistent saves or real-time audio. No mobile package yet.

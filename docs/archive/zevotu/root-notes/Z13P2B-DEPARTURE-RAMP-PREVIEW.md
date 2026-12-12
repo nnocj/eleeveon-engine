@@ -1,0 +1,14 @@
+# 13P.2b — Continuous apron departure and remote ramp access
+
+Apply this cumulative archive over the previous Stage 12 baseline or the latest Stage 13 drop-in. All prior Stage 13 file paths are retained. No new external dependencies.
+
+## Use
+- Cruise mode: Ctrl+Shift+G, then 9. Choose origin (1), destination (2), aircraft profile (3), or custom private coordinates (4). Enter starts a checked stationary apron departure.
+- Automatic taxi, runway roll and climb preserve the same flight state, geographical position, elapsed time and fuel at cruise handoff. T selects preview time rate; A toggles assisted manual/automatic cruise. Enter in arrival hold requests the existing checked approach.
+- On parking at VHI or SVA, E exits the isolated flight preview to the walking survey beside the aircraft. E within 6 m of that exit point reboards the same parked preview. Esc leaves the isolated preview/survey; it does not relocate the main character. AVR disembarkation is not integrated.
+
+## Verification
+CMake configured, 194 registered tests. Six targeted executables passed: z13_terrain_stream, z13_continental_infrastructure, z13_aircraft_fidelity, z13_intercontinental, z13_arrival_preview, z13_departure_preview. The new test covered all twelve passenger/cargo directional scenarios from stationary apron to parked arrival, eight remote ramp exits and terrain contact samples, two private departure profiles, invalid range and protected reserve refusal. Passenger roll 1406.25 m; cargo roll 1616.44 m. All 12 parked with protected fuel reserve. Previous airborne preview API is retained for its existing tests.
+
+## Scope and decisions
+The departure controller is kinematic (provisional acceleration, rotation and climb envelopes), not a full aerodynamic aircraft controller. Dispatch fuel includes an additional conservative 1800 seconds of nominal burn. It checks both directions via the same departure controller before authorizing one, and checks pavement, terrain, remote settlement obstacles and fuel during motion. It stops at taxi corners; aircraft clearance is centre-based and not a full swept wingspan/gear collision simulation. The map only refreshes its cached background when the follow centre or span changes materially. The remote apron handoff uses a validated adjacent ground point, not a cabin-door animation. Existing regional/cargo geometry is reused as a visual stand-in for long-range profiles, and private jet uses regional geometry. No new schedule execution, runway traffic reservations or main-world player/aircraft integration. Shared aerospace runway remains a candidate, not an operational airline airport. No Windows graphical compile, live FPS, actual cabin transition, or full 194-test run verified. Next: true physical flight model and integration of regional terrain and vehicles, shared-runway coordination, live airline operations, boarding and main-world disembarkation.

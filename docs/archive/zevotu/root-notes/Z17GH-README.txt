@@ -1,0 +1,1 @@
+Z17GH partial: frame phase averages and peaks per report, measured current frame duration, reset cover samples, periodic idle asset sweep (capacity enforced every frame). Standalone performance test passed. Windows build and actual FPS not verified. Advanced scheduler and streaming remain outstanding.

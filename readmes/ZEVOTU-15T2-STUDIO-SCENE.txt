@@ -1,0 +1,5 @@
+15T.2 — Studio visual scene editor + shared Windows dependency setup
+Cumulative over 15T.1. Extract into the original eleeveon-engine project root; replace matching files.
+Open Studio: open-eleeveon-studio.cmd. Install: Install-EleeveonStudio.cmd. Hub and Worlds source launchers also bootstrap a shared Python/Tk dependency automatically if necessary. The official x64 runtime installer is downloaded on demand or can be supplied locally; no installer binary is included. See studio/README.md.
+Scene tab: add Box/Plane/Pyramid, select, edit position/rotation/scale/name, apply & save, delete with confirmation, orbit and zoom. Saves a validated versioned scene JSON in the project. Wireframe only; the scene has no gameplay runtime integration yet.
+Verification: 107 selected Python/Tk tests passed under Linux/Xvfb (6 new scene core/installer tests + 1 new GUI test, plus 100 previous tests). No PowerShell/Windows execution, full C++ rebuild or Android APK/device acceptance performed. Raylib remains the production backend; native research remains paused.

@@ -1,0 +1,13 @@
+# Stage 13U.2–V.1: surface weather hazards and atmospheric lighting
+
+Cumulative over 13A–13T.2–U.1. Hunu remains the star; no planetary or orbital parameters changed.
+
+- `WeatherHazards.hpp`: rolling 12-hour local snow-water-equivalent, surface water, melt, refreeze and drainage estimate, sampled every 30 simulated minutes. Cached within 100 m horizontal distance, 20 m elevation and 5 simulated minutes. No global snow grid or persistence. Surface estimates apply to the continental walking survey; snow tint is limited to nearby solid terrain, not pavement/buildings or collision height.
+- Weather/ground cover reduce walking speed; hazards are shown in the survey HUD. Storms and blizzards use the existing regional weather classifications and visibility, not a new severe-weather fluid solver.
+- `VehiclePhysics.hpp`, `VehicleController.hpp`, `SceneSimulation.cpp`: optional surface traction factor scales drive, brake and cornering limits for the player road vehicle. The existing local main-world climate supplies rain/storm, with dry tunnels exempt. Dry default behavior preserved. NPCs and runway controllers are unchanged; no main-world snow or ice yet.
+- Solar elevation and local sunlight direction use the Hunu seasonal epoch. Survey near-terrain illumination now follows that vector instead of a fixed direction. Sky gradient and twilight palette in continental, marine surface and intercontinental flight previews; no new shader or textures. Underwater sky is unchanged. This is an empirical palette, not physical scattering; no volumetric cloud/aurora/eclipses yet.
+- New `test_z13_weather_hazards.cpp`: 1,352 location/time checks of sun vector, palette and ground-cover bounds; accumulation, melt, refreeze, traction, braking, turning and cache refresh tests.
+
+Verification: 14 individually rebuilt Linux headless test executables passed: vehicle_physics, vehicle_controller, vehicle_animation, vehicle_suspension, vehicle_contact, weather, climate, planetary_climate, z13_regional_weather, z13_weather_physics, z13_maritime_operations, z13_departure_preview, z13_terrain_stream, z13_weather_hazards. CMake configure succeeded; 212 registered tests. Full suite not run. Raylib unavailable in this Linux configuration, so graphical compilation, Windows release and visual/FPS verification remain outstanding.
+
+Next: 13V–W atmospheric effects (sky geometry, Hunu/Lumera direction, clouds, aurora and eclipse foundations); continued weather integration and persistent snow/physical hazards. Stage 14 intelligent multimodal GPS and live map arrow requirements remain in the preceding notes.

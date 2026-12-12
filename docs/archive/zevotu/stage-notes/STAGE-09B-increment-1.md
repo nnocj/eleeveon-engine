@@ -1,0 +1,2 @@
+# 09B increment 1
+Actual displacement drives avatar heading and smoothed motion. Third-person camera follows with shortest-angle exponential interpolation. RMB has priority and a 1.2 second grace period. F6 toggles automatic follow. Directional input retains its initial camera basis until changed to prevent steering feedback. Existing camera modes and vehicle camera remain. Standalone camera test passed; graphical integration not compiled here. Camera collision, external configuration and advanced character rigging remain pending.

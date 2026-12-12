@@ -1,0 +1,100 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum ReleaseState {
+  draft
+  published
+  withdrawn
+}
+model Product {
+  id          String @id @db.VarChar(160)
+  name        String @db.VarChar(120)
+  division    String @db.VarChar(20)
+  kind        String @db.VarChar(16)
+  description String @db.VarChar(1000)
+  url         String? @db.VarChar(2048)
+  visible     Boolean @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  releases    Release[]
+  entitlements Entitlement[]
+  activations Activation[]
+}
+model Release {
+  id           String @id @default(uuid()) @db.Uuid
+  productId    String @db.VarChar(160)
+  product      Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  version      String @db.VarChar(120)
+  platform     String @db.VarChar(16)
+  architecture String @db.VarChar(16)
+  url          String @db.VarChar(2048)
+  sha256       String @db.Char(64)
+  bytes        BigInt
+  packageName  String? @db.VarChar(160)
+  minApi       Int?
+  state        ReleaseState @default(draft)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  publishedAt  DateTime?
+  @@unique([productId, version, platform, architecture])
+  @@index([state, productId])
+}
+
+// Identity is keyed by the provider's immutable issuer + subject, never email.
+model Account {
+  id          String   @id @default(uuid()) @db.Uuid
+  issuer      String   @db.VarChar(512)
+  subject     String   @db.VarChar(255)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  entitlements Entitlement[]
+  devices Device[]
+  @@unique([issuer, subject])
+}
+
+model Entitlement {
+  accountId String @db.Uuid
+  productId String @db.VarChar(160)
+  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  grantedAt DateTime @default(now())
+  revokedAt DateTime?
+  @@id([accountId, productId])
+}
+model Device {
+  accountId String @db.Uuid
+  installationId String @db.Uuid
+  account Account @relation(fields: [accountId], references: [id], onDelete: Restrict)
+  platform String @db.VarChar(16)
+  createdAt DateTime @default(now())
+  lastIssuedAt DateTime @default(now())
+  revokedAt DateTime?
+  activations Activation[]
+  @@id([accountId, installationId])
+}
+
+model Activation {
+  accountId String @db.Uuid
+  installationId String @db.Uuid
+  productId String @db.VarChar(160)
+  device Device @relation(fields: [accountId, installationId], references: [accountId, installationId], onDelete: Restrict)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  firstIssuedAt DateTime @default(now())
+  lastIssuedAt DateTime @default(now())
+  @@id([accountId, installationId, productId])
+}
+
+// Append-only records for dashboard mutations. Database operators remain trusted.
+model AdminAudit {
+  id        String   @id @default(uuid()) @db.Uuid
+  actorIssuer String @db.VarChar(512)
+  actorSubject String @db.VarChar(255)
+  action    String   @db.VarChar(40)
+  target    String   @db.VarChar(512)
+  createdAt DateTime @default(now())
+  @@index([createdAt, id])
+}

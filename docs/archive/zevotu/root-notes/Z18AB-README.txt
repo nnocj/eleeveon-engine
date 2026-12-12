@@ -1,0 +1,1 @@
+Local atlas recovery rendering for in-bounds flights below 1200 m; uses terrain-relative visual height, not terrain collision physics. Out-of-region recovery remains in aerospace view. Standalone coordinate and visibility tests passed; Windows build unverified. Includes prior cumulative files.

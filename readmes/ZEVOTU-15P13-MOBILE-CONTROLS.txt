@@ -1,0 +1,9 @@
+15P.13 — mobile input foundation (Raylib production)
+Same Zevotu simulation on desktop and Android. The Android-only adapter routes virtual held/pressed keys into existing gameplay and panel code. No independent backend development.
+- Context-dependent landscape controls for ground movement, driving, flight, orbital camera, menus, atlas and GPS.
+- Look: drag from the Look button; Use: E; Quick: Q; Menu: Escape; View: F7. Flight throttle W/S, pitch arrows, roll A/D, yaw arrows, engine Y, flaps U, L landing, Shift for modified landing, J assist. Existing spacecraft action buttons remain the main mission controls.
+- Keys cycles through virtual letters/numbers, function keys/modifiers, and normal controls. GPS search and notes automatically display a basic on-screen keyboard; not a native IME or full Unicode keyboard.
+- Map: drag, pinch/twist, +/- and search (local/GPS). Existing zoom limits and campus locations preserved. Overlay captures touches so buttons do not also click underlying panels.
+- Existing desktop controls retained; Android-only compile option scopes virtual input to the game executable.
+Verification: 6 selected host tests passed (touch capture, map viewport, navigation map, campus atlas, Android asset stage, shader source). Touch overlay header compiled against a mock Raylib API and layout bounds checked across representative landscape sizes. This does NOT establish full Raylib, Windows, or Android compilation. SDK/NDK and actual device unavailable; Android lifecycle cancellation, physical keyboard/mouse, camera ergonomics, HUD overlap, text entry, other specialized controls and gameplay parity require device testing. Responsive overlay is an increment, not a complete mobile redesign. No APK.
+Future ecosystem: Eleeveon Hub / Eleeveon Applications / Eleeveon Studio / Eleeveon Engine. Keep app-specific actions within applications and generic reusable input in engine. Worlds is only one application category.

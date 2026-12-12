@@ -1,0 +1,20 @@
+#include "eleeveon/components/Assembly.hpp"
+#include <cmath>
+#include <stdexcept>
+namespace eleeveon::components {
+namespace {void require(bool ok,const std::string& message){if(!ok)throw std::invalid_argument(message);} using config::validId;}
+void Assembly::registerType(const std::string& id,Type t){require(validId(id),"invalid component type ID");for(auto& p:t.properties)require(validId(p.first)&&p.first.size()<=59&&p.first!="extends"&&!(p.first.size()>=5&&p.first.compare(p.first.size()-5,5,"-unit")==0)&&std::isfinite(p.second.minimum)&&std::isfinite(p.second.maximum)&&p.second.minimum<=p.second.maximum,"invalid property declaration");for(auto& p:t.ports)require(validId(p.first),"invalid port ID");require(types_.emplace(id,std::move(t)).second,"duplicate component type: "+id);}
+void Assembly::addEntity(Entity e){require(validId(e.id)&&(e.parent.empty()||entities_.count(e.parent)),"invalid entity or missing parent");auto id=e.id;require(entities_.emplace(id,std::move(e)).second,"duplicate entity: "+id);}
+void Assembly::addComponent(Component c){require(validId(c.id)&&entities_.count(c.entity),"invalid component or entity reference");auto& t=type(c.type);require(c.properties.size()==t.properties.size(),"property count mismatch");for(auto& p:t.properties){const auto& q=c.properties.at(p.first);require(q.dimension==p.second.dimension&&std::isfinite(q.si)&&q.si>=p.second.minimum&&q.si<=p.second.maximum,"invalid property: "+p.first);}auto id=c.id;require(components_.emplace(id,std::move(c)).second,"duplicate component: "+id);}
+void Assembly::connect(Endpoint a,Endpoint b){auto& ap=type(component(a.component).type).ports.at(a.port);auto& bp=type(component(b.component).type).ports.at(b.port);require(ap.direction==Direction::Output&&bp.direction==Direction::Input&&ap.dimension==bp.dimension,"incompatible ports");for(auto& c:connections_)require(c.target.component!=b.component||c.target.port!=b.port,"input already connected");connections_.push_back({std::move(a),std::move(b)});}
+Assembly loadAssembly(const std::filesystem::path& dir,const std::string& id,Assembly a){using config::Type;using config::Strings;using config::Schema;
+    auto root=config::load(dir,id,{{"schema_version",{Type::Integer,true}},{"entities",{Type::List,true}},{"components",{Type::List,true}},{"connections",{Type::List,true}}});require(root.get<long long>("schema_version")==1,"unsupported assembly version");
+    // Parent entities are listed before children; no implicit parent or universe.
+    for(auto& eid:root.get<Strings>("entities")){auto d=config::load(dir,eid,{{"parent",{Type::Text,false}}});a.addEntity({eid,d.has("parent")?d.get<std::string>("parent"):""});}
+    for(auto& cid:root.get<Strings>("components")){
+        // Type is explicit in a small descriptor, values live in the referenced typed document.
+        auto d=config::load(dir,cid,{{"entity",{Type::Text,true}},{"type",{Type::Text,true}},{"values",{Type::Text,true}}});auto tid=d.get<std::string>("type");Schema schema;for(auto& p:a.type(tid).properties){schema.emplace(p.first,config::Field{Type::Real,true});schema.emplace(p.first+"-unit",config::Field{Type::Text,true});}auto values=config::load(dir,d.get<std::string>("values"),schema);Component c{cid,d.get<std::string>("entity"),tid,{}};for(auto& p:a.type(tid).properties)c.properties.emplace(p.first,physics::quantity(values.get<double>(p.first),values.get<std::string>(p.first+"-unit")));a.addComponent(std::move(c));}
+    for(auto& cid:root.get<Strings>("connections")){auto d=config::load(dir,cid,{{"source",{Type::Text,true}},{"output",{Type::Text,true}},{"target",{Type::Text,true}},{"input",{Type::Text,true}}});a.connect({d.get<std::string>("source"),d.get<std::string>("output")},{d.get<std::string>("target"),d.get<std::string>("input")});}return a;
+}
+Assembly mechanicalRegistry(){Assembly a;using D=Dimension;a.registerType("force-source",{{{"force",{D::Force,-1e12,1e12}}},{{"force",{Direction::Output,D::Force}}}});a.registerType("point-mass",{{{"mass",{D::Mass,1e-9,1e12}},{"position",{D::Length,-1e15,1e15}},{"velocity",{D::Speed,-1e9,1e9}}},{{"force",{Direction::Input,D::Force}}}});return a;}
+}

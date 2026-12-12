@@ -1,0 +1,6 @@
+#include "eleeveon/engine/WaterPhysics.hpp"
+#include "eleeveon/engine/WorldCoasts.hpp"
+#include <cassert>
+#include "eleeveon/engine/MaritimeTransit.hpp"
+using namespace eleeveon::engine;
+int main(){assert(!openWater({56000,56000},worldCoasts()));assert(openWater({55000,56000},worldCoasts()));assert(!openWater({57000,56000},worldCoasts()));assert(!openWater({48000,12000},worldCoasts()));assert(openWater({18000,15000},worldCoasts()));assert(!openWater({8000,8000},worldCoasts()));assert(!openWater({-1,0},worldCoasts()));for(size_t i=1;i<resortFerryPath.size();++i)for(int j=0;j<=100;++j){float t=j/100.f;auto a=resortFerryPath[i-1],b=resortFerryPath[i];assert(openWater({a.x+(b.x-a.x)*t,a.z+(b.z-a.z)*t},worldCoasts()));}float h=0,v=0;for(int i=0;i<400;++i)swimVertical(h,v,.025f,seaLevel);assert(std::abs(h-(seaLevel-1.15f))<.01f);assert(std::abs(v)<.01f);for(int i=0;i<400;++i)swimVertical(h,v,.025f,seaLevel,1);assert(std::abs(h-(seaLevel-3.65f))<.01f);for(int i=0;i<400;++i)swimVertical(h,v,.025f,seaLevel);assert(std::abs(h-(seaLevel-1.15f))<.01f);for(int i=0;i<1000;++i){auto c=coastalCurrent({18000,15000},i*.1f);assert(std::hypot(c.x,c.z)<.36f);}for(int i=0;i<1000;++i)assert(std::abs(waterWave(10,20,i*.1f,1))<=.181f);}

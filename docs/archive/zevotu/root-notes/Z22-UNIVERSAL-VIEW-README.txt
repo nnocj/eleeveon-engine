@@ -1,0 +1,3 @@
+Incremental aerospace Universal View prototype, cumulative with Z20AB HUD archive.
+Tab opens/closes; F2 changes system/local scale; RMB rotates; wheel zooms; O toggles paths (off initially); Y toggles labels; Home resets focus/zoom; click selects a planet or Lumera; N cycles targets; M retains existing transfer command.
+Uses current flight state and simulation days. System positions are compressed for visibility; spacecraft marker during transfer is approximate, not an integrated heliocentric trajectory. Local view is Zevotu-centric. Labels avoid overlap by trying alternate positions or omitting crowded labels. No persistent preferences, surface-to-galaxy continuity, independent path switches, or full return-flight changes in this package. Windows build not tested here.

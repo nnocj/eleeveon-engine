@@ -1,0 +1,18 @@
+15P.10 — Optional Raylib build and atlas decoupling (cumulative)
+Extract into the existing eleeveon-engine project root, replacing matching files.
+All earlier 15P.9B GPU and campus/map files are included; this update supersedes
+Atlas.hpp, Atlas.cpp, Worlds.cmake and campus_atlas test with backend-neutral versions.
+Original game (default): ELEEVEON_OPT=-O1 ELEEVEON_JOBS=1 bash build-and-play.sh
+Native preview: ELEEVEON_BACKEND=native ELEEVEON_OPT=-O1 ELEEVEON_JOBS=1 bash build-and-play.sh
+Build directories are separate; no source, saves or existing installs are deleted.
+
+Verified locally on Linux: Raylib OFF configure/build, AUTO configure with discovery
+explicitly disabled, ON rejects missing package. Native journey ldd reports no Raylib.
+Eight selected tests passed: campus atlas, native Averon (both campus footprint counts
+and access distances, walking and driving tunnels), native journey, native journey
+framebuffer, native surface framebuffer, world, map viewport and navigation map.
+Framebuffer tests used Xvfb/Mesa software rendering. Full regression build was not
+completed; Windows reference/native compilation and actual target performance remain
+unverified. Native preview is not full graphical/gameplay parity. The original game
+still requires Raylib. No Android build is delivered here.
+See docs/architecture/OPTIONAL-RAYLIB.md for configuration and test instructions.

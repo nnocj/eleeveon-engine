@@ -1,0 +1,19 @@
+LABADI v0.6 - Return to Cover menu patch
+
+Applies to the integrated v0.6 project.
+
+1. Close the game.
+2. Back up D:\eleeveon-worlds-zevotu\src\Game.cpp
+3. Copy the src folder from this ZIP into D:\eleeveon-worlds-zevotu\ and allow Game.cpp to be replaced.
+4. In MSYS2 UCRT64:
+     cd /d/eleeveon-worlds-zevotu
+     bash build-and-play.sh
+
+In game:
+- Click MENU at the upper-right or press M.
+- Click '5. Return to Zevotu cover'.
+- '6. Help and controls' opens help.
+- O still opens the cover directly.
+- Click PLAY (or Enter) to resume the current world, without resetting progress.
+
+This patch changes only src/Game.cpp. It does not modify save files or game assets.

@@ -1,0 +1,2 @@
+# Stage 09C increment 2
+Shared support placement suppresses pillars near lower roads and removes duplicate decorative pillars. Conservative 2.5 m lateral margin in atlas coordinates. Rendering and player collision share the predicate. Guardrail endpoint rendering remains open; full barrier collision alignment and structural span design are outstanding. Standalone support and obstacle tests passed; graphical build not run.

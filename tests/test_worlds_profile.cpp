@@ -1,0 +1,4 @@
+#include "eleeveon/worlds/LegacyProfile.hpp"
+#include <iostream>
+#include <stdexcept>
+int main(int argc,char** argv){try{if(argc!=2)throw std::runtime_error("profile path required");using namespace eleeveon;auto p=simulation::loadProfile(argv[1],"zevotu");auto r=worlds::legacyRegistry(p);simulation::Session s(r,p);s.start();s.stop();auto rejects=[](const simulation::Profile& p){try{worlds::legacyRegistry(p);}catch(const std::exception&){return;}throw std::runtime_error("accepted incompatible profile");};auto bad=p;bad.universe="earth";rejects(bad);bad=p;bad.modules={"clock"};rejects(bad);rejects(simulation::loadProfile(argv[1],"clock-demo"));std::cout<<"PASS: graphical Worlds dispatch boundary and unsupported profile rejection\n";return 0;}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

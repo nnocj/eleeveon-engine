@@ -1,0 +1,2 @@
+# NPC dialogue and relationships
+Approach a pedestrian in 3D Cruise mode and press T. Press 1 to ask about work, 2 for a friendly response, 3 for a rude response, E to close. Trust is bounded to [-100,100] and stored by NPC ID in memory for the current session. Repeated greetings recognize previous encounters. The NPC pauses during conversation. This is a deterministic dialogue foundation, not a language model or persistent save system. Future work: evidence, branching stories, cooldowns, save serialization and contextual reactions.

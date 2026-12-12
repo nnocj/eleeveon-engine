@@ -1,0 +1,1 @@
+Adds crouch-dependent road deck and jump clearance, crouch camera height, segmented torso, shoulder joints and shoe soles. Legacy avatar scale retained. Standing-up obstruction checks, interior collision height, vehicle entry animations and graphical verification remain outstanding. Three targeted standalone tests passed with g++ C++17. Full suite not rerun.

@@ -1,0 +1,4 @@
+#include "eleeveon/engineering/ModelCatalog.hpp"
+#include <iostream>
+#include <iomanip>
+int main(int argc,char** argv){using namespace eleeveon::engineering;try{std::cout<<std::setprecision(12);if(argc==2&&std::string(argv[1])=="list"){for(auto& m:models())std::cout<<m.id<<"\t"<<m.domain<<"\t"<<m.label<<'\n';return 0;}if(argc==3&&std::string(argv[1])=="describe"){auto& m=model(argv[2]);std::cout<<m.label<<"\n"<<m.limitations<<'\n';for(auto& p:m.parameters)std::cout<<p.id<<'\t'<<p.label<<'\t'<<p.unit<<'\t'<<p.initial<<'\t'<<p.minimum<<'\t'<<p.maximum<<'\n';return 0;}if(argc==5&&std::string(argv[1])=="run"){auto& m=model(argv[2]);auto d=loadModel(m,argv[3],argv[4]);for(auto& p:evaluate(m,d).outputs)std::cout<<p.first<<'='<<p.second<<'\n';return 0;}std::cerr<<"Usage: eleeveon-model list | describe MODEL | run MODEL DIRECTORY PROFILE\n";return 2;}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

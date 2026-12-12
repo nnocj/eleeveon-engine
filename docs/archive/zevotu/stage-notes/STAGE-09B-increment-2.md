@@ -1,0 +1,2 @@
+# Stage 09B increment 2
+Procedural walk/run pose variation, torso lean, knee and elbow articulation, crouch blend (left Ctrl), slower crouched cruise movement, facial details and elongated shoes. Existing avatar scale preserved. Shift selects run pose. Crouch is visual, not a reduced collision capsule; camera obstruction and skeletal meshes remain future work. Two standalone geometry tests passed; graphical build and full regression suite not run.

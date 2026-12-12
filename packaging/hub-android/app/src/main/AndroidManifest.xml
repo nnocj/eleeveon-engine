@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <queries><package android:name="com.eleeveon.worlds.zevotu" /></queries>
+    <application android:label="Eleeveon Hub" android:icon="@drawable/hub_icon" android:allowBackup="false"
+        android:usesCleartextTraffic="false" android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name=".HubActivity" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/><category android:name="android.intent.category.DEFAULT"/><category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="com.eleeveon.hub" android:host="oauth" android:path="/callback"/>
+            </intent-filter>
+        </activity>
+        <provider android:name=".ApkProvider" android:authorities="com.eleeveon.hub.apk" android:exported="false" android:grantUriPermissions="true"/>
+    </application>
+</manifest>

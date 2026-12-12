@@ -1,0 +1,2 @@
+# Building services prototype
+Furniture uses the same local boxes for rendering and swept collision. A central aisle is reserved. Ceiling fixtures and ambient furniture colors are visual approximations, not dynamic interior lighting. E in a commercial footprint shows a service greeting; no transactions or NPC dialogue state yet. Public access rules from 04B remain unchanged. Upper floors, stairs, elevators and private access are outstanding.

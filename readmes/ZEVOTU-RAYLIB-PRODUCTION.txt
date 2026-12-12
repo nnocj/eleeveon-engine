@@ -1,0 +1,2 @@
+Raylib production reset — December 2026
+Extract into the engine root, replacing files. Includes previous campus/map/GPU and native research source updates. Normal build and Windows release compile Raylib only, and start eleeveon-worlds directly. In-game backend selection reverted; native preview preserved but inactive. Previous preference files are ignored. Existing saves are not altered. Next: 15P.11 Android via Raylib.

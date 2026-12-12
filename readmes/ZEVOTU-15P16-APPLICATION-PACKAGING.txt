@@ -1,0 +1,6 @@
+15P.16 — cross-platform application packaging foundation
+Cumulative on 15P.15. Raylib remains the sole production backend. Native research paused.
+New: local package manifest and generic desktop manager, Windows release manifest, Linux staging, CI fixture tests and packaging documentation.
+Tests: 10/10 package manager, 11/11 Android deployment fixtures, shell syntax checks, actual Zevotu asset staging with a fixture executable (767 manifest entries), fixture install and launch.
+No actual graphical build on Windows/Linux, no APK, no macOS build. No Hub UI yet. New generic installer uses a separate directory and does not migrate legacy saves automatically. Existing legacy Windows installer remains available. Close applications before updating. Local trusted packages only; checksum validation is not code signing.
+Next 15P.17 shared application services. All earlier cumulative files retained.

@@ -1,0 +1,4 @@
+#include "Aerospace.hpp"
+#include <cassert>
+using namespace eleeveon::engine::space;
+int main(){Flight f;f.reset();assert(f.recoveryClockRate()==1);f.returning=true;f.throttle=0;auto at=[&](double a){f.p={f.planet.radius+a,0,0};return f.recoveryClockRate();};assert(at(200000)==10);assert(at(160000)==8);assert(at(120000)==6);assert(at(80000)==5);assert(at(40000)==4);assert(at(15000)==3);assert(at(5000)==2);assert(at(1000)==1);f.heat=16000;assert(at(120000)==4);f.heat=0;f.drogue=true;assert(at(10000)==1);f.drogueAge=2;assert(at(10000)>2);f.chute=true;assert(at(4000)==1);f.chuteAge=3;assert(at(4000)==1);f.chuteAge=6;assert(at(100)==1);assert(at(500)==2);assert(at(2000)==4);assert(at(5000)==6);assert(at(7000)==8);f.throttle=.1;assert(at(120000)==1);f.throttle=0;f.orbit=true;assert(at(120000)==1);f.orbit=false;f.shield=.4;assert(at(120000)==1);}

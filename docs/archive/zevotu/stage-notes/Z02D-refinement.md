@@ -1,0 +1,1 @@
+Z02D adds facade bay subdivision, conservative removal of fully covered wall bays, and optional window side trim. The existing rectangular renderer path is preserved. Complex collision, exact boolean mesh union, roof overlap removal and Windows graphics verification remain pending.

@@ -1,0 +1,4 @@
+#include "eleeveon/engine/PlayerPreferences.hpp"
+#include <cassert>
+#include <cstdio>
+int main(){using namespace eleeveon::engine;PlayerPreferences p,q; p.adjust(0,-1);p.adjust(3,1);p.adjust(4,1);assert(p.lighting==LightingMode::Day);assert(lightingMinute(p.lighting,50)==720);assert(p.save("player-test.cfg"));assert(q.load("player-test.cfg"));assert(q.values==p.values);assert(q.lighting==p.lighting);std::ofstream("player-test.cfg")<<"LABADI_PLAYER_1 1 99 1 0";assert(!q.load("player-test.cfg"));assert(q.values==p.values);for(int i=0;i<30;i++)q.adjust(1,-1);assert(q.values[1]==.1f);std::ofstream("player-test.cfg")<<"LABADI_PLAYER_1 1 .38 .58 1";assert(q.load("player-test.cfg"));assert(q.lighting==LightingMode::Auto);q.adjust(4,-1);assert(lightingMinute(q.lighting,720)==0);std::remove("player-test.cfg");}

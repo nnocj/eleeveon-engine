@@ -1,0 +1,3 @@
+#include "eleeveon/engine/WaterEffects.hpp"
+#include <cassert>
+int main(){using namespace eleeveon::engine;assert(underwaterTint(-5,0,false)==0);assert(underwaterTint(1,0,true)==0);assert(underwaterTint(-100,0,true)==.65f);for(int i=0;i<16;++i)for(float t=0;t<20;t+=.1f){auto p=waterfallSpray(i,t);assert(p.y>=0&&p.y<=1.001f);assert(std::hypot(p.x,p.z)<=2.501f);assert(p.alpha>=0&&p.alpha<=1);}for(int i=0;i<10;++i)for(float t=0;t<10;t+=.1f){auto p=swimSplash(i,t,1);assert(p.y>=0&&p.y<=.501f);assert(p.alpha>=0&&p.alpha<=1);assert(swimSplash(i,t,0).alpha==0);assert(std::abs(swimStroke(t,1))<=1);assert(std::abs(weedSway(t,i))<=.181f);}}

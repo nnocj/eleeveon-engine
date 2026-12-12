@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "world_scale": "visual atlas assets only; not a physical width specification",
+  "assets": [
+    {
+      "id": "single_track",
+      "file": "tiles/single_track.png",
+      "label": "Single paved lane",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "north_south",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 1
+    },
+    {
+      "id": "two_lane",
+      "file": "tiles/two_lane.png",
+      "label": "Two-way town road",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "north_south",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 2
+    },
+    {
+      "id": "arterial_four_lane",
+      "file": "tiles/arterial_four_lane.png",
+      "label": "Four-lane urban arterial",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "north_south",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 4
+    },
+    {
+      "id": "dual_carriageway",
+      "file": "tiles/dual_carriageway.png",
+      "label": "Dual divided road",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "north_south",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 4
+    },
+    {
+      "id": "motorway_six_lane",
+      "file": "tiles/motorway_six_lane.png",
+      "label": "Six-lane motorway",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "north_south",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 6
+    },
+    {
+      "id": "gravel_road",
+      "file": "tiles/gravel_road.png",
+      "label": "Rural gravel road",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "north_south",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 1
+    },
+    {
+      "id": "earth_track",
+      "file": "tiles/earth_track.png",
+      "label": "Earth farm track",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "north_south",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 1
+    },
+    {
+      "id": "curve_road",
+      "file": "tiles/curve_road.png",
+      "label": "Curved paved road",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "custom",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 2
+    },
+    {
+      "id": "mountain_hairpin",
+      "file": "tiles/mountain_hairpin.png",
+      "label": "Mountain hairpin",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "custom",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 2
+    },
+    {
+      "id": "t_junction",
+      "file": "tiles/t_junction.png",
+      "label": "T junction",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "custom",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 2
+    },
+    {
+      "id": "crossroads",
+      "file": "tiles/crossroads.png",
+      "label": "Four-way junction",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "custom",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 2
+    },
+    {
+      "id": "roundabout",
+      "file": "tiles/roundabout.png",
+      "label": "Urban roundabout",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "custom",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 2
+    },
+    {
+      "id": "pedestrian_crossing",
+      "file": "tiles/pedestrian_crossing.png",
+      "label": "Zebra crossing",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "north_south",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 2
+    },
+    {
+      "id": "bus_lane",
+      "file": "tiles/bus_lane.png",
+      "label": "Dedicated bus lane",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "north_south",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 2
+    },
+    {
+      "id": "bridge_deck",
+      "file": "tiles/bridge_deck.png",
+      "label": "Bridge roadway",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "north_south",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 4
+    },
+    {
+      "id": "interchange",
+      "file": "tiles/interchange.png",
+      "label": "Grade-separated interchange",
+      "tile_px": [
+        256,
+        256
+      ],
+      "direction": "custom",
+      "render_mode": "alpha_overlay",
+      "category": "road",
+      "lanes_total": 4
+    }
+  ]
+}

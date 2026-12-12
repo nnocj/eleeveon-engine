@@ -1,0 +1,6 @@
+# Lesson 04 — Atmosphere and cartography
+The sun direction is a unit vector: (-cos(a), sin(a), 0), with a = (minute - 360) * pi / 720. At noon its vertical component is one. The moon uses the opposite direction, a simplified model rather than real astronomy. Ambient light scales selected surface colors; this is not yet normal-based lighting or a shader. Clouds are inexpensive sphere placeholders and follow the camera. Existing climate logic controls weather and the existing screen overlay remains in use.
+
+The map samples the same Terrain height function used by the 3D scene. Elevation bands represent lowlands and mountains. Polygon winding matters: raylib DrawTriangle expects counterclockwise vertices, so the map normalizes winding. Cached 40-unit cells approximate the coast; roads and building footprints are drawn above relief. Building symbols on the full map have a minimum screen size. Local maps use their existing area data, not the global terrain.
+
+Future work: sky dome, world-space cloud layers, directional lighting, normals, shadows, atmospheric scattering, and a common terrain cache for map and renderer. Test all camera modes, wait with K, open Tab in Cruise and story areas, and compare the coastline and building placement with the 3D world.

@@ -1,0 +1,9 @@
+15R.1 — Eleeveon Applications foundation (cumulative)
+
+Extract into the original eleeveon-engine root; replace matching files. Includes 15Q.3 and earlier cumulative source changes. No game binary, APK or installer binary is included.
+
+One package manager and Hub catalog; optional backwards-compatible application metadata; independent SDK project generator and descriptor sealing. No new game-specific dependencies. The existing Raylib gameplay source is unchanged.
+
+Verification (Linux): 7 new application tests, 8 Hub tests, 11 package tests, 9 management tests, 5 Tk GUI tests (Xvfb), 2 platform automation tests: 42 selected tests passed. A generated independent console C++ project was compiled against the previously installed relocated SDK, staged, sealed, discovered, installed, verified, launched via Hub and uninstalled while retaining its diagnostic log. Its point-mass demonstration printed velocity_mps=5. Windows and Android builds and full C++ regressions were not rerun. No graphical independent-app template yet.
+
+Next 15R.2: Worlds graphical universe selection, retaining Worlds as just one Eleeveon Application.

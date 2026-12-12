@@ -1,0 +1,1 @@
+Road-level bounds reject distant road queries before scanning segment blocks. Collision broad phase uses geometry-owned bounds rather than pointer-keyed cache. Unindexed geometry retains conservative fallback. Six standalone road regression tests passed; Windows build and FPS not measured. No changes to road geometry or collision thresholds.

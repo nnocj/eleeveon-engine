@@ -1,0 +1,7 @@
+Zevotu campus and map correction (pre-15P.9B)
+
+Extract into the existing eleeveon-engine root, replacing matching files.
+Changes: two campus road layouts, corrected 13 institutional footprints, campus names/search zoom, 160x street zoom, 25 m global GPS minimum half-span, closer minimap, cursor-centered street zoom, fixed-size map dots, bounded campus road arrival (50 m), and regression tests.
+Checks performed: standalone C++ map viewport and navigation tests; actual Atlas::load logic isolated from graphics, all 13 campus buildings accepted, spatial index and natural terrain/public-interior eligibility checked.
+Not tested: complete graphical executable on Windows, native full gameplay, real doors and furniture in-game, all remaining landmarks. Existing interiors remain generic; no dedicated university or hospital services added.
+Rebuild using MSYS2 UCRT64: ELEEVEON_OPT=-O1 ELEEVEON_JOBS=1 bash build-and-play.sh

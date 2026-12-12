@@ -1,0 +1,1 @@
+Z16EF partial: transfer external spacecraft view, angular-size destination preview, rotating bands and rings. TAB retains chart. H surface survey requires paid arrival burn. This is not physical capture or landing, and destination preview is screen-space. Windows build not verified.

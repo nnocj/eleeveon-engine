@@ -1,0 +1,1 @@
+Z19AB partial: terrain LRU payload byte budgets (economy 8 MiB detailed + 4 MiB coarse; other modes 24 + 12 MiB). One oversized entry may remain to preserve returned reference validity. Does not bound total process RAM or pending worker allocation. Full world streaming remains outstanding. Standalone cache tests passed; Windows build not tested.

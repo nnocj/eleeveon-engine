@@ -1,0 +1,7 @@
+15P.15 — Android APK build/USB deployment automation increment
+New: scripts/android.py, tests/test_android_deploy.py. Gradle pins build-tools 35.0.0. README documents setup, direct USB deployment and physical-device acceptance. All 84 previous cumulative entries retained. Raylib production only; independent native research paused.
+Verification: 11 host unit tests passed (synthetic archives and mocked SDK/ADB commands). Actual SDK/NDK, Gradle and ADB not present. No real APK or Windows/Android gameplay verified. The playable APK milestone remains open until real build and phone test succeed.
+After SDK setup, PowerShell from D:\eleeveon-engine:
+  py -3 scripts/android.py check
+  py -3 scripts/android.py deploy
+Expected only on success: release/Android/Zevotu-debug.apk and SHA-256 sidecar.

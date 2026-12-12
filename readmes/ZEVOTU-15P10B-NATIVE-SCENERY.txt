@@ -1,0 +1,34 @@
+15P.10B — Native terrain, buildings and vegetation migration increment
+Cumulative drop-in: includes all 38 files from 15P.10 optional Raylib.
+Extract into existing eleeveon-engine project root, replacing matching files.
+
+Native surface rendering in the authored Labadi/Averon region:
+- Preserve 384 m wide detailed terrain patch (8 m samples), add a 32 m
+  coarse ring for a 1024 m wide square. Shared edges use the four matching
+  fine segments. Do not change movement, collision or terrain elevation rules.
+- Bounded 16-phase outer grid cache, reusing 32 m lattice samples when
+  returning to a phase. The outer ring is disabled at the tunnel's 3 m grid.
+- Common original/native sand, hillside, grass and wetland palette.
+- Spatial building candidates: range 240 m -> 420 m plus footprint allowance;
+  detailed models up to 125 m (16 nearest), downwards foundation fill near
+  buildings. Existing footprint constraints and campus corrections preserved.
+- Native trees use tapered oriented branches, polygonal crowns and shared
+  foliage colours; closest-first bounded detail, farther simplified crowns.
+
+Linux Raylib-OFF build: native journey and selected tests compiled.
+Six selected tests passed: native Averon (including exact mesh area, triangle
+winding, boundary samples, cache reuse, campus draw geometry and two-way tunnel
+walking/driving), native journey, native journey framebuffer (Xvfb/Mesa software),
+campus atlas, navigation map, map viewport. No Raylib in native journey ldd.
+
+Run in MSYS2 UCRT64 from project root:
+  ELEEVEON_BACKEND=native ELEEVEON_OPT=-O1 ELEEVEON_JOBS=1 bash build-and-play.sh
+Original reference game remains default:
+  ELEEVEON_OPT=-O1 ELEEVEON_JOBS=1 bash build-and-play.sh
+
+Limits: not full terrain/asset parity; distant coasts/roads are approximate,
+procedural vegetation is not the original GLB asset renderer, and this increment
+focuses on authored Labadi/Averon, not every remote biome. No new interiors or
+settlement designs. No actual Windows or Android build or target hardware FPS
+measurement. Reference renderer palette extraction not compiled in this run;
+full regression suite not run. Next: 15P.10C lighting, shadows, water, atmosphere.

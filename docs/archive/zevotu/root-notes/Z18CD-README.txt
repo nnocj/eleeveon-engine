@@ -1,0 +1,1 @@
+Cumulative from Z14BC. Adds deterministic crater relief shared by collision and rendering, slope shading, bounded rock decorations, capsule and astronaut geometry. Local exploration remains a 240 m sandbox. No rock collision or continuous landing transition. Standalone terrain tests passed; Windows build and visual tests pending.

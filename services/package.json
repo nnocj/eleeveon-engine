@@ -1,0 +1,28 @@
+{
+  "name": "@eleeveon/services",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Eleeveon central services developer preview",
+  "engines": {"node": ">=22 <25"},
+  "scripts": {
+    "generate": "prisma generate",
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node lib/operator.cjs seed",
+    "catalog:stage": "node lib/operator.cjs stage",
+    "catalog:publish-preview": "node lib/operator.cjs publish-preview",
+    "catalog:withdraw": "node lib/operator.cjs withdraw",
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@prisma/client": "6.19.0",
+    "dotenv": "^16.6.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {"@types/node": "^22.0.0", "prisma": "6.19.0", "typescript": "~5.9.3"}
+}

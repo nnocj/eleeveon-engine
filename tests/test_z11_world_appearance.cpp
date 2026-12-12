@@ -1,0 +1,4 @@
+#include "eleeveon/engine/RecoveryWorldAppearance.hpp"
+#include <cassert>
+using namespace eleeveon::engine;using namespace eleeveon::engine::space;using namespace eleeveon::engine::planet;
+int main(){Planet b;Vec q{b.radius,0,0};auto future=rotateToInertial(b,q,-.01);assert(norm((future-q)*100.-rotatingAirVelocity(b,q))<.01);auto opposite=geoToAtlas(b,{0,pi,0});assert(!region::inTarget({opposite.x,opposite.z}));auto land=zevotuSurfaceColour(3100,1600),ocean=zevotuSurfaceColour(-100,1600),ice=zevotuSurfaceColour(2000,2000-b.radius*pi/2);assert(land.g>land.b&&ocean.b>ocean.g&&ice.r>ocean.r);assert(zevotuSurfaceLight({1,0,0},720)>.99&&zevotuSurfaceLight({1,0,0},0)<.2);auto day=zevotuSkyColour(1000,1,720),night=zevotuSkyColour(1000,1,0),space=zevotuSkyColour(90000,1,720);assert(day.b>night.b&&space.b<day.b);}

@@ -1,0 +1,1 @@
+Actual atlas renderer for launch pad and ascent below 1200 m. Uses selected spacecraft and simulated coordinates. Above threshold existing aerospace renderer takes over; transition is not blended. Windows build and runtime unverified. Standalone coordinate test passed. Rotation convention matches existing Flight dynamics. Apply over Z14 baseline.

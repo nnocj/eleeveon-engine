@@ -1,0 +1,3 @@
+#include "eleeveon/engine/SurfaceFlightView.hpp"
+#include <cassert>
+int main(){using namespace eleeveon::engine;planet::Planet p;auto v=planet::position(p,planet::atlasToGeo(p,3100,1600,500));auto q=space::surfaceFlightPosition(p,planet::rotateToInertial(p,v,-100),100);assert(std::abs(q.x-3100)<.01);assert(std::abs(q.z-1600)<.01);assert(space::surfaceFlightVisible(q,true,false));assert(!space::surfaceFlightVisible(q,true,true));assert(!space::surfaceFlightVisible({-1,500,1600},true,false));assert(space::surfaceFlightVisible({3100,3300,1600},true,false));assert(space::surfaceFlightVisible({3100,17000,1600},true,false));assert(!space::surfaceFlightVisible({3100,18000,1600},true,false));}

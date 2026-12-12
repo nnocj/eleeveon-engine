@@ -1,0 +1,4 @@
+# Z28A–D foundation subset
+Baseline: uploaded (7).zip, not the older (6) named in the brief.
+Adds double-precision central-frame elliptical position and velocity sampling to existing transfer execution. The idealized return arc starts at the outbound endpoint; this is not a moving-body rendezvous solver. Adds return rejection messages and blocks the existing landed-to-transfer shortcut. Destination ascent is not implemented. Existing home orbit reset, visual rendering, local capture approximation, UI and separate surface simulation remain; this is not unified universe completion. No Windows or graphical build tested. Standalone GCC C++17 tests: test_z28_trajectory, test_transfer_execution, test_z26_return, test_transfer_planning. Tests use synthetic fuel and do not demonstrate feasible real vehicle round trips.
+Extract into project root, preserving paths. Back up before applying. Rebuild using existing release script.
