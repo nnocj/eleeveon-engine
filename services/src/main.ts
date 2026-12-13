@@ -13,11 +13,18 @@ const contract = require('../lib/catalog.cjs') as {configuration(env:NodeJS.Proc
 @Module({providers:[PrismaService],controllers:[CatalogController,HealthController,AccountController,LicenceController,AdminController,AdminPageController]})
 class AppModule {}
 
+let startupStage = 'initialization';
+
 async function bootstrap() {
+  startupStage = 'catalog configuration';
   const config=contract.configuration(process.env);
+  startupStage = 'accounts configuration';
   const accounts=require('../lib/accounts.cjs').configuration(process.env);
+  startupStage = 'licences configuration';
   require('../lib/licences.cjs').configuration(process.env, accounts);
+  startupStage = 'admin configuration';
   require('../lib/admin.cjs').configuration(process.env, accounts);
+  startupStage = 'NestJS initialization';
   const app=await NestFactory.create(AppModule,{logger:['log','warn','error'],abortOnError:false});
   app.getHttpAdapter().getInstance().disable('x-powered-by');
   app.use(['/admin','/v1/admin'], (_req:unknown,res:{setHeader(name:string,value:string):void},next:()=>void)=>{
@@ -28,6 +35,7 @@ async function bootstrap() {
     next();
   });
   app.enableShutdownHooks();
+  startupStage = 'HTTP server startup';
   await app.listen(config.port,config.host);
   if(config.preview) console.warn('Unsigned developer-preview catalog is enabled; do not publish as a production trust source.');
 }
@@ -48,6 +56,38 @@ bootstrap().catch((error: unknown) => {
   const type = safeValue(e?.name);
 
   console.error('[Eleeveon Services] Startup failed.');
+  console.error('[Startup] Failed stage:', startupStage);
+
+  const message = error instanceof Error ? error.message : '';
+
+  const safeConfigMessages = [
+    'Invalid ENABLE_ACCOUNTS',
+    'Expected HTTPS base URL without trailing slash',
+    'Invalid HTTPS base URL',
+    'Configure resource client credentials'
+  ];
+
+  if (safeConfigMessages.includes(message)) {
+    console.error('[Startup] Configuration error:', message);
+  }
+
+  if (startupStage === 'accounts configuration') {
+    const secret = process.env.OIDC_RESOURCE_CLIENT_SECRET ?? '';
+
+    console.error('[Startup] Account configuration checks:', {
+      accountsEnabled: process.env.ENABLE_ACCOUNTS === 'true',
+      issuerPresent: Boolean(process.env.OIDC_ISSUER),
+      issuerHasTrailingSlash:
+        (process.env.OIDC_ISSUER ?? '').endsWith('/'),
+      clientIdCorrect:
+        process.env.OIDC_RESOURCE_CLIENT_ID === 'eleeveon-services',
+      secretPresent: Boolean(secret),
+      secretLengthValid:
+        secret.length >= 16 && secret.length <= 1024,
+      secretHasControlCharacters:
+        /[\x00-\x1f\x7f]/.test(secret)
+    });
+  }
   console.error('[Startup] Error type:', type);
   console.error('[Startup] Error code:', code);
 
