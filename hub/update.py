@@ -38,9 +38,18 @@ def validate(raw,key,installed,now=None):
     p.require(r['schemaVersion']==1 and r['id']==APP and (r['platform'],r['architecture'])==p.host(),'Update is not for this Hub/device')
     p.require(version(r['version'])>version(installed),'No newer signed release')
     expiry=dt.datetime.fromisoformat(r['expires'].replace('Z','+00:00'))
-    p.require(expiry.tzinfo is not None and expiry>(now or dt.datetime.now(dt.timezone.utc)),'Signed update expired')
+    instant=now or dt.datetime.now(dt.timezone.utc)
+    p.require(expiry.tzinfo is not None and instant<expiry<=instant+dt.timedelta(days=7,minutes=1),'Signed update expired or validity exceeds limit')
     d.https_url(r['url']); p.require(isinstance(r['sha256'],str) and p.HEX.fullmatch(r['sha256']),'Invalid update hash')
     p.require(type(r['bytes']) is int and 0<r['bytes']<=128*1024**2,'Invalid update size')
+    return r
+
+def validate_channel(raw,cfg,installed):
+    r=validate(raw,cfg['key'],installed)
+    from urllib.parse import urlsplit
+    channel=urlsplit(cfg['url'])
+    expected=f"https://{channel.hostname}/releases/{APP}/{r['version']}/{APP}-{r['version']}-windows-x86_64.zip"
+    p.require(channel.path=='/updates/hub/v1/windows-x86_64.json' and channel.netloc==channel.hostname and not channel.query and r['url']==expected,'Unexpected Hub update origin or path')
     return r
 
 def current(target):
@@ -48,12 +57,12 @@ def current(target):
 
 def check(target):
     cfg=trust()
-    with d.fetch(cfg['url']) as response: raw=response.read(MAX+1)
-    return validate(raw,cfg['key'],current(target)),raw
+    with d.official_fetch(cfg['url']) as response: raw=response.read(MAX+1)
+    return validate_channel(raw,cfg,current(target)),raw
 
 def download(r,archive):
     count=0
-    with d.fetch(r['url']) as response,Path(archive).open('xb') as out:
+    with d.official_fetch(r['url']) as response,Path(archive).open('xb') as out:
         while chunk:=response.read(1024*1024):
             count+=len(chunk); p.require(count<=r['bytes'],'Update exceeds declared size'); out.write(chunk)
     verify_archive(r,archive)
@@ -63,20 +72,20 @@ def verify_archive(r,archive):
 
 def install(target,archive,raw,key):
     target=Path(target); p.require(target.name==APP,'Invalid Hub directory')
-    r=validate(raw,key,current(target)); verify_archive(r,archive)
+    cfg=trust(); p.require(cfg['key']==key,'Publisher trust changed'); r=validate_channel(raw,cfg,current(target)); verify_archive(r,archive)
     with tempfile.TemporaryDirectory(prefix='.hub-unpack-',dir=target.parent) as tmp:
         dest=Path(tmp); d.unpack(archive,dest); m=p.read(dest,verify=True)
         p.require(all(m[k]==r[k] for k in ('id','version','platform','architecture')) and m['division']=='hub' and m['entrypoint']=='open-eleeveon-hub.cmd','Update identity mismatch')
         return p.install(dest,target.parent,retain_previous=True)
 
 def prepare(target,raw):
-    cfg=trust(); r=validate(raw,cfg['key'],current(target))
+    cfg=trust(); r=validate_channel(raw,cfg,current(target))
     p.require(not (target.parent/(APP+'.previous')).exists(),'Previous Hub backup exists. Close Hub and archive the backup before the next update.')
     tmp=Path(tempfile.mkdtemp(prefix='eleeveon-update-'))
     try:
         download(r,tmp/'release.zip'); (tmp/'envelope.json').write_bytes(raw)
         # Run only the existing trusted updater outside the directory it replaces.
-        for name in ('hub/__init__.py','hub/update.py','hub/update_trust.json','hub/distribution.py','scripts/package_app.py'):
+        for name in ('hub/__init__.py','hub/update.py','hub/update_trust.json','hub/distribution.py','hub/signed_catalog.py','hub/sdk_install.py','scripts/package_app.py'):
             dest=tmp/name; dest.parent.mkdir(exist_ok=True); shutil.copy2(Path(__file__).resolve().parents[1]/name,dest)
         return tmp
     except BaseException:

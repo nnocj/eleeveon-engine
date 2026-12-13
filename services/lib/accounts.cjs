@@ -31,7 +31,16 @@ function identity(data,config,now=Math.floor(Date.now()/1000),clients=CLIENTS) {
   return {issuer:config.issuer,subject:data.sub};
 }
 function formEncode(s){return new URLSearchParams({x:s}).toString().slice(2);}
-async function authenticate(header,config,fetcher=fetch,clients=CLIENTS) {
+// Only bounded display claims from the authenticated provider. Never use them as identifiers.
+function displayProfile(data) {
+  const safe=(v,max)=>typeof v==='string' && v.trim() && Buffer.byteLength(v,'utf8')<=max &&
+    !/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/u.test(v) ? v.trim() : undefined;
+  const name=safe(data.name,120)||safe(data.preferred_username,120);
+  const email=safe(data.email,254);
+  if(!name&&!email) return undefined;
+  return {...(name?{name}:{}),...(email?{email,emailVerified:data.email_verified===true}:{})};
+}
+async function authenticateSession(header,config,fetcher=fetch,clients=CLIENTS) {
   const token=bearer(header);
   if(!config) throw new ProviderUnavailable('Accounts not configured');
   let data;
@@ -42,6 +51,11 @@ async function authenticate(header,config,fetcher=fetch,clients=CLIENTS) {
     try {while(true){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>65536){await reader.cancel();throw Error('Oversize response');}chunks.push(Buffer.from(value));}}finally{reader.releaseLock();}
     data=JSON.parse(Buffer.concat(chunks).toString('utf8'));
   } catch {throw new ProviderUnavailable('Identity provider unavailable');}
-  return identity(data,config,Math.floor(Date.now()/1000),clients);
+  const verified=identity(data,config,Math.floor(Date.now()/1000),clients);
+  const profile=displayProfile(data);
+  return { identity:verified, expiresAt:data.exp, ...(profile?{profile}:{}) };
 }
-module.exports={configuration,bearer,identity,authenticate,InvalidToken,ProviderUnavailable};
+async function authenticate(header,config,fetcher=fetch,clients=CLIENTS) {
+  return (await authenticateSession(header,config,fetcher,clients)).identity;
+}
+module.exports={configuration,bearer,identity,authenticate,authenticateSession,InvalidToken,ProviderUnavailable};

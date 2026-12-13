@@ -1,9 +1,6 @@
-"""Publisher catalog and browser-mediated web applications (developer preview).
-
-Remote catalogs are explicitly trusted by the user, HTTPS-only, and not signed yet.
-They never trigger automatic installation or execution.
-"""
+"""Pinned signed remote distribution; manual local packages remain separate."""
 import json
+import sqlite3
 import os
 from pathlib import Path
 import shutil
@@ -14,6 +11,7 @@ from urllib.request import build_opener, HTTPRedirectHandler, Request
 import webbrowser
 import zipfile
 from scripts import package_app as p
+from . import signed_catalog as sc, sdk_install
 
 CATALOG_LIMIT = 1024 * 1024
 ARCHIVE_LIMIT = 8 * 1024**3
@@ -68,36 +66,52 @@ def state_path(root):
     return p.no_links(Path(root),p.safe_path('.hub-distribution.json'))
 
 def load(root):
+    # Preserve the legacy web-app preference, never its unsigned remote releases.
+    saved=[]
     path=state_path(root)
-    if not path.exists(): return {'source':None,'releases':[],'saved':[]}
-    p.require(path.stat().st_size<=2*CATALOG_LIMIT, 'Oversized distribution preferences')
-    d=json.loads(path.read_text(encoding='utf-8'))
-    p.require(isinstance(d,dict) and set(d)=={'source','releases','saved'}, 'Invalid distribution preferences')
-    if d['source'] is not None: https_url(d['source'])
-    d['releases']=validate_catalog({'schemaVersion':1,'releases':d['releases']})
-    p.require(isinstance(d['saved'],list) and all(x=='eleeveon.schools' for x in d['saved']), 'Invalid saved web apps')
-    return d
+    if path.exists():
+        p.require(path.stat().st_size<=2*CATALOG_LIMIT,'Oversized distribution preferences')
+        old=json.loads(path.read_text(encoding='utf-8'))
+        p.require(isinstance(old,dict) and isinstance(old.get('saved'),list) and all(x=='eleeveon.schools' for x in old['saved']),'Invalid saved web apps')
+        saved=old['saved']
+    try: base,key=sc.trust()
+    except (ValueError,OSError,TypeError,KeyError): return {'source':None,'releases':[],'saved':saved,'warning':'Official signed catalog is not configured'}
+    try:
+        releases=sc.cached(root,base,key)
+        # Hub has a separate signed self-update channel. Android is listed for
+        # informational compatibility only; the desktop installer rejects it.
+        return {'source':base+'/catalog/v1/public.json','releases':[r for r in releases if r['id']!='eleeveon.hub'],'saved':saved}
+    except (ValueError,OSError,TypeError,KeyError,sqlite3.Error) as exc:
+        return {'source':base+'/catalog/v1/public.json','releases':[],'saved':saved,'warning':str(exc)}
 
 def save(root,d):
     path=state_path(root); path.parent.mkdir(parents=True,exist_ok=True)
     fd,tmp=tempfile.mkstemp(prefix='.hub-distribution-',dir=path.parent)
     try:
         with os.fdopen(fd,'w',encoding='utf-8') as f:
-            json.dump(d,f,indent=2); f.flush(); os.fsync(f.fileno())
+            json.dump({'source':None,'releases':[],'saved':d['saved']},f,indent=2); f.flush(); os.fsync(f.fileno())
         os.replace(tmp,path)
     finally:
         if os.path.exists(tmp): os.unlink(tmp)
 
-def sync(root,url):
-    https_url(url)
-    with fetch(url) as response:
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        raise ValueError('Official download redirect blocked')
+
+def official_fetch(url):
+    return build_opener(NoRedirect()).open(Request(https_url(url),headers={'User-Agent':'EleeveonHub-SignedCatalog/1'}),timeout=30)
+
+def sync(root,url=None):
+    base,key=sc.trust()
+    official=base+'/catalog/v1/public.json'
+    p.require(url is None or url==official,'Only pinned official publisher catalog is allowed')
+    with official_fetch(official) as response:
         raw=response.read(CATALOG_LIMIT+1)
-    p.require(len(raw)<=CATALOG_LIMIT,'Publisher catalog too large')
-    releases=validate_catalog(json.loads(raw))
-    d=load(root); d.update(source=url,releases=releases); save(root,d); return len(releases)
+    return len(sc.remember(root,raw,base,key))
 
 def clear(root):
-    d=load(root); d.update(source=None,releases=[]); save(root,d)
+    # Retain rollback high-water mark and immutable artifact history.
+    sc.clear(root)
 
 def save_web(root, app_id, enabled):
     p.require(app_id=='eleeveon.schools','Unknown web application')
@@ -131,18 +145,30 @@ def unpack(archive, destination):
             if os.name!='nt': target.chmod(0o755 if i.external_attr>>16 & 0o111 else 0o644)
 
 def install_release(root, release):
-    r=validate_catalog({'schemaVersion':1,'releases':[release]})[0]
-    p.require(r in load(root)['releases'],'Release not in saved trusted catalog')
-    p.require((r['platform'],r['architecture'])==p.host(),'Unsupported device')
+    # Recheck signature, expiry, and persisted identity immediately before install.
+    r=next((r for r in load(root)['releases'] if r==release),None)
+    p.require(r is not None,'Release not in current verified catalog')
+    p.require((r['platform'],r['architecture'])==p.host() and r['platform']=='windows','Unsupported device')
+    sc.stable_version(r['version'])
     root=Path(root); p.require(not p.linked(root),'Linked library root'); root.mkdir(parents=True,exist_ok=True)
+    if r['format']=='sealed-flat-zip':
+        old=p.app_dir(root,r['id'])
+        if old.exists():
+            m=p.read(old,verify=True)
+            p.require(m['id']==r['id'] and sc.stable_version(r['version'])>sc.stable_version(m['version']),'Remote installation must be a newer version; use local recovery procedure for rollback')
+    else:
+        p.require(r['format']=='independent-sdk-zip','Unsupported installation format')
     p.require(shutil.disk_usage(root).free>=r['bytes'],'Insufficient download space')
     with tempfile.TemporaryDirectory(prefix='.hub-download-',dir=root) as tmp:
         tmp=Path(tmp); archive=tmp/'package.zip'; count=0
-        with fetch(r['url']) as response,archive.open('xb') as out:
+        with official_fetch(r['url']) as response,archive.open('xb') as out:
             while chunk:=response.read(1024*1024):
                 count+=len(chunk); p.require(count<=r['bytes'],'Download exceeds declared size'); out.write(chunk)
         p.require(count==r['bytes'] and p.digest(archive)==r['sha256'],'Archive size or SHA-256 mismatch')
+        p.require(r in load(root)['releases'],'Release expired or withdrawn during download')
+        if r['format']=='independent-sdk-zip':
+            return sdk_install.install(root,r,archive,unpack)
         dest=tmp/'package'; dest.mkdir(); unpack(archive,dest)
         m=p.read(dest,verify=True)
         p.require(all(m[k]==r[k] for k in ('id','version','division','platform','architecture')), 'Package identity differs from catalog')
-        return p.install(dest,root)
+        return p.install(dest,root,retain_previous=True)

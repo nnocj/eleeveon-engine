@@ -3,6 +3,7 @@ import queue
 import threading
 import time
 from pathlib import Path
+import os
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, simpledialog, font as tkfont
 from PIL import Image, ImageTk, ImageOps
@@ -10,7 +11,7 @@ from PIL import Image, ImageTk, ImageOps
 from .core import DIVISIONS, Hub
 from .presentation import NAVIGATION, product_rows
 from eleeveon_ui import theme, window
-from . import shortcuts, distribution, update, accounts, licences
+from . import shortcuts, distribution, update, accounts, licences, sdk_install
 from scripts import dev_tools
 
 
@@ -34,11 +35,12 @@ class HubWindow:
         self.effective_theme = theme.resolve(self.appearance.get())
         self.logo = tk.PhotoImage(file=str(theme.ASSETS/'parent-logo.png'))
         self.small_logo = self.logo.subsample(5,5)
-        self.product_icons = {'core':self.logo.subsample(8,8), 'worlds':tk.PhotoImage(file=str(theme.ASSETS/'worlds-icon.png')).subsample(8,8), 'schools':tk.PhotoImage(file=str(theme.ASSETS/'schools-icon.png')).subsample(16,16)}
+        self.product_icons = {key:tk.PhotoImage(file=str(theme.ASSETS/(key+'-product.png'))).subsample(8,8) for key in ('worlds','schools','studio','engine','hub','learn')}
         self.next_theme_check = 0
-        window.bind(root,'parent-logo.png',lambda:self.appearance.get())
+        window.bind(root,'hub-product.png',lambda:self.appearance.get())
         self.build()
         self.refresh()
+        root.after(1200,self.startup_online)
         self.poll_id = root.after(60, self.poll)
         root.bind('<Destroy>', self.on_destroy, add='+')
 
@@ -145,17 +147,37 @@ class HubWindow:
         match=next((k for k,v in self.rows.items() if v['id']==app_id),None)
         if match is not None: self.tree.selection_set(match); self.tree.see(match); self.selection_changed()
 
+    def startup_online(self):
+        if self.busy:
+            self.root.after(1000,self.startup_online); return
+        def work():
+            warning=None
+            try:
+                distribution.sc.trust()
+            except (ValueError,OSError,TypeError,KeyError):
+                pass
+            else:
+                try: distribution.sync(self.hub.root)
+                except Exception as exc: warning=str(exc)
+            return self.hub.snapshot(),warning
+        def ready(result):
+            snapshot,warning=result
+            if warning: snapshot['errors'].append({'path':'official catalog refresh','error':warning})
+            self.accept_snapshot(snapshot)
+            self.root.after(500,lambda:self.check_updates(automatic=True))
+        self.start('Checking official catalog',work,ready)
+
     def publisher_catalog(self):
         if self.busy: return
-        current=self.snapshot.get('publisher',{}).get('source')
-        url=simpledialog.askstring('Publisher catalog','Enter an explicitly trusted HTTPS release catalog URL. Leave blank to remove the cached publisher catalog.\nDeveloper preview: publisher signatures are not yet enforced.',initialvalue=current or '',parent=self.root)
-        if url is None: return
-        url=url.strip()
-        if not url:
-            if messagebox.askyesno('Remove publisher catalog','Remove cached online releases? Installed apps remain unchanged.',parent=self.root): self.start('Removing publisher catalog',lambda:distribution.clear(self.hub.root),lambda _:self.refresh())
-            return
-        if not messagebox.askyesno('Trust publisher catalog','Trust this source for manually selected downloads? Hashes are checked against the catalog; this does not establish publisher authenticity.\n\n'+url,parent=self.root): return
-        self.start('Fetching publisher catalog',lambda:distribution.sync(self.hub.root,url),lambda _:self.refresh())
+        try: base,_=distribution.sc.trust()
+        except (ValueError,OSError,TypeError,KeyError) as exc:
+            messagebox.showinfo('Official publisher catalog',str(exc),parent=self.root); return
+        choice=messagebox.askyesnocancel('Official publisher catalog',
+            'Refresh the signed official catalog?\nYes: refresh. No: clear cached listings. Cancel: keep current listings.\n\n'+base,
+            parent=self.root)
+        if choice is None: return
+        if choice: self.start('Verifying publisher catalog',lambda:distribution.sync(self.hub.root),lambda _:self.refresh())
+        else: self.start('Clearing cached catalog',lambda:distribution.clear(self.hub.root),lambda _:self.refresh())
 
     def web_action(self,action):
         item=self.selected()
@@ -167,15 +189,20 @@ class HubWindow:
             messagebox.showinfo('Install in your browser','Open the official site in a PWA-capable browser. Use its Install app or Add to home screen option if offered. Hub cannot verify the browser installation or uninstall it for you.',parent=self.root)
         self.start('Opening official site',lambda:distribution.open_web(app_id),lambda _:self.status.configure(text='Website opened in browser.'))
 
-    def check_updates(self):
-        if self.busy: return
+    def check_updates(self,automatic=False):
+        if self.busy:
+            if automatic: self.root.after(1000,lambda:self.check_updates(automatic=True))
+            return
         target=Path(__file__).resolve().parents[1]
         try:
             update.trust(); update.current(target)
             if target.name!=update.APP: raise ValueError('Install Hub before using self-updates.')
         except Exception as exc:
-            messagebox.showinfo('Hub updates',str(exc),parent=self.root); return
+            if not automatic: messagebox.showinfo('Hub updates',str(exc),parent=self.root)
+            return
         def found(result):
+            if result is None:
+                self.status.configure(text='No verified Hub update available.'); return
             release,raw=result
             if not messagebox.askyesno('Signed Hub update',f"Install verified Hub {release['version']}? Hub will close and restart. Previous version will be retained for recovery.",parent=self.root): return
             def ready(tmp):
@@ -185,7 +212,11 @@ class HubWindow:
                     shutil.rmtree(tmp,ignore_errors=True); messagebox.showerror('Hub updates',str(exc),parent=self.root); return
                 self.root.destroy()
             self.start('Downloading signed Hub update',lambda:update.prepare(target,raw),ready)
-        self.start('Checking official signed updates',lambda:update.check(target),found)
+        def probe():
+            if not automatic: return update.check(target)
+            try: return update.check(target)
+            except Exception: return None
+        self.start('Checking official signed updates',probe,found)
 
     def change_theme(self,event=None):
         try: theme.save(self.hub.root,self.appearance.get())
@@ -223,7 +254,7 @@ class HubWindow:
         self.tree.delete(*self.tree.get_children()); self.rows.clear(); restore=None
         for i,item in enumerate([] if self.division=='discover' else product_rows(self.snapshot,self.division,self.search.get())):
             iid=str(i); self.rows[iid]=item
-            icon_key={'eleeveon.worlds':'worlds','eleeveon.schools':'schools','eleeveon.studio':'core','eleeveon.engine':'core'}.get(item['id'])
+            icon_key={'eleeveon.worlds':'worlds','eleeveon.schools':'schools','eleeveon.studio':'studio','eleeveon.engine':'engine','eleeveon.learn':'learn'}.get(item['id'])
             self.tree.insert('','end',iid=iid,text=item['name'],image=self.product_icons[icon_key] if icon_key else '',values=(item['version'],item['label'],item['platform']+(' / '+item['architecture'] if item['architecture'] else '')))
             if item['id']==selected_key: restore=iid
         if restore is not None: self.tree.selection_set(restore)
@@ -249,6 +280,10 @@ class HubWindow:
             if is_web: button.pack_forget()
             elif not button.winfo_manager(): button.pack(side='left',padx=(0,5))
             allowed = bool(item and not self.busy and ((name == 'install' and bool(item['candidates'])) or (item['kind'] == 'installed' and (name in ('verify','uninstall','shortcuts') or (name == 'launch' and item['compatible'])))))
+            if item and item.get('sdk') and item.get('kind')=='installed':
+                if name in ('uninstall','shortcuts'): allowed=False
+                if name=='launch': allowed=not self.busy and os.name=='nt'
+            if name=='launch': button.configure(text='Open SDK folder' if item and item.get('sdk') else 'Launch')
             button.configure(state='normal' if allowed else 'disabled')
         for name,button in self.web_actions.items():
             if is_web:
@@ -256,16 +291,12 @@ class HubWindow:
                 button.configure(state='disabled' if self.busy else 'normal')
                 if name=='save': button.configure(text='Remove from Library' if item['saved'] else 'Save to Library')
             else: button.pack_forget()
-        for button in (self.catalog_btn, self.refresh_btn, self.manage_btn, self.dev_btn,self.publisher_btn,self.account_btn,self.licence_btn): button.configure(state='disabled' if self.busy else 'normal')
+        for button in (self.catalog_btn, self.refresh_btn, self.manage_btn, self.dev_btn,self.publisher_btn,self.account_btn,self.licence_btn,self.update_btn): button.configure(state='disabled' if self.busy else 'normal')
 
     def account_action(self):
         if self.busy: return
         if self.account_session and self.account_session.active():
-            if messagebox.askyesno('Eleeveon Account','Sign out of Hub on this device? Your browser session and installed applications will remain.',parent=self.root):
-                try: self.licence_store.sign_out()
-                except (OSError,ValueError,KeyError):
-                    messagebox.showerror('Eleeveon Account','Could not clear local licence state.',parent=self.root); return
-                self.account_session=None; self.account_btn.configure(text='Sign in to Eleeveon')
+            self.show_account_profile()
             return
         try: cfg=accounts.config()
         except (OSError,ValueError):
@@ -277,8 +308,43 @@ class HubWindow:
                 if licences.key(): self.licence_store.select_account(session.account_id)
             except (OSError,ValueError,KeyError):
                 messagebox.showerror('Eleeveon Account','Could not save local licence state.',parent=self.root); return
-            self.account_session=session; self.account_btn.configure(text='Account · Sign out'); self.status.configure(text='Signed in to Eleeveon Account.')
+            self.account_session=session; self.update_profile_button(); self.status.configure(text='Signed in to Eleeveon Account.')
         self.start('Continue sign-in in your browser',lambda:accounts.sign_in(cfg),accepted)
+
+    def update_profile_button(self):
+        session=self.account_session
+        profile=session.profile if session and session.active() else {}
+        label=profile.get('name') or profile.get('email') or 'Eleeveon Account'
+        initials=''.join(x[0] for x in label.split()[:2]).upper()
+        self.account_btn.configure(text=(initials+' · '+label[:24]) if session and session.active() else 'Sign in to Eleeveon')
+
+    def show_account_profile(self):
+        import webbrowser
+        session=self.account_session
+        if not session or not session.active(): return
+        profile=session.profile
+        name=profile.get('name') or 'Eleeveon Account'
+        panel=tk.Toplevel(self.root); panel.title('Eleeveon Account'); panel.transient(self.root)
+        frame=ttk.Frame(panel,padding=20); frame.pack(fill='both',expand=True)
+        ttk.Label(frame,text=name,style='Heading.TLabel',wraplength=360).pack(anchor='w')
+        if profile.get('email'):
+            ttk.Label(frame,text=profile['email']+(' · Verified' if profile.get('emailVerified') else ' · Not verified'),wraplength=360).pack(anchor='w',pady=5)
+        ttk.Label(frame,text='Signed in on this device',style='Muted.TLabel').pack(anchor='w')
+        ttk.Button(frame,text='Manage account on website',command=lambda:webbrowser.open('https://eleeveon.com/account')).pack(fill='x',pady=(12,4))
+        ttk.Button(frame,text='Product licences and devices',command=lambda:(panel.destroy(),self.licence_action())).pack(fill='x',pady=4)
+        def sign_out():
+            if not messagebox.askyesno('Eleeveon Account','Sign out of Hub and clear local offline licences? Applications and saved data remain.',parent=panel):return
+            try:self.licence_store.sign_out()
+            except (OSError,ValueError,KeyError):
+                messagebox.showerror('Eleeveon Account','Could not clear local licence state.',parent=panel);return
+            self.account_session=None;self.update_profile_button();panel.destroy()
+        ttk.Button(frame,text='Sign out',command=sign_out).pack(fill='x',pady=4)
+        ttk.Button(frame,text='Close',command=panel.destroy).pack(fill='x',pady=4)
+        def expiry():
+            if panel.winfo_exists():
+                if self.account_session is not session or not session.active():panel.destroy()
+                else:panel.after(1000,expiry)
+        panel.after(1000,expiry)
 
     def licence_action(self):
         if self.busy: return
@@ -407,6 +473,12 @@ class HubWindow:
         item = self.selected()
         if not item or self.busy or str(self.actions[name]['state']) == 'disabled': return
         app_id = item['id']; label = item['name']
+        if item.get('sdk') and item.get('kind')=='installed':
+            if name=='verify':
+                self.start('Verifying SDK',lambda:sdk_install.verify_version(self.hub.root,item['version']),lambda _:self.status.configure(text='SDK payload verified.')); return
+            if name=='launch':
+                self.start('Verifying and opening SDK directory',lambda:sdk_install.verify_version(self.hub.root,item['version']),lambda _:os.startfile(item['path'])); return
+            if name in ('uninstall','shortcuts'): return
         if name == 'install':
             candidates=item['candidates']
             if len(candidates)==1: self.confirm_install(candidates[0])
@@ -428,7 +500,7 @@ class HubWindow:
         if self.busy: return
         label=item['name']
         if item.get('remote'):
-            if not messagebox.askyesno('Download package',f"Download and install {label} {item['version']} ({item['remote']['bytes']/1024**2:.1f} MiB)?\nOnly proceed if you trust the publisher. Close any running copy.\n\n{item['path']}",parent=self.root): return
+            if not messagebox.askyesno('Download package',f"Download and install {label} {item['version']} ({item['remote']['bytes']/1024**2:.1f} MiB)?\nOfficial publisher signature and package hash will be checked. Close any running copy.\n\n{item['path']}",parent=self.root): return
             self.start('Downloading and verifying '+label,lambda:(self.licence_store.require(item['id'],self.account_session,online=True),distribution.install_release(self.hub.root,item['remote']))[1],lambda _:self.refresh()); return
         if not messagebox.askyesno('Install local package',f"Install or replace {label} {item['version']}?\nOnly install packages from a trusted source. Close any running copy first.\n\n{item['path']}",parent=self.root): return
         self.start('Installing '+label,lambda:(self.licence_store.require(item['id'],self.account_session,online=True),self.hub.install(item['path']))[1],lambda _:self.refresh())

@@ -29,6 +29,7 @@ class Session:
     account_id: str
     access_token: str = field(repr=False)
     expires: float = 0
+    profile: dict = field(default_factory=dict, repr=False, compare=False)
     def active(self): return time.monotonic() < self.expires
 
 def https_base(value):
@@ -84,7 +85,7 @@ def sign_in(cfg, browser=webbrowser.open):
     with HTTPServer(('127.0.0.1',0),Callback) as server:
         server.timeout=.5
         redirect=f'http://127.0.0.1:{server.server_port}/oauth/callback'
-        params=dict(client_id=CLIENT,response_type='code',scope='openid',redirect_uri=redirect,state=state,code_challenge=challenge(verifier),code_challenge_method='S256',prompt='login')
+        params=dict(client_id=CLIENT,response_type='code',scope='openid profile email',redirect_uri=redirect,state=state,code_challenge=challenge(verifier),code_challenge_method='S256',prompt='login')
         if not browser(cfg.issuer+'/protocol/openid-connect/auth?'+urlencode(params)): raise ValueError('Could not open your browser')
         deadline=time.monotonic()+180
         while not result and time.monotonic()<deadline: server.handle_request()
@@ -99,4 +100,16 @@ def sign_in(cfg, browser=webbrowser.open):
         account=str(uuid.UUID(a['accountId']))
     except (ValueError,KeyError,TypeError): raise ValueError('Invalid account response') from None
     if time.monotonic()>=expires: raise ValueError('Session expired during sign-in')
-    return Session(account,token,expires)
+    return Session(account,token,expires,display_profile(a.get("profile")))
+
+def display_profile(value):
+    if not isinstance(value,dict): return {}
+    def safe(v,n):
+        return isinstance(v,str) and bool(v.strip()) and len(v.encode('utf-8'))<=n and not any(
+            ord(c)<32 or ord(c)==127 or 0x202a<=ord(c)<=0x202e or 0x2066<=ord(c)<=0x2069 for c in v)
+    out={}
+    if safe(value.get('name'),120): out['name']=value['name'].strip()
+    if safe(value.get('email'),254):
+        out['email']=value['email'].strip()
+        out['emailVerified']=value.get('emailVerified') is True
+    return out

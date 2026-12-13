@@ -3,7 +3,7 @@ from pathlib import Path
 
 # Reuse the existing package manager; no duplicate installer or Worlds dependency.
 from scripts import package_app as packages
-from . import preferences, shortcuts, distribution, licences
+from . import preferences, shortcuts, distribution, licences, sdk_install
 
 DIVISIONS = (
     ('hub', 'Eleeveon Hub'),
@@ -102,6 +102,14 @@ class Hub:
                 except (ValueError, OSError, KeyError, TypeError) as exc:
                     errors.append({'path': str(p), 'error': str(exc)})
         scan(self.root, True)
+        try:
+            # Expose latest independent SDK in the GUI; all versions remain available via SDK CLI.
+            sdks=sdk_install.installed(self.root)
+            if sdks:
+                installed=[r for r in installed if r['id']!='eleeveon.engine']
+                installed.append(sdks[0])
+        except (ValueError,OSError,TypeError,KeyError) as exc:
+            errors.append({'path':'.engine-sdks','error':str(exc)})
         for c in self.catalogs: scan(c, False)
         by_id = {m['id']: m for m in installed}
         seen = set(); unique = []
@@ -116,6 +124,7 @@ class Hub:
         try: web = distribution.load(self.root)
         except (ValueError, OSError, TypeError) as exc:
             errors.append({'path': '.hub-distribution.json', 'error': str(exc)}); web = {'source':None,'releases':[],'saved':[]}
+        if web.get('warning'): errors.append({'path':'official signed catalog','error':web['warning']})
         return {'products':list(distribution.BUILTIN), 'publisher':web, 'schema': 1, 'root': str(self.root), 'divisions': [{'id': k, 'name': n} for k,n in DIVISIONS], 'installed': installed, 'available': unique, 'errors': errors}
 
     def install(self, source):
