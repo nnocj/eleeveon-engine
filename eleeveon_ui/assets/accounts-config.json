@@ -1,1 +1,5 @@
-{"schemaVersion":1,"issuer":"","apiBase":""}
+{
+  "schemaVersion": 1,
+  "issuer": "https://eleeveon-accounts-v2.onrender.com/realms/eleeveon",
+  "apiBase": "https://api.eleeveon.com"
+}

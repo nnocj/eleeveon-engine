@@ -1,4 +1,4 @@
-"""Public native OAuth client. Tokens remain in memory; no embedded secret."""
+﻿"""Public native OAuth client. Tokens remain in memory; no embedded secret."""
 import base64
 import hashlib
 import hmac
@@ -87,7 +87,7 @@ def sign_in(cfg, browser=webbrowser.open):
         redirect=f'http://127.0.0.1:{server.server_port}/oauth/callback'
         params=dict(client_id=CLIENT,response_type='code',scope='openid profile email',redirect_uri=redirect,state=state,code_challenge=challenge(verifier),code_challenge_method='S256',prompt='login')
         if not browser(cfg.issuer+'/protocol/openid-connect/auth?'+urlencode(params)): raise ValueError('Could not open your browser')
-        deadline=time.monotonic()+180
+        deadline=time.monotonic()+900
         while not result and time.monotonic()<deadline: server.handle_request()
     if 'code' not in result: raise ValueError('Sign-in cancelled or timed out')
     t=request_json(cfg.issuer+'/protocol/openid-connect/token',urlencode(dict(grant_type='authorization_code',client_id=CLIENT,code=result['code'],redirect_uri=redirect,code_verifier=verifier)).encode(),{'Content-Type':'application/x-www-form-urlencoded'})
@@ -113,3 +113,4 @@ def display_profile(value):
         out['email']=value['email'].strip()
         out['emailVerified']=value.get('emailVerified') is True
     return out
+
