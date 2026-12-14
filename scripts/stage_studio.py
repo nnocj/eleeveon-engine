@@ -9,6 +9,9 @@ from scripts import package_app as p
 PAYLOAD=tuple('studio/'+name for name in ('__init__.py','__main__.py','core.py','gui.py','entry.py','scene.py','scene_gui.py','terrain.py','terrain_gui.py','assets.py','assets_gui.py','model_import.py','preview.py','build.py','publish.py','runtime/CMakeLists.txt','runtime/main.cpp','README.md'))+('cmake/DesktopRaylib.cmake','scripts/package_app.py','scripts/dev_tools.py','scripts/windows_runtime.py','scripts/create_application.py','sdk/templates/application/CMakeLists.txt','sdk/templates/application/main.cpp')
 PAYLOAD += ('eleeveon_ui/__init__.py','eleeveon_ui/theme.py','eleeveon_ui/window.py','eleeveon_ui/assets/parent-logo.png','eleeveon_ui/assets/parent-logo.ico')
 
+# Approved application identity payload
+PAYLOAD = tuple(dict.fromkeys((*PAYLOAD, *('eleeveon_ui/branding.py', 'eleeveon_ui/assets/brand-parent-light.svg', 'eleeveon_ui/assets/brand-parent-light.ico', 'eleeveon_ui/assets/brand-parent-light-32.png', 'eleeveon_ui/assets/brand-parent-light-52.png', 'eleeveon_ui/assets/brand-parent-light-256.png', 'eleeveon_ui/assets/brand-parent-dark.svg', 'eleeveon_ui/assets/brand-parent-dark.ico', 'eleeveon_ui/assets/brand-parent-dark-32.png', 'eleeveon_ui/assets/brand-parent-dark-52.png', 'eleeveon_ui/assets/brand-parent-dark-256.png', 'eleeveon_ui/assets/studio-product.ico', 'eleeveon_ui/assets/studio-product.png', 'eleeveon_ui/assets/brand-studio-light.svg', 'eleeveon_ui/assets/brand-studio-light.ico', 'eleeveon_ui/assets/brand-studio-light-32.png', 'eleeveon_ui/assets/brand-studio-light-52.png', 'eleeveon_ui/assets/brand-studio-light-256.png', 'eleeveon_ui/assets/brand-studio-dark.svg', 'eleeveon_ui/assets/brand-studio-dark.ico', 'eleeveon_ui/assets/brand-studio-dark-32.png', 'eleeveon_ui/assets/brand-studio-dark-52.png', 'eleeveon_ui/assets/brand-studio-dark-256.png'))))
+
 def stage(dest,source=ROOT):
     dest=Path(dest); dest.mkdir(parents=False,exist_ok=False)
     try:

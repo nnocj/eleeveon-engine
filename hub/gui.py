@@ -10,8 +10,8 @@ from PIL import Image, ImageTk, ImageOps
 
 from .core import DIVISIONS, Hub
 from .presentation import NAVIGATION, product_rows
-from eleeveon_ui import theme, window
-from . import shortcuts, distribution, update, accounts, licences, sdk_install
+from eleeveon_ui import theme, window, branding
+from . import shortcuts, distribution, update, accounts, licences, sdk_install, persistent
 from scripts import dev_tools
 
 
@@ -24,6 +24,12 @@ class HubWindow:
         self.rows = {}
         self.busy = False
         self.account_session = None
+        self._session_retry = 0
+        self._session_due = 0
+        self._session_store = None
+        self._session_store_error = 'Secure session storage unavailable.'
+        try: self._session_store = persistent.Store(hub.root)
+        except OSError as exc: self._session_store_error = str(exc)
         self.licence_store = licences.Store(hub.root)
         self.results = queue.Queue()
         root.title('Eleeveon Hub | Developer Preview')
@@ -33,12 +39,14 @@ class HubWindow:
         self.appearance = tk.StringVar(value=theme.load(hub.root))
         self.palette = theme.apply(root,self.style,self.appearance.get())
         self.effective_theme = theme.resolve(self.appearance.get())
-        self.logo = tk.PhotoImage(file=str(theme.ASSETS/'parent-logo.png'))
-        self.small_logo = self.logo.subsample(5,5)
-        self.product_icons = {key:tk.PhotoImage(file=str(theme.ASSETS/(key+'-product.png'))).subsample(8,8) for key in ('worlds','schools','studio','engine','hub','learn')}
+        self.logo = branding.photo(self.root, 'hub', size=256)
+        self.small_logo = branding.photo(self.root, 'hub', size=52)
+        self.product_icons = branding.hub_icons(self.root)
         self.next_theme_check = 0
         window.bind(root,'hub-product.png',lambda:self.appearance.get())
         self.build()
+        self.apply_theme()  # Apply persisted appearance to branding on initial launch.
+        self.update_profile_button()
         self.refresh()
         root.after(1200,self.startup_online)
         self.poll_id = root.after(60, self.poll)
@@ -224,6 +232,7 @@ class HubWindow:
         self.apply_theme()
 
     def apply_theme(self):
+        branding.refresh_hub(self)
         self.palette=theme.apply(self.root,self.style,self.appearance.get())
         self.effective_theme=theme.resolve(self.appearance.get())
         window.caption(self.root,self.appearance.get())
@@ -293,57 +302,165 @@ class HubWindow:
             else: button.pack_forget()
         for button in (self.catalog_btn, self.refresh_btn, self.manage_btn, self.dev_btn,self.publisher_btn,self.account_btn,self.licence_btn,self.update_btn): button.configure(state='disabled' if self.busy else 'normal')
 
+    def account_config(self):
+        try:
+            cfg = accounts.config()
+            if not cfg:
+                raise ValueError('Account services are not configured.')
+            return cfg
+        except (OSError, ValueError):
+            messagebox.showinfo('Eleeveon Account','Account services are not configured or invalid. Local installations remain available.',parent=self.root)
+            return None
+
     def account_action(self):
         if self.busy: return
         if self.account_session and self.account_session.active():
             self.show_account_profile()
+        elif self._session_store and self._session_store.exists():
+            self.show_account_profile()
+        else:
+            self.begin_account_signin()
+
+    def begin_account_signin(self):
+        if self.busy: return
+        cfg = self.account_config()
+        if not cfg: return
+        if self._session_store is None and os.name == 'nt':
+            messagebox.showinfo('Eleeveon Account',self._session_store_error,parent=self.root)
             return
-        try: cfg=accounts.config()
-        except (OSError,ValueError):
-            messagebox.showerror('Eleeveon Account','Invalid publisher account configuration.',parent=self.root); return
-        if not cfg:
-            messagebox.showinfo('Eleeveon Account','Account services are not configured yet. Local installations remain available.',parent=self.root); return
-        def accepted(session):
+        def accepted(result):
+            session, saved = result
             try:
                 if licences.key(): self.licence_store.select_account(session.account_id)
             except (OSError,ValueError,KeyError):
-                messagebox.showerror('Eleeveon Account','Could not save local licence state.',parent=self.root); return
-            self.account_session=session; self.update_profile_button(); self.status.configure(text='Signed in to Eleeveon Account.')
-        self.start('Continue sign-in in your browser',lambda:accounts.sign_in(cfg),accepted)
+                if self._session_store: self._session_store.clear()
+                messagebox.showerror('Eleeveon Account','Could not select local licence state.',parent=self.root); return
+            self.account_session = session
+            self._session_retry = 0
+            self._session_due = time.monotonic()+max(5,(session.expires-time.monotonic())*0.75)
+            self.update_profile_button()
+            self.status.configure(text='Signed in to Eleeveon Account.' if saved else 'Signed in for this run only; secure session storage unavailable.')
+        def work():
+            session = accounts.sign_in(cfg)
+            try:
+                if self._session_store:
+                    self._session_store.remember(cfg, session)
+                    saved = True
+                else: saved = False
+            except (OSError,ValueError):
+                saved = False
+            return session, saved
+        self.start('Continue sign-in in your browser',work,accepted)
 
     def update_profile_button(self):
+        session = self.account_session
+        if session and session.active():
+            label = session.profile.get('name') or session.profile.get('email') or 'Eleeveon Account'
+            initials = ''.join(x[0] for x in label.split()[:2]).upper()
+            text = initials+' · '+label[:24]
+        elif self._session_store and self._session_store.exists():
+            text = 'Account · reconnect'
+        else:
+            text = 'Sign in to Eleeveon'
+        self.account_btn.configure(text=text)
+
+    def renew_account(self):
+        if self.busy or not self._session_store or not self._session_store.exists(): return
+        if time.monotonic() < self._session_retry: return
+        try: cfg = accounts.config()
+        except (OSError,ValueError):
+            self._session_retry = time.monotonic()+120
+            return
+        if not cfg:
+            self._session_retry = time.monotonic()+120
+            return
+        def work():
+            try:
+                return ('ok',self._session_store.renew(cfg))
+            except persistent.InvalidSession:
+                self._session_store.clear()
+                return ('expired',None)
+            except (persistent.Unavailable,OSError,ValueError):
+                return ('offline',None)
+        def accepted(result):
+            state, session = result
+            if state == 'ok' and session:
+                try:
+                    if licences.key(): self.licence_store.select_account(session.account_id)
+                except (OSError,ValueError,KeyError):
+                    self.account_session=None
+                    self._session_retry=time.monotonic()+120
+                    self.update_profile_button()
+                    self.status.configure(text='Could not select local licence state.')
+                    return
+                self.account_session=session
+                self._session_retry=0
+                self._session_due=time.monotonic()+max(5,(session.expires-time.monotonic())*0.75)
+                self.status.configure(text='Eleeveon account session restored.')
+            elif state == 'expired':
+                self.account_session=None
+                self.status.configure(text='Account session expired. Sign in again.')
+            else:
+                self._session_retry=time.monotonic()+60
+                self.status.configure(text='Account offline. Saved sign-in retained; will retry.')
+            self.update_profile_button()
+        self.start('Restoring Eleeveon account',work,accepted)
+
+    def end_account_session(self, *, switch=False):
+        if self.busy: return
         session=self.account_session
-        profile=session.profile if session and session.active() else {}
-        label=profile.get('name') or profile.get('email') or 'Eleeveon Account'
-        initials=''.join(x[0] for x in label.split()[:2]).upper()
-        self.account_btn.configure(text=(initials+' · '+label[:24]) if session and session.active() else 'Sign in to Eleeveon')
+        try: cfg=accounts.config()
+        except (OSError,ValueError): cfg=None
+        def work():
+            self.licence_store.sign_out()
+            if self._session_store:
+                return self._session_store.logout(cfg,session)
+            return False
+        def accepted(central):
+            self.account_session=None
+            self._session_retry=0
+            self.update_profile_button()
+            self.status.configure(text='Signed out centrally and locally.' if central else
+                'Signed out locally. Central logout not confirmed.')
+            if switch:
+                self.root.after(100,self.begin_account_signin)
+        self.start('Signing out of Eleeveon',work,accepted)
 
     def show_account_profile(self):
         import webbrowser
         session=self.account_session
-        if not session or not session.active(): return
-        profile=session.profile
-        name=profile.get('name') or 'Eleeveon Account'
+        active=bool(session and session.active())
+        if not active and not (self._session_store and self._session_store.exists()): return
+        profile=session.profile if active else {}
         panel=tk.Toplevel(self.root); panel.title('Eleeveon Account'); panel.transient(self.root)
         frame=ttk.Frame(panel,padding=20); frame.pack(fill='both',expand=True)
-        ttk.Label(frame,text=name,style='Heading.TLabel',wraplength=360).pack(anchor='w')
+        ttk.Label(frame,text=profile.get('name') or 'Eleeveon Account',style='Heading.TLabel',wraplength=360).pack(anchor='w')
         if profile.get('email'):
             ttk.Label(frame,text=profile['email']+(' · Verified' if profile.get('emailVerified') else ' · Not verified'),wraplength=360).pack(anchor='w',pady=5)
-        ttk.Label(frame,text='Signed in on this device',style='Muted.TLabel').pack(anchor='w')
+        ttk.Label(frame,text='Signed in on this device' if active else 'Saved sign-in · reconnect to verify',style='Muted.TLabel').pack(anchor='w')
         ttk.Button(frame,text='Manage account on website',command=lambda:webbrowser.open('https://eleeveon.com/account')).pack(fill='x',pady=(12,4))
-        ttk.Button(frame,text='Product licences and devices',command=lambda:(panel.destroy(),self.licence_action())).pack(fill='x',pady=4)
-        def sign_out():
-            if not messagebox.askyesno('Eleeveon Account','Sign out of Hub and clear local offline licences? Applications and saved data remain.',parent=panel):return
-            try:self.licence_store.sign_out()
-            except (OSError,ValueError,KeyError):
-                messagebox.showerror('Eleeveon Account','Could not clear local licence state.',parent=panel);return
-            self.account_session=None;self.update_profile_button();panel.destroy()
-        ttk.Button(frame,text='Sign out',command=sign_out).pack(fill='x',pady=4)
+        if active:
+            ttk.Button(frame,text='Product licences and devices',command=lambda:(panel.destroy(),self.licence_action())).pack(fill='x',pady=4)
+        else:
+            def retry():
+                panel.destroy()
+                self._session_retry=0
+                self.renew_account()
+            ttk.Button(frame,text='Reconnect now',command=retry).pack(fill='x',pady=4)
+        def leave(switch=False):
+            if self.busy: return
+            label='Switch accounts' if switch else 'Sign out'
+            if not messagebox.askyesno(label,'Clear the saved Hub session and local offline licences? Installed applications and saved data remain.',parent=panel): return
+            panel.destroy()
+            self.end_account_session(switch=switch)
+        ttk.Button(frame,text='Switch account',command=lambda:leave(True)).pack(fill='x',pady=4)
+        ttk.Button(frame,text='Sign out',command=leave).pack(fill='x',pady=4)
         ttk.Button(frame,text='Close',command=panel.destroy).pack(fill='x',pady=4)
         def expiry():
             if panel.winfo_exists():
-                if self.account_session is not session or not session.active():panel.destroy()
-                else:panel.after(1000,expiry)
+                if (self.account_session is not session or bool(session and session.active()) != active):
+                    panel.destroy()
+                else: panel.after(1000,expiry)
         panel.after(1000,expiry)
 
     def licence_action(self):
@@ -380,10 +497,9 @@ class HubWindow:
             self.start('Loading registered installations',lambda:self.licence_store.list_online(self.account_session),show)
         ttk.Button(frame,text='Manage registered installations',command=devices).pack(fill='x',pady=(14,4))
         def clear():
-            try: self.licence_store.sign_out()
-            except (OSError,ValueError,KeyError):
-                messagebox.showerror('Licences','Could not clear local licences',parent=dialog); return
-            self.account_session=None; self.account_btn.configure(text='Sign in to Eleeveon'); dialog.destroy()
+            if not messagebox.askyesno('Sign out','Clear saved account session and offline licences?',parent=dialog): return
+            dialog.destroy()
+            self.end_account_session()
         ttk.Button(frame,text='Clear offline licences and sign out',command=clear).pack(fill='x',pady=4)
         ttk.Button(frame,text='Close',command=dialog.destroy).pack(fill='x')
 
@@ -465,7 +581,10 @@ class HubWindow:
         if time.monotonic() >= self.next_theme_check:
             self.next_theme_check = time.monotonic()+1
             if self.account_session and not self.account_session.active():
-                self.account_session=None; self.account_btn.configure(text='Sign in to Eleeveon')
+                self.account_session=None; self.update_profile_button()
+            if (self._session_store and self._session_store.exists() and not self.busy
+                and (not self.account_session or time.monotonic() >= self._session_due)):
+                self.renew_account()
             if theme.resolve(self.appearance.get()) != self.effective_theme: self.apply_theme()
         self.poll_id = self.root.after(60, self.poll)
 
@@ -523,10 +642,13 @@ class HubWindow:
     def close(self):
         if self.busy:
             messagebox.showinfo('Eleeveon Hub', 'An operation or launched application is active. Finish it before closing Hub.', parent=self.root); return
+        if self._session_store: self._session_store.close()
         self.root.destroy()
 
 
 def run(hub):
+    from eleeveon_ui import window as app_window
+    app_window.set_identity('hub')
     root = tk.Tk()
     HubWindow(root, hub)
     root.mainloop()

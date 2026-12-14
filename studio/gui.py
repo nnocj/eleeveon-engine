@@ -60,7 +60,7 @@ class StudioWindow:
         appearance_menu=tk.Menu(menu,tearoff=False)
         for mode in theme.MODES: appearance_menu.add_radiobutton(label=mode,variable=appearance,value=mode,command=lambda m=mode:switch(m))
         menu.add_cascade(label='Appearance',menu=appearance_menu)
-        window.bind(root,'parent-logo.png',appearance.get,set_theme)
+        window.bind(root,'studio-product.png',appearance.get,set_theme)
         if project: self.load(project)
 
     def close(self):

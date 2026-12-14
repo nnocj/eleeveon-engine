@@ -14,6 +14,9 @@ PAYLOAD = tuple('applications/worlds/selector/' + name for name in ('__init__.py
 PAYLOAD += ('eleeveon_ui/__init__.py','eleeveon_ui/theme.py','eleeveon_ui/window.py','eleeveon_ui/assets/worlds-icon.png','eleeveon_ui/assets/worlds-icon.ico')
 
 
+# Approved application identity payload
+PAYLOAD = tuple(dict.fromkeys((*PAYLOAD, *('eleeveon_ui/branding.py', 'eleeveon_ui/assets/brand-parent-light.svg', 'eleeveon_ui/assets/brand-parent-light.ico', 'eleeveon_ui/assets/brand-parent-light-32.png', 'eleeveon_ui/assets/brand-parent-light-52.png', 'eleeveon_ui/assets/brand-parent-light-256.png', 'eleeveon_ui/assets/brand-parent-dark.svg', 'eleeveon_ui/assets/brand-parent-dark.ico', 'eleeveon_ui/assets/brand-parent-dark-32.png', 'eleeveon_ui/assets/brand-parent-dark-52.png', 'eleeveon_ui/assets/brand-parent-dark-256.png', 'eleeveon_ui/assets/worlds-product.ico', 'eleeveon_ui/assets/worlds-product.png', 'eleeveon_ui/assets/brand-worlds-light.svg', 'eleeveon_ui/assets/brand-worlds-light.ico', 'eleeveon_ui/assets/brand-worlds-light-32.png', 'eleeveon_ui/assets/brand-worlds-light-52.png', 'eleeveon_ui/assets/brand-worlds-light-256.png', 'eleeveon_ui/assets/brand-worlds-dark.svg', 'eleeveon_ui/assets/brand-worlds-dark.ico', 'eleeveon_ui/assets/brand-worlds-dark-32.png', 'eleeveon_ui/assets/brand-worlds-dark-52.png', 'eleeveon_ui/assets/brand-worlds-dark-256.png'))))
+
 def stage(source, dest):
     packages.require(dest.is_dir() and not packages.linked(dest), 'Missing or linked release stage')
     catalog = source/'applications/worlds/universes'

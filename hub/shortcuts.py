@@ -42,6 +42,19 @@ def change(app_id, action, target=None, cwd=None, name='', args='', icon=None):
     if proc.returncode: raise OSError('Shortcut operation failed: '+(proc.stderr or proc.stdout).strip())
 
 
+def product_icon(target, app_id):
+    # Never substitute the Python executable or parent brand for a known product.
+    products = {'eleeveon.hub':'hub','eleeveon.studio':'studio','eleeveon.worlds':'worlds',
+                'eleeveon.engine':'engine','eleeveon.schools':'schools','eleeveon.learn':'learn',
+                'eleeveon.zevotu':'zevotu','eleeveon.earth':'earth','eleeveon.rewire':'rewire'}
+    product = products.get(app_id)
+    if not product: return None
+    for base in (target/'eleeveon_ui/assets', Path(__file__).resolve().parents[1]/'eleeveon_ui/assets'):
+        icon=base/(product+'-product.ico')
+        if icon.is_file(): return icon
+    return None
+
+
 def application(root, app_id):
     target = packages.app_dir(root, app_id)
     m = packages.read(target, verify=True)
@@ -50,8 +63,8 @@ def application(root, app_id):
     if m.get('runtime') == 'python':
         pythonw = Path(sys.executable).with_name('pythonw.exe')
         packages.require(pythonw.is_file(), 'Python GUI executable is missing')
-        icon=target/'eleeveon_ui/assets'/('worlds-icon.ico' if app_id=='eleeveon.worlds' else 'parent-logo.ico')
-        change(app_id,'create',pythonw.resolve(),target.resolve(),m['name'],subprocess.list2cmdline(['-B',str(exe.resolve())]),icon=icon if icon.is_file() else None)
+        icon=product_icon(target, app_id)
+        change(app_id,'create',pythonw.resolve(),target.resolve(),m['name'],subprocess.list2cmdline(['-B',str(exe.resolve())]),icon=icon)
     else:
         packages.require(exe.suffix.lower()=='.exe', 'Windows shortcut requires an executable (.exe) entrypoint')
-        change(app_id,'create',exe.resolve(),target.resolve(),m['name'])
+        change(app_id,'create',exe.resolve(),target.resolve(),m['name'],icon=product_icon(target,app_id))

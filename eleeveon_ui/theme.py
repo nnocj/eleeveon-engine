@@ -57,7 +57,7 @@ def apply(root, style, mode):
     style.configure('TButton',padding=(10,7),background=p['button'],foreground=p['fg'],borderwidth=0)
     style.map('TButton',background=[('active',p['hover']),('disabled',p['panel'])],foreground=[('disabled',p['disabled'])])
     style.configure('Nav.TButton',anchor='w',padding=(13,10)); style.configure('Selected.Nav.TButton',background=p['selected'])
-    style.configure('Treeview',background=p['field'],fieldbackground=p['field'],foreground=p['fg'],rowheight=38,borderwidth=0)
+    style.configure('Treeview',background=p['field'],fieldbackground=p['field'],foreground=p['fg'],rowheight=38,borderwidth=1,bordercolor=p['border'],lightcolor=p['border'],darkcolor=p['border'])
     style.configure('Treeview.Heading',background=p['button'],foreground=p['fg'],font=('Segoe UI',10,'bold'),borderwidth=0)
     style.map('Treeview',background=[('selected',p['selected'])],foreground=[('selected',p['fg'])])
     style.configure('TEntry',fieldbackground=p['field'],foreground=p['fg'],insertcolor=p['fg'],bordercolor=p['border'])
@@ -65,5 +65,5 @@ def apply(root, style, mode):
     style.map('TCombobox',fieldbackground=[('readonly',p['field'])],foreground=[('readonly',p['fg'])])
     root.option_add('*TCombobox*Listbox.background',p['field']); root.option_add('*TCombobox*Listbox.foreground',p['fg'])
     root.option_add('*TCombobox*Listbox.selectBackground',p['selected'])
-    style.configure('Vertical.TScrollbar',background=p['button'],troughcolor=p['field'],arrowcolor=p['fg'])
+    style.configure('Vertical.TScrollbar',background=p['button'],troughcolor=p['field'],arrowcolor=p['fg'],bordercolor=p['border'],lightcolor=p['button'],darkcolor=p['button'])
     return p

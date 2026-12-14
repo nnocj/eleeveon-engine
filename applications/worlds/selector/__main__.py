@@ -11,6 +11,8 @@ def main(argv=None, managed=False):
     args=p.parse_args(argv)
     import tkinter as tk
     from .gui import WorldsWindow
+    from eleeveon_ui import window as app_window
+    app_window.set_identity('worlds')
     window=tk.Tk(); WorldsWindow(window,args.catalog,args.runtime,managed=managed); window.mainloop()
 
 if __name__=='__main__': main()

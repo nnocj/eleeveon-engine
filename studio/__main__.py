@@ -20,6 +20,8 @@ def main(argv=None):
             print(json.dumps(Project(a.project).descriptor,indent=2)); return 0
         import tkinter as tk
         from .gui import StudioWindow
+        from eleeveon_ui import window as app_window
+        app_window.set_identity('studio')
         root=tk.Tk(); StudioWindow(root,a.project); root.mainloop(); return 0
     except (OSError,ValueError,ImportError) as exc:
         print('Studio:',exc,file=sys.stderr); return 1

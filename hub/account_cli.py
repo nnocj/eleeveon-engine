@@ -1,5 +1,6 @@
 """Explicit interactive native account commands. Never print access or offline tickets."""
 import json
+import sys
 
 def run(root, action, value=None, confirmed=False, *, auth=None, licensing=None, emit=print):
     if auth is None or licensing is None:
@@ -11,7 +12,18 @@ def run(root, action, value=None, confirmed=False, *, auth=None, licensing=None,
     store=licensing.Store(root)
     if action=='sign-out':
         if not confirmed: raise ValueError('Use --yes to clear local account and offline licences')
-        store.sign_out()
+        if sys.platform == 'win32' and getattr(auth,'__name__','') == 'hub.accounts':
+            from . import persistent
+            vault = persistent.Store(root)
+            try:
+                store.sign_out()
+                try: cfg=auth.config()
+                except (OSError,ValueError): cfg=None
+                central=vault.logout(cfg)
+            finally: vault.close()
+            emit('Central logout confirmed.' if central else 'Central logout not confirmed; local session cleared.')
+        else:
+            store.sign_out()
         emit('Local account and offline tickets cleared. Installed applications and saved data retained.')
         return
     if action=='activate' and value not in licensing.PRODUCTS:

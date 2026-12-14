@@ -1,4 +1,4 @@
-﻿"""Public native OAuth client. Tokens remain in memory; no embedded secret."""
+"""Public native OAuth client. No embedded client secret; access tokens remain in memory."""
 import base64
 import hashlib
 import hmac
@@ -30,6 +30,7 @@ class Session:
     access_token: str = field(repr=False)
     expires: float = 0
     profile: dict = field(default_factory=dict, repr=False, compare=False)
+    refresh_token: str = field(default='', repr=False, compare=False)
     def active(self): return time.monotonic() < self.expires
 
 def https_base(value):
@@ -100,7 +101,7 @@ def sign_in(cfg, browser=webbrowser.open):
         account=str(uuid.UUID(a['accountId']))
     except (ValueError,KeyError,TypeError): raise ValueError('Invalid account response') from None
     if time.monotonic()>=expires: raise ValueError('Session expired during sign-in')
-    return Session(account,token,expires,display_profile(a.get("profile")))
+    return Session(account,token,expires,display_profile(a.get("profile")),t.get('refresh_token') if isinstance(t.get('refresh_token'),str) else '')
 
 def display_profile(value):
     if not isinstance(value,dict): return {}
