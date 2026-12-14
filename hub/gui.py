@@ -13,6 +13,7 @@ from .presentation import NAVIGATION, product_rows
 from eleeveon_ui import theme, window, branding
 from . import shortcuts, distribution, update, accounts, licences, sdk_install, persistent
 from scripts import dev_tools
+from . import central_library
 
 
 
@@ -106,6 +107,8 @@ class HubWindow:
         self.catalog_btn=ttk.Button(tools,text='Add catalog',command=self.choose_catalog); self.catalog_btn.grid(row=1,column=1,padx=(0,5))
         self.manage_btn=ttk.Button(tools,text='Catalogs',command=self.manage_catalogs); self.manage_btn.grid(row=1,column=3,padx=(5,0))
         self.refresh_btn=ttk.Button(tools,text='Refresh',command=self.refresh); self.refresh_btn.grid(row=1,column=2)
+        self.central_library_btn=ttk.Button(tools,text='My account library',command=self.central_library_action); self.central_library_btn.grid(row=0,column=1,columnspan=3,sticky='e',pady=(0,4))
+        self.central_library_btn.grid_remove()
         table=ttk.Frame(main); table.grid(row=4,column=0,sticky='nsew'); table.columnconfigure(0,weight=1); table.rowconfigure(0,weight=1)
         cols=('version','status','platform')
         self.tree=ttk.Treeview(table,columns=cols,show=('tree','headings'),selectmode='browse',height=4)
@@ -249,7 +252,7 @@ class HubWindow:
         self.status.configure(text=f"Managed library: {snapshot['root']}  |  {len(snapshot['errors'])} catalog warning(s)")
 
     def render(self):
-        descriptions={'discover':'Connected systems for work, learning and life.', 'applications':'Software for work, learning and exploration.', 'library':'Your installed products, in one place.', 'studio':'Creation environments and project tools.', 'engine':'SDKs, libraries and development technology.'}
+        descriptions={'discover':'Connected systems for work, learning and life.', 'applications':'Software for work, learning and exploration.', 'library':'Local installations and saved shortcuts. Open My account library for central entitlements.', 'studio':'Creation environments and project tools.', 'engine':'SDKs, libraries and development technology.'}
         self.heading.configure(text=dict(NAVIGATION)[self.division]); self.subtitle.configure(text=descriptions[self.division])
         if self.division=='discover':
             for widget in self.catalog_widgets: widget.grid_remove()
@@ -257,6 +260,8 @@ class HubWindow:
         else:
             self.discover.grid_remove()
             for widget in self.catalog_widgets: widget.grid()
+        if self.division=='library': self.central_library_btn.grid()
+        else: self.central_library_btn.grid_remove()
         for key,button in self.nav.items(): button.configure(style='Selected.Nav.TButton' if key==self.division else 'Nav.TButton')
         self.counts.configure(text=f"{len(self.snapshot['installed'])} installed\n{len({r['id'] for r in self.snapshot['available']} | {r['id'] for r in self.snapshot.get('publisher',{}).get('releases',[])})} catalog products")
         selected=self.selected(); selected_key=selected['id'] if selected else None
@@ -440,6 +445,7 @@ class HubWindow:
         ttk.Label(frame,text='Signed in on this device' if active else 'Saved sign-in · reconnect to verify',style='Muted.TLabel').pack(anchor='w')
         ttk.Button(frame,text='Manage account on website',command=lambda:webbrowser.open('https://eleeveon.com/account')).pack(fill='x',pady=(12,4))
         if active:
+            ttk.Button(frame,text='My central product library',command=lambda:(panel.destroy(),self.central_library_action())).pack(fill='x',pady=4)
             ttk.Button(frame,text='Product licences and devices',command=lambda:(panel.destroy(),self.licence_action())).pack(fill='x',pady=4)
         else:
             def retry():
@@ -462,6 +468,67 @@ class HubWindow:
                     panel.destroy()
                 else: panel.after(1000,expiry)
         panel.after(1000,expiry)
+
+    def central_library_action(self):
+        if self.busy: return
+        session = self.account_session
+        if not session or not session.active():
+            messagebox.showinfo('Central product library','Sign in or reconnect to view your central account library. Local applications remain available.',parent=self.root)
+            return
+        cfg = self.account_config()
+        if not cfg: return
+        existing = getattr(self,'_central_library_panel',None)
+        if existing is not None and existing.winfo_exists():
+            existing.destroy()
+        def work():
+            try: return ('ok',central_library.fetch(cfg,session))
+            except persistent.InvalidSession: return ('expired',None)
+            except (OSError,ValueError): return ('unavailable',None)
+        def ready(result):
+            current = self.account_session
+            if not current or not current.active() or current.account_id != session.account_id: return
+            state, snapshot = result
+            if state == 'expired':
+                self._session_retry=0
+                self._session_due=0
+                self.account_session=None
+                self.update_profile_button()
+                self.status.configure(text='Account needs reconnection. No library information displayed.')
+                return
+            panel = tk.Toplevel(self.root); panel.title('My central product library'); panel.transient(self.root)
+            self._central_library_panel=panel
+            frame=ttk.Frame(panel,padding=20); frame.pack(fill='both',expand=True)
+            ttk.Label(frame,text='My central product library',style='Heading.TLabel').pack(anchor='w')
+            ttk.Label(frame,text=current.profile.get('name') or current.profile.get('email') or 'Eleeveon Account',style='Muted.TLabel',wraplength=420).pack(anchor='w',pady=(4,12))
+            if state=='ok':
+                for item in snapshot['products']:
+                    product=item['productId']
+                    row=ttk.Frame(frame); row.pack(fill='x',pady=6)
+                    ttk.Label(row,image=self.product_icons[central_library.ICONS[product]]).pack(side='left',padx=(0,8))
+                    words=ttk.Frame(row); words.pack(side='left',fill='x',expand=True)
+                    ttk.Label(words,text=central_library.NAMES[product]).pack(anchor='w')
+                    ttk.Label(words,text=central_library.LABELS[item['status']],style='Muted.TLabel').pack(anchor='w')
+                ttk.Separator(frame).pack(fill='x',pady=10)
+                ttk.Label(frame,text=f"Active installations: {snapshot['activeDevices']}  ·  Revoked: {snapshot['revokedDevices']}").pack(anchor='w')
+                ttk.Label(frame,text='Verified account snapshot. A recorded entitlement is not a device activation or proof of a paid purchase.',style='Muted.TLabel',wraplength=420).pack(anchor='w',pady=8)
+                self.status.configure(text='Central product library refreshed.')
+            else:
+                ttk.Label(frame,text='The central library is currently unavailable. No ownership status has been inferred. Try Refresh after reconnecting.',wraplength=420).pack(anchor='w',pady=8)
+                self.status.configure(text='Central product library unavailable.')
+            ttk.Label(frame,text='Local installations and saved web shortcuts are managed separately. Paid purchases are not enabled.',style='Muted.TLabel',wraplength=420).pack(anchor='w',pady=8)
+            def refresh_library():
+                if self.busy: return
+                panel.destroy(); self.central_library_action()
+            ttk.Button(frame,text='Refresh from Eleeveon',command=refresh_library).pack(fill='x',pady=4)
+            ttk.Button(frame,text='Open local library',command=lambda:(panel.destroy(),self.navigate('library'))).pack(fill='x',pady=4)
+            ttk.Button(frame,text='Close',command=panel.destroy).pack(fill='x',pady=4)
+            def verify_account():
+                if panel.winfo_exists():
+                    current=self.account_session
+                    if not current or not current.active() or current.account_id != session.account_id: panel.destroy()
+                    else: panel.after(500,verify_account)
+            panel.after(500,verify_account)
+        self.start('Loading central product library',work,ready)
 
     def licence_action(self):
         if self.busy: return

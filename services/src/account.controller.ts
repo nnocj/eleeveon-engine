@@ -22,7 +22,13 @@ export class AccountController {
     catch(error) {if(error instanceof auth.InvalidToken)throw new UnauthorizedException('Invalid or expired session');throw new ServiceUnavailableException('Account provider unavailable');}
     try {
       const account=await this.db.account.upsert({where:{issuer_subject:session.identity},create:session.identity,update:{},select:{id:true}});
-      return {schemaVersion:1,accountId:account.id,...(session.profile?{profile:session.profile}:{})};
+      const result={schemaVersion:1,accountId:account.id,...(session.profile?{profile:session.profile}:{})};
+      // M1: identical read-only snapshot for native and website clients.
+      if(process.env.ENABLE_ACCOUNT_LIBRARY==='true'){
+        try{return {...result,library:await library.snapshot(this.db,account.id)};}
+        catch{return {...result,library:null};}
+      }
+      return result;
     } catch {throw new ServiceUnavailableException('Account database unavailable');}
   }
   @Post('account/web-session')
